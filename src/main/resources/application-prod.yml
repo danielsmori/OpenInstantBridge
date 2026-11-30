@@ -1,4 +1,4 @@
-# OpenFedNow — Production profile
+# OpenInstantBridge — Production profile
 # Activate: SPRING_PROFILES_ACTIVE=prod
 #
 # All infrastructure connection strings and credentials are REQUIRED environment

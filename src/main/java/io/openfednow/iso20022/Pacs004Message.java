@@ -17,13 +17,13 @@ import java.util.UUID;
 /**
  * ISO 20022 pacs.004.001.09 — Payment Return
  *
- * <p>Sent by OpenFedNow to FedNow when the saga compensation path requires
+ * <p>Sent by OpenInstantBridge to FedNow when the saga compensation path requires
  * reversing a previously confirmed credit transfer. This occurs in the
  * following failure scenario:
  *
  * <ol>
  *   <li>pacs.008 credit transfer is received from FedNow</li>
- *   <li>OpenFedNow sends pacs.002 ACSC (acceptance) to FedNow</li>
+ *   <li>OpenInstantBridge sends pacs.002 ACSC (acceptance) to FedNow</li>
  *   <li>Core banking system subsequently rejects the transaction</li>
  *   <li>SagaOrchestrator triggers compensation: this pacs.004 is sent to
  *       FedNow to return the funds to the originating institution</li>

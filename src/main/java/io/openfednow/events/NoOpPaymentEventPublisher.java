@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
  *
  * <p>Silently discards all events. This is the correct default for institutions that have
  * not yet provisioned a Kafka cluster; it means the payment processing path is unaffected
- * and no Kafka broker is required to run OpenFedNow.
+ * and no Kafka broker is required to run OpenInstantBridge.
  *
  * <p>Replaced by {@link KafkaPaymentEventPublisher} when
  * {@code openfednow.kafka.enabled=true}.

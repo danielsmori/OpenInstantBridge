@@ -17,7 +17,7 @@ import java.util.UUID;
 /**
  * ISO 20022 camt.056.001.08 — FI-to-FI Payment Cancellation Request
  *
- * <p>Sent by OpenFedNow to the FedNow Service to request that a previously
+ * <p>Sent by OpenInstantBridge to the FedNow Service to request that a previously
  * submitted pacs.008 credit transfer be cancelled before settlement completes.
  * FedNow will respond with a {@link Camt029Message} indicating whether the
  * cancellation was accepted (CNCL), rejected (RJCR), or is pending (PDCR).

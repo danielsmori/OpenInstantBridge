@@ -11,7 +11,7 @@ import java.time.OffsetDateTime;
 /**
  * ISO 20022 pacs.002.001.10 — Payment Status Report
  *
- * <p>Returned by OpenFedNow to FedNow in response to a pacs.008 credit transfer.
+ * <p>Returned by OpenInstantBridge to FedNow in response to a pacs.008 credit transfer.
  * Indicates whether the payment was accepted (ACSC) or rejected (RJCT),
  * and provides the reason code in case of rejection.
  *

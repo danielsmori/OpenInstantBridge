@@ -1,4 +1,4 @@
-# OpenFedNow — Development profile
+# OpenInstantBridge — Development profile
 # Activate: SPRING_PROFILES_ACTIVE=dev  (or -Dspring.profiles.active=dev)
 #
 # Runs the full application on a developer workstation without any external

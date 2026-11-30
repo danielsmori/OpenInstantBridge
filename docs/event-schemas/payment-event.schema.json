@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/danielsmori/open-fednow/blob/main/docs/event-schemas/payment-event.schema.json",
+  "$id": "https://github.com/danielsmori/OpenInstantBridge/blob/main/docs/event-schemas/payment-event.schema.json",
   "title": "PaymentEvent",
-  "description": "Domain event emitted by the OpenFedNow Kafka event bus when a payment changes lifecycle state. See ADR-0006 for the versioning strategy.",
+  "description": "Domain event emitted by the OpenInstantBridge Kafka event bus when a payment changes lifecycle state. See ADR-0006 for the versioning strategy.",
   "type": "object",
   "required": ["schemaVersion", "eventType", "transactionId", "endToEndId", "amount", "currency", "occurredAt"],
   "additionalProperties": false,

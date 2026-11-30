@@ -158,7 +158,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: openfednow:ci
+          tags: openinstantbridge:ci
           build-args: |
             VERSION=ci-${{ github.sha }}
             REVISION=${{ github.sha }}
@@ -168,12 +168,12 @@ jobs:
       - name: Check the runtime layer is non-root and has no build tools
         run: |
           set -euo pipefail
-          user="$(docker image inspect openfednow:ci --format '{{.Config.User}}')"
+          user="$(docker image inspect openinstantbridge:ci --format '{{.Config.User}}')"
           if [ "$user" != "1000:1000" ]; then
             echo "image user is '$user'; the Helm chart runs the pod as 1000" >&2
             exit 1
           fi
-          docker run --rm --entrypoint sh openfednow:ci -c '
+          docker run --rm --entrypoint sh openinstantbridge:ci -c '
             set -eu
             [ "$(id -u)" = 1000 ] || { echo "container runs as uid $(id -u)" >&2; exit 1; }
             for tool in mvn javac jar; do
@@ -186,23 +186,23 @@ jobs:
       - name: Start the backing services
         run: |
           set -euo pipefail
-          docker network create openfednow-ci
-          docker run -d --name ci-postgres --network openfednow-ci \
+          docker network create openinstantbridge-ci
+          docker run -d --name ci-postgres --network openinstantbridge-ci \
             -e POSTGRES_DB=openfednow -e POSTGRES_USER=openfednow -e POSTGRES_PASSWORD=openfednow \
             --health-cmd 'pg_isready -U openfednow -d openfednow' \
             --health-interval 2s --health-retries 30 \
             postgres:16-alpine
-          docker run -d --name ci-redis --network openfednow-ci redis:7-alpine
-          docker run -d --name ci-rabbitmq --network openfednow-ci rabbitmq:3-management-alpine
+          docker run -d --name ci-redis --network openinstantbridge-ci redis:7-alpine
+          docker run -d --name ci-rabbitmq --network openinstantbridge-ci rabbitmq:3-management-alpine
           .github/scripts/wait-for-health.sh ci-postgres 120
 
       - name: Start the image and wait for its healthcheck
         run: |
           set -euo pipefail
-          docker run -d --name ci-app --network openfednow-ci -p 127.0.0.1:18080:8080 \
+          docker run -d --name ci-app --network openinstantbridge-ci -p 127.0.0.1:18080:8080 \
             -e DB_URL=jdbc:postgresql://ci-postgres:5432/openfednow \
             -e REDIS_HOST=ci-redis -e RABBITMQ_HOST=ci-rabbitmq \
-            openfednow:ci
+            openinstantbridge:ci
           .github/scripts/wait-for-health.sh ci-app
 
       - name: Check health routes and that the fixture gates are off
@@ -230,11 +230,11 @@ jobs:
       - name: Confirm that gate check can fail — same route, gate on
         run: |
           set -euo pipefail
-          docker run -d --name ci-app-fixtures --network openfednow-ci -p 127.0.0.1:18081:8080 \
+          docker run -d --name ci-app-fixtures --network openinstantbridge-ci -p 127.0.0.1:18081:8080 \
             -e DB_URL=jdbc:postgresql://ci-postgres:5432/openfednow \
             -e REDIS_HOST=ci-redis -e RABBITMQ_HOST=ci-rabbitmq \
             -e RELIABILITY_FIXTURE_API_ENABLED=true \
-            openfednow:ci
+            openinstantbridge:ci
           .github/scripts/wait-for-health.sh ci-app-fixtures
           opened="$(curl -s -o /dev/null -w '%{http_code}' -u admin:changeme -X POST \
             -H 'Content-Type: application/json' -d '{}' \
@@ -253,7 +253,7 @@ jobs:
         if: always()
         run: |
           docker rm -f ci-app ci-app-fixtures ci-postgres ci-redis ci-rabbitmq >/dev/null 2>&1 || true
-          docker network rm openfednow-ci >/dev/null 2>&1 || true
+          docker network rm openinstantbridge-ci >/dev/null 2>&1 || true
 
   compose-app:
     name: Compose App Stack

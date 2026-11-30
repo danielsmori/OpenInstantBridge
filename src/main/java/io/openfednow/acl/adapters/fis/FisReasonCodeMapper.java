@@ -13,7 +13,7 @@ import java.util.Map;
  * <p>FIS error codes use a different naming convention from Fiserv — they are
  * more terse and use underscores with abbreviated words (e.g. {@code INSUFF_FUNDS}
  * vs. Fiserv's {@code INSF}). This is a deliberate demonstration that the
- * OpenFedNow adapter framework handles each vendor's proprietary code space
+ * OpenInstantBridge adapter framework handles each vendor's proprietary code space
  * independently behind the {@link io.openfednow.acl.core.CoreBankingAdapter}
  * interface.
  *

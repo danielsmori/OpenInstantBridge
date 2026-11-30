@@ -1,8 +1,10 @@
-# Default values for openfednow — production-oriented.
+# Default values for OpenInstantBridge — production-oriented.
 # Override with values-staging.yaml for staging deployments.
 
 # ── Image ──────────────────────────────────────────────────────────────────
 image:
+  # The 0.1.0 image was published before the repository rename. Update this
+  # repository and tag only after a new OpenInstantBridge image is published.
   repository: ghcr.io/danielsmori/open-fednow
   tag: "0.1.0"
   pullPolicy: IfNotPresent
@@ -101,7 +103,7 @@ openfednow:
     batchSize: 200
 
   # FedNow JWS message signing (ADR-0009). Opt-in — enable in production
-  # once Fed PKI keystore is provisioned in the openfednow-tls Secret and the
+  # once Fed PKI keystore is provisioned in the openinstantbridge-tls Secret and the
   # signing truststore Secret is mounted.
   fednow:
     signing:
@@ -136,22 +138,22 @@ database:
 # ── Credentials (pre-existing Secrets) ────────────────────────────────────
 # The chart does NOT create these Secrets. Provision them before installing:
 #
-#   kubectl create secret generic openfednow-db \
+#   kubectl create secret generic openinstantbridge-db \
 #     --from-literal=DB_USERNAME=app \
 #     --from-literal=DB_PASSWORD=<password>
 #
-#   kubectl create secret generic openfednow-rabbitmq \
+#   kubectl create secret generic openinstantbridge-rabbitmq \
 #     --from-literal=RABBITMQ_USER=openfednow \
 #     --from-literal=RABBITMQ_PASS=<password>
 #
-#   kubectl create secret generic openfednow-tls \
+#   kubectl create secret generic openinstantbridge-tls \
 #     --from-literal=TLS_KEYSTORE_PASSWORD=<password> \
 #     --from-file=keystore.p12=/path/to/institution-keystore.p12 \
 #     --from-file=fed-truststore.jks=/path/to/fed-truststore.jks
 existingSecrets:
-  database: openfednow-db
-  rabbitmq: openfednow-rabbitmq
-  tls: openfednow-tls
+  database: openinstantbridge-db
+  rabbitmq: openinstantbridge-rabbitmq
+  tls: openinstantbridge-tls
 
 # ── TLS keystore volume ────────────────────────────────────────────────────
 # Keystore files are sourced from existingSecrets.tls and mounted read-only.

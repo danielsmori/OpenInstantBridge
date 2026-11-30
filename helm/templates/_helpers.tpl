@@ -1,7 +1,7 @@
 {{/*
 Expand the name of the chart.
 */}}
-{{- define "openfednow.name" -}}
+{{- define "openinstantbridge.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
@@ -9,7 +9,7 @@ Expand the name of the chart.
 Create a default fully qualified app name.
 Truncate at 63 chars (Kubernetes label limit).
 */}}
-{{- define "openfednow.fullname" -}}
+{{- define "openinstantbridge.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -25,16 +25,16 @@ Truncate at 63 chars (Kubernetes label limit).
 {{/*
 Create chart label value: name-version.
 */}}
-{{- define "openfednow.chart" -}}
+{{- define "openinstantbridge.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Common labels applied to all resources.
 */}}
-{{- define "openfednow.labels" -}}
-helm.sh/chart: {{ include "openfednow.chart" . }}
-{{ include "openfednow.selectorLabels" . }}
+{{- define "openinstantbridge.labels" -}}
+helm.sh/chart: {{ include "openinstantbridge.chart" . }}
+{{ include "openinstantbridge.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -44,17 +44,17 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Selector labels used in Deployment and Service.
 */}}
-{{- define "openfednow.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "openfednow.name" . }}
+{{- define "openinstantbridge.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "openinstantbridge.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
 Service account name.
 */}}
-{{- define "openfednow.serviceAccountName" -}}
+{{- define "openinstantbridge.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
-{{- default (include "openfednow.fullname" .) .Values.serviceAccount.name }}
+{{- default (include "openinstantbridge.fullname" .) .Values.serviceAccount.name }}
 {{- else }}
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}

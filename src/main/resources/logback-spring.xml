@@ -2,7 +2,7 @@
 <configuration>
 
     <!--
-        OpenFedNow structured logging configuration.
+        OpenInstantBridge structured logging configuration.
 
         Every log line includes the three MDC correlation fields populated by
         CorrelationFilter and MessageRouter:
@@ -29,7 +29,7 @@
         </encoder>
     </appender>
 
-    <!-- OpenFedNow application code: DEBUG in dev/staging, INFO in production -->
+    <!-- OpenInstantBridge application code: DEBUG in dev/staging, INFO in production -->
     <springProfile name="prod">
         <logger name="io.openfednow" level="INFO"/>
     </springProfile>

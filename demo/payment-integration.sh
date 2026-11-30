@@ -23,7 +23,7 @@ for port in (18080, 18099, 55432, 56379, 55672):
             raise SystemExit(f"Port {port} is unavailable: {error}")
 PY
 
-project=openfednow-payment-demo
+project=openinstantbridge-payment-demo
 compose=(docker compose -p "$project" -f demo/payment-integration.compose.yml)
 rail_pid=''
 app_pid=''
@@ -41,7 +41,7 @@ mvn -B --no-transfer-progress -DskipTests package
 # The jar name follows the project version in pom.xml, so a release or a new
 # snapshot version needs no change here.
 project_version="$(python3 -c "import xml.etree.ElementTree as E; print(E.parse('pom.xml').getroot().findtext('{http://maven.apache.org/POM/4.0.0}version'))")"
-app_jar="target/openfednow-${project_version}.jar"
+app_jar="target/openinstantbridge-${project_version}.jar"
 [[ -f "$app_jar" ]] || { echo "Built jar not found: $app_jar" >&2; exit 1; }
 mkdir -p target/payment-integration
 rm -f target/payment-integration/rail.sqlite{,-wal,-shm}

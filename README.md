@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="docs/assets/logo.png" alt="OpenInstantBridge" width="520">
+  <img src="docs/assets/logo.svg" alt="OpenInstantBridge" width="520">
 </p>
 
 # OpenInstantBridge
 
 > **Formerly OpenFedNow.** OpenInstantBridge is the same project under a new name, with its commit history, pull requests and issues preserved. Earlier publications and documentation may use the former name. The [previous repository URL](https://github.com/danielsmori/open-fednow) redirects to this repository.
+
+The [rename guide](docs/project-rename.md) lists current names and compatibility identifiers that remain in code and historical releases.
 
 **Open-source failure tests and reference code for sending U.S. instant payments from an existing bank core.**
 
@@ -37,8 +39,8 @@ The repository contains three things:
 You need Python 3.9 or later. No Java build, Docker or third-party packages are required.
 
 ```sh
-git clone https://github.com/danielsmori/open-fednow.git
-cd open-fednow
+git clone https://github.com/danielsmori/OpenInstantBridge.git
+cd OpenInstantBridge
 python3 harness/smoke_profile.py --case S02
 ```
 
@@ -98,8 +100,8 @@ Passing these tests does not certify an institution for the FedNow Service or an
 Requires JDK 17+, Maven and Docker with Compose. The default application profile uses PostgreSQL, Redis and RabbitMQ from `docker-compose.yml`:
 
 ```sh
-git clone https://github.com/danielsmori/open-fednow.git
-cd open-fednow
+git clone https://github.com/danielsmori/OpenInstantBridge.git
+cd OpenInstantBridge
 python3 scripts/preflight.py          # checks JDK 17, Maven, Python, Docker and the host ports
 docker compose up -d postgres redis rabbitmq
 mvn spring-boot:run
@@ -115,7 +117,7 @@ docker compose -f docker-compose.yml -f compose.app.yml up -d --wait
 curl http://127.0.0.1:8080/fednow/health
 ```
 
-Tagged releases publish this image to `ghcr.io/danielsmori/open-fednow` for `linux/amd64` and `linux/arm64`; set `OPENFEDNOW_IMAGE` to run a published one instead of building locally. See [docs/releasing.md](docs/releasing.md).
+The published `0.1.0` image retains its former package name, `ghcr.io/danielsmori/open-fednow:0.1.0`. Future releases use `ghcr.io/danielsmori/openinstantbridge`; set `OPENINSTANTBRIDGE_IMAGE` to the exact published image you want to run instead of building locally. See [docs/releasing.md](docs/releasing.md).
 
 In that mode the service reaches PostgreSQL, Redis and RabbitMQ by name inside the Compose network, so only the service's own port is published, on `127.0.0.1`. `APP_PORT` moves it, which lets two checkouts run the whole stack at once. This is a synthetic local stack: no live FedNow rail, no core banking system, and the non-production fixture gates stay off. The recorded reliability evidence is produced against the service running on the host, not this container; see [ADR-0011](docs/adr/0011-evaluate-the-host-run-jvm.md).
 
@@ -205,7 +207,7 @@ Please also read the [Code of Conduct](CODE_OF_CONDUCT.md), the [governance note
 
 ## Citing
 
-**The software.** Cite the repository, https://github.com/danielsmori/open-fednow, with the [release](https://github.com/danielsmori/open-fednow/releases) tag you used (for example `v0.1.0`), or the commit hash if you used an untagged checkout. Citation metadata is in [CITATION.cff](CITATION.cff), and GitHub's **Cite this repository** button reads it. The software does not have its own DOI. Use the commit-specific [evaluation report](docs/reliability/evaluation-report.md) to assess a particular checkout.
+**The software.** Cite the repository, https://github.com/danielsmori/OpenInstantBridge, with the [release](https://github.com/danielsmori/OpenInstantBridge/releases) tag you used (for example `v0.1.0`), or the commit hash if you used an untagged checkout. Citation metadata is in [CITATION.cff](CITATION.cff), and GitHub's **Cite this repository** button reads it. The software does not have its own DOI. Use the commit-specific [evaluation report](docs/reliability/evaluation-report.md) to assess a particular checkout.
 
 **The paper.** The architecture preprint, *Bridging Legacy Core Banking to Both U.S. Instant Payment Rails: FedNow and RTP*, has its own DOI: [10.5281/zenodo.21114113](https://doi.org/10.5281/zenodo.21114113). That DOI identifies the preprint dated May 13, 2026, not this repository. The revised version of November 9, 2026 is in [docs/whitepaper.pdf](docs/whitepaper.pdf).
 

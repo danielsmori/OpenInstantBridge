@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Top-level OpenAPI metadata for the OpenFedNow API.
+ * Top-level OpenAPI metadata for the OpenInstantBridge API.
  *
  * <p>The generated specification is available at:
  * <ul>
@@ -24,7 +24,7 @@ public class OpenApiConfig {
     public OpenAPI openFedNowApi() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("OpenFedNow API")
+                        .title("OpenInstantBridge API")
                         .version("0.1.0")
                         .description("""
                                 Open-source middleware API for connecting legacy core banking systems \
@@ -36,8 +36,8 @@ public class OpenApiConfig {
                                 platforms; the Sandbox adapter enables full local development without \
                                 a real vendor connection.""")
                         .contact(new Contact()
-                                .name("OpenFedNow")
-                                .url("https://github.com/danielsmori/open-fednow"))
+                                .name("OpenInstantBridge")
+                                .url("https://github.com/danielsmori/OpenInstantBridge"))
                         .license(new License()
                                 .name("Apache 2.0")
                                 .url("https://www.apache.org/licenses/LICENSE-2.0")))

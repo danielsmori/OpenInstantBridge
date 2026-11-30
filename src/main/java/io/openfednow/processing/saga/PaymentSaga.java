@@ -6,7 +6,7 @@ import io.openfednow.gateway.Rail;
  * Layer 3 — Payment Saga
  *
  * <p>Defines the steps and compensating transactions for a single
- * FedNow credit transfer processed through OpenFedNow.
+ * FedNow credit transfer processed through OpenInstantBridge.
  *
  * <p>The Saga pattern manages distributed transactions across multiple
  * systems (FedNow, Shadow Ledger, Core Banking) where a single ACID

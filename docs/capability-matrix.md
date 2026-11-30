@@ -1,6 +1,6 @@
 # Capability and evidence matrix
 
-Updated September 29, 2026 after [PR #87](https://github.com/danielsmori/open-fednow/pull/87) merged into `main`. OpenFedNow is a synthetic reference implementation. The [release evaluation](reliability/evaluation-report.md) records exact tested source, schedules, failures and exclusions. Author-built tests are engineering evidence, not independent examination or live-rail/vendor certification.
+Updated September 29, 2026 after [PR #87](https://github.com/danielsmori/OpenInstantBridge/pull/87) merged into `main`. OpenInstantBridge is a synthetic reference implementation. The [release evaluation](reliability/evaluation-report.md) records exact tested source, schedules, failures and exclusions. Author-built tests are engineering evidence, not independent examination or live-rail/vendor certification.
 
 | Area | Implemented and tested locally | Boundary or unfinished work |
 |---|---|---|

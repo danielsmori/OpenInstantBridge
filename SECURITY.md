@@ -1,6 +1,6 @@
 # Security policy
 
-OpenFedNow is a sandbox and reference implementation. It uses synthetic accounts and a simulated payment service, and it is not intended to run in production. Security reports are still welcome, because other teams may read or adapt this code.
+OpenInstantBridge is a sandbox and reference implementation. It uses synthetic accounts and a simulated payment service, and it is not intended to run in production. Security reports are still welcome, because other teams may read or adapt this code.
 
 ## Reporting a vulnerability
 

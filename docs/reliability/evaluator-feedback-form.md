@@ -3,7 +3,7 @@
 Use this form only after actually reviewing or running the package. Negative, inconclusive and failed setup results are as useful as positive ones. Leave unknown fields blank; do not include customer, account or payment data.
 
 - Reviewer name, role and organization (optional):
-- Relationship to Daniel Mori or OpenFedNow (if any):
+- Relationship to Daniel Mori or OpenInstantBridge (if any):
 - Compensation, reimbursement or other consideration for this review (if any):
 - Evaluation date, environment and tested Git commit:
 - Documents or source files actually read:
@@ -15,4 +15,4 @@ Use this form only after actually reviewing or running the package. Negative, in
 - Limitations, missing interfaces, unclear instructions or ways to improve the package:
 - Does this feedback reflect your own evaluation, or material supplied by the project author?
 
-**Optional attribution permission (choose one):** I permit / do not permit my name, role and this feedback to be attributed in (a) OpenFedNow technical documentation and (b) Daniel Mori's immigration petition. Please specify any limits or preferred wording. Declining permission does not affect the technical feedback. This form does not request praise or endorsement.
+**Optional attribution permission (choose one):** I permit / do not permit my name, role and this feedback to be attributed in (a) OpenInstantBridge technical documentation and (b) Daniel Mori's immigration petition. Please specify any limits or preferred wording. Declining permission does not affect the technical feedback. This form does not request praise or endorsement.

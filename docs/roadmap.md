@@ -41,13 +41,13 @@ This page records the development phases completed so far and the open work. It 
 - Opt-in via `openfednow.fednow.signing.enabled=true`; sandbox / demo flow unchanged
 - Live mapping also requires applicable restricted message and transport specifications, status authority verification, inquiry behavior, institutional controls, and certification; a certificate and URL alone are insufficient.
 
-**Phase 7 — Synthetic SQL reliability evaluation merged in [PR #87](https://github.com/danielsmori/open-fednow/pull/87)**
+**Phase 7 — Synthetic SQL reliability evaluation merged in [PR #87](https://github.com/danielsmori/OpenInstantBridge/pull/87)**
 - SQL-scoped operation ownership, holds, possible-send intent, inquiry and final effect tracking for synthetic accounts
 - Controlled non-production bridge from `/fednow/send`; legacy Redis/SQL and return paths remain disabled by default
 - External scenario oracle across four configurations, with separate fault, restart and two-process cases; [measured report](reliability/evaluation-report.md) and [evidence bundle](reliability/evidence/candidate-2026-09-29/README.md)
 
 **Open work**
 - Live FedNow / RTP connectivity (institutional credentials — see Production Boundaries)
-- Cross-process, cross-store and other-channel funds correctness for the legacy Shadow Ledger ([#40](https://github.com/danielsmori/open-fednow/issues/40))
+- Cross-process, cross-store and other-channel funds correctness for the legacy Shadow Ledger ([#40](https://github.com/danielsmori/OpenInstantBridge/issues/40))
 - Distributed tracing across MDC, RabbitMQ, and Kafka boundaries
 - Operational runbooks for the standard incident-response scenarios

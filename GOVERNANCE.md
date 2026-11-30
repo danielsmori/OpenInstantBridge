@@ -1,6 +1,6 @@
 # Governance
 
-OpenFedNow is a maintainer-led open-source project.
+OpenInstantBridge is a maintainer-led open-source project.
 
 ## Roles
 

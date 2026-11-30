@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Administrative endpoints for operational control of the OpenFedNow framework.
+ * Administrative endpoints for operational control of the OpenInstantBridge framework.
  *
  * <p>All endpoints under {@code /admin/**} require HTTP Basic authentication with
  * the {@code ADMIN} role (configured in {@code SecurityConfig}). In production

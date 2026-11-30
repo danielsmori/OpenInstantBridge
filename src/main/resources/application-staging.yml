@@ -1,4 +1,4 @@
-# OpenFedNow — Staging profile
+# OpenInstantBridge — Staging profile
 # Activate: SPRING_PROFILES_ACTIVE=staging
 #
 # Targets a staging environment with real PostgreSQL, Redis, and RabbitMQ.

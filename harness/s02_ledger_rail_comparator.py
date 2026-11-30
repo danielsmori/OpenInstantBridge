@@ -1,6 +1,6 @@
 """Independent, predeclared S02 ledger-and-rail reconciliation checklist.
 
-This reference comparator deliberately does not import OpenFedNow's scenario
+This reference comparator deliberately does not import OpenInstantBridge's scenario
 runner or oracle. It consumes the same normalized observations as the wrapper.
 """
 

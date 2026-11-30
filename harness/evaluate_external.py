@@ -15,7 +15,7 @@ OUT = ROOT / "target" / "evaluation"
 # The jar name follows the project version in pom.xml.
 VERSION = ET.parse(ROOT / "pom.xml").getroot().findtext(
     "{http://maven.apache.org/POM/4.0.0}version")
-JAR = ROOT / "target" / f"openfednow-{VERSION}.jar"
+JAR = ROOT / "target" / f"openinstantbridge-{VERSION}.jar"
 
 
 def wait(url, process):
@@ -90,7 +90,7 @@ def main():
                              "fixture-api-enabled": True,
                              "legacy-entry-bridge-enabled": True}}})})
         java = str(Path(env["JAVA_HOME"]) / "bin/java") if env.get("JAVA_HOME") else "java"
-        target, log = start([java, "-jar", str(JAR)], "openfednow-target.log", env)
+        target, log = start([java, "-jar", str(JAR)], "openinstantbridge-target.log", env)
         processes.append(target); logs.append(log)
         wait(target_url + "/fednow/health", target)
         setup_seconds = time.monotonic() - started
@@ -98,15 +98,15 @@ def main():
                                     text=True, capture_output=True)
         if rss_sample.returncode == 0 and rss_sample.stdout.strip().isdigit():
             rss_kib = int(rss_sample.stdout.strip())
-        for name, url, mode in [("openfednow-sync", target_url, "SYNC"),
-                                ("openfednow-async", target_url, "ASYNC"),
-                                ("openfednow-bridge", target_url, "SYNC"),
+        for name, url, mode in [("openinstantbridge-sync", target_url, "SYNC"),
+                                ("openinstantbridge-async", target_url, "ASYNC"),
+                                ("openinstantbridge-bridge", target_url, "SYNC"),
                                 ("reference", reference_url, "SYNC")]:
             output = OUT / (name + ".json")
             command = [sys.executable, "harness/run.py", "--target-url", url,
                        "--rail-url", rail_url,
                        "--core-mode", mode, "--output", str(output)]
-            if name == "openfednow-bridge":
+            if name == "openinstantbridge-bridge":
                 command.extend(["--submit-path", "/fednow/send"])
             run_started = time.monotonic()
             run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)

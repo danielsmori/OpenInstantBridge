@@ -1,6 +1,6 @@
 # Architecture overview
 
-OpenFedNow is a synthetic reference implementation. The original five-layer diagrams describe a design exploration; they do not establish a deployed bank integration, live FedNow connection, vendor certification, or continuous funds availability. The currently testable reliability slice is described in [the reliability architecture](reliability/architecture.md), with its [scope](reliability/scope.md) and [evaluation](reliability/evaluation-report.md).
+OpenInstantBridge is a synthetic reference implementation. The original five-layer diagrams describe a design exploration; they do not establish a deployed bank integration, live FedNow connection, vendor certification, or continuous funds availability. The currently testable reliability slice is described in [the reliability architecture](reliability/architecture.md), with its [scope](reliability/scope.md) and [evaluation](reliability/evaluation-report.md).
 
 ## Implemented paths and authority
 

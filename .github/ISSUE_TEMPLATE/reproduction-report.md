@@ -5,7 +5,7 @@ title: "Reproduction report: "
 labels: reproduction
 ---
 
-Thank you for running OpenFedNow. Failed and inconclusive runs are as useful as passing ones. Use synthetic data only.
+Thank you for running OpenInstantBridge. Failed and inconclusive runs are as useful as passing ones. Use synthetic data only.
 
 **What you ran**
 

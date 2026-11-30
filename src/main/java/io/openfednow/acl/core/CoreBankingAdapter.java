@@ -12,7 +12,7 @@ import java.math.BigDecimal;
  * a concrete implementation of this interface.
  *
  * <p>This interface defines the minimal contract required to integrate any
- * core banking system with the OpenFedNow framework. Shared code does not
+ * core banking system with the OpenInstantBridge framework. Shared code does not
  * establish any measured percentage of institution integration effort.
  *
  * <p>Implementations must handle:
