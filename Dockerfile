@@ -47,7 +47,7 @@ RUN jar="$(ls target/openfednow-*.jar)" \
 
 
 # eclipse-temurin:17-jre
-FROM eclipse-temurin@sha256:0b6521287f850ec1c4b31c9074c5a1ae1d67c5922c3fefd21065c7c32e244d4a AS runtime
+FROM eclipse-temurin@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS runtime
 
 ARG VERSION=0.0.0-dev
 ARG REVISION=unknown
