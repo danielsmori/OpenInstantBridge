@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>OpenFedNow — Demo Console</title>
+<title>OpenInstantBridge — Demo Console</title>
 <style>
   :root {
     --bg: #0f1419;
@@ -418,7 +418,7 @@
 
 <header>
   <div class="brand">
-    <img src="logo.png" alt="OpenFedNow">
+    <img src="logo.svg" alt="OpenInstantBridge">
     <span class="subtitle">Demo Console</span>
     <span class="tag" id="app-mode">connecting…</span>
     <span class="tag"><a href="/swagger-ui.html" target="_blank">Swagger UI</a></span>
@@ -1201,8 +1201,8 @@ function hideCaption() {
 
 function startTour() {
   showModal(`
-    <img src="logo.png" alt="OpenFedNow">
-    <h2>OpenFedNow — Guided Tour</h2>
+    <img src="logo.svg" alt="OpenInstantBridge">
+    <h2>OpenInstantBridge — Guided Tour</h2>
     <p>A ${TOUR.length}-step walkthrough of the framework in action.
     Each step sends a real ISO 20022 message and pauses to explain what
     just happened. Runs for about a minute end-to-end.</p>
@@ -1254,13 +1254,13 @@ function endTour() {
   hideCaption();
   document.getElementById('tour-progress').style.width = '100%';
   showModal(`
-    <img src="logo.png" alt="OpenFedNow">
+    <img src="logo.svg" alt="OpenInstantBridge">
     <h2>Tour complete.</h2>
     <p>That's ${TOUR.length} real ISO 20022 flows through the same code that runs
     against live FedNow / RTP endpoints once credentials and certification
     are in place. Everything you saw is Apache 2.0.</p>
     <p style="font-size:13px;">
-      <a href="https://github.com/danielsmori/open-fednow" target="_blank">GitHub</a>
+      <a href="https://github.com/danielsmori/OpenInstantBridge" target="_blank">GitHub</a>
       &nbsp;·&nbsp;
       <a href="https://doi.org/10.5281/zenodo.21114113" target="_blank">DOI 10.5281/zenodo.21114113</a>
       &nbsp;·&nbsp;

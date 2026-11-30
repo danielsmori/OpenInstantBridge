@@ -1,4 +1,4 @@
-# Container image for the OpenFedNow gateway.
+# Container image for the OpenInstantBridge gateway.
 #
 # Two stages. Maven with JDK 17 builds and repackages the Spring Boot jar; a
 # JRE 17 runtime carries only the extracted application. No Maven, no compiler
@@ -12,15 +12,15 @@
 # gateway only; it makes no claim about live rail or core integration.
 #
 # Build:
-#   docker build -t openfednow:dev .
+#   docker build -t openinstantbridge:dev .
 #
 # Release builds publish linux/amd64 and linux/arm64 from one builder:
-#   docker buildx build --platform linux/amd64,linux/arm64 -t openfednow:dev .
+#   docker buildx build --platform linux/amd64,linux/arm64 -t openinstantbridge:dev .
 #
 # Run, with Postgres, Redis and RabbitMQ reachable by name on the same network:
 #   docker run --rm -p 127.0.0.1:8080:8080 \
 #     -e DB_URL=jdbc:postgresql://postgres:5432/openfednow \
-#     -e REDIS_HOST=redis -e RABBITMQ_HOST=rabbitmq openfednow:dev
+#     -e REDIS_HOST=redis -e RABBITMQ_HOST=rabbitmq openinstantbridge:dev
 
 # maven:3.9-eclipse-temurin-17
 #
@@ -42,7 +42,7 @@ RUN mvn -B -ntp -DskipTests package
 # Split the jar into layers that change at different rates. The repackaged jar
 # is the only *.jar in target/; Spring Boot renames the plain one to
 # .jar.original, which this glob does not match.
-RUN jar="$(ls target/openfednow-*.jar)" \
+RUN jar="$(ls target/openinstantbridge-*.jar)" \
     && java -Djarmode=tools -jar "$jar" extract --layers --launcher --destination extracted
 
 
@@ -52,11 +52,11 @@ FROM eclipse-temurin@sha256:0b6521287f850ec1c4b31c9074c5a1ae1d67c5922c3fefd21065
 ARG VERSION=0.0.0-dev
 ARG REVISION=unknown
 
-LABEL org.opencontainers.image.title="OpenFedNow" \
+LABEL org.opencontainers.image.title="OpenInstantBridge" \
       org.opencontainers.image.description="Middleware connecting legacy core banking systems to the FedNow Service (ISO 20022 over HTTPS)." \
-      org.opencontainers.image.source="https://github.com/danielsmori/open-fednow" \
-      org.opencontainers.image.url="https://github.com/danielsmori/open-fednow" \
-      org.opencontainers.image.documentation="https://github.com/danielsmori/open-fednow/blob/main/README.md" \
+      org.opencontainers.image.source="https://github.com/danielsmori/OpenInstantBridge" \
+      org.opencontainers.image.url="https://github.com/danielsmori/OpenInstantBridge" \
+      org.opencontainers.image.documentation="https://github.com/danielsmori/OpenInstantBridge/blob/main/README.md" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${REVISION}"

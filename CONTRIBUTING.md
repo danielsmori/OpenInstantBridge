@@ -1,6 +1,6 @@
-# Contributing to OpenFedNow
+# Contributing to OpenInstantBridge
 
-OpenFedNow is an open-source synthetic reference project for studying legacy-core and instant-payment integration. It has not measured the number of institutions blocked by core systems or validated a live deployment. Contributions should preserve the distinction between local fixture behavior and verified rail or vendor behavior.
+OpenInstantBridge is an open-source synthetic reference project for studying legacy-core and instant-payment integration. It has not measured the number of institutions blocked by core systems or validated a live deployment. Contributions should preserve the distinction between local fixture behavior and verified rail or vendor behavior.
 
 ---
 
@@ -40,8 +40,8 @@ If you have access to a Fiserv, FIS, or Jack Henry sandbox environment, testing 
 
 ```bash
 # Clone the repo
-git clone https://github.com/danielsmori/open-fednow.git
-cd open-fednow
+git clone https://github.com/danielsmori/OpenInstantBridge.git
+cd OpenInstantBridge
 
 # Check the toolchain and host ports before anything else
 python3 scripts/preflight.py
@@ -99,4 +99,4 @@ Implementing a vendor adapter requires access to that vendor's API documentation
 
 ## License
 
-By contributing to OpenFedNow, you agree that your contributions will be licensed under the [Apache License 2.0](LICENSE).
+By contributing to OpenInstantBridge, you agree that your contributions will be licensed under the [Apache License 2.0](LICENSE).

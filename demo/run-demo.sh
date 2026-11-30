@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OpenFedNow — end-to-end sandbox demo
+# OpenInstantBridge — end-to-end sandbox demo
 # Runs against a locally started app (http://localhost:8080)
 #
 # Usage:

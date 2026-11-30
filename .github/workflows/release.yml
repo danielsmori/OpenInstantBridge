@@ -17,7 +17,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/${{ github.repository }}
+  IMAGE: ghcr.io/danielsmori/openinstantbridge
   PLATFORMS: linux/amd64,linux/arm64
   TRIVY_VERSION: '0.74.0'
 
@@ -115,15 +115,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          jar="$(ls target/openfednow-*.jar | grep -v original | head -n 1)"
-          cp "$jar" "dist/openfednow-${VERSION}.jar"
-          zip -r "dist/openfednow-test-kit-${VERSION}.zip" \
+          jar="$(ls target/openinstantbridge-*.jar | grep -v original | head -n 1)"
+          cp "$jar" "dist/openinstantbridge-${VERSION}.jar"
+          zip -r "dist/openinstantbridge-test-kit-${VERSION}.zip" \
             harness docs/reliability/portable-send-profile.md LICENSE NOTICE \
             -x 'harness/__pycache__/*'
           cp target/portable/release-smoke.json "dist/smoke-report-${VERSION}.json"
           for platform in ${PLATFORMS//,/ }; do
             arch="${platform##*/}"
-            cp "sbom-${arch}.cdx.json" "dist/openfednow-${VERSION}-sbom-${arch}.cdx.json"
+            cp "sbom-${arch}.cdx.json" "dist/openinstantbridge-${VERSION}-sbom-${arch}.cdx.json"
           done
 
       - name: Log in to GHCR
@@ -162,8 +162,8 @@ jobs:
           set -euo pipefail
           # The digest, not the tag, is what a deployment should pin.
           printf '%s:%s@%s\n' "$IMAGE" "$VERSION" "${{ steps.push.outputs.digest }}" \
-            > "dist/openfednow-${VERSION}-image-digest.txt"
-          cat "dist/openfednow-${VERSION}-image-digest.txt"
+            > "dist/openinstantbridge-${VERSION}-image-digest.txt"
+          cat "dist/openinstantbridge-${VERSION}-image-digest.txt"
 
       - name: Checksum the release files
         run: (cd dist && sha256sum * > SHA256SUMS.txt)
@@ -173,7 +173,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/* --title "OpenFedNow ${VERSION}" --generate-notes --verify-tag
+        run: gh release create "$TAG" dist/* --title "OpenInstantBridge ${VERSION}" --generate-notes --verify-tag
 
       # A dry run keeps its output so the artefacts can be inspected before a
       # tag is pushed.

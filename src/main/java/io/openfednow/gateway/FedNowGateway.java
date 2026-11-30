@@ -255,8 +255,8 @@ public class FedNowGateway {
     )
     @ApiResponse(responseCode = "200", description = "Gateway is operational",
         content = @Content(mediaType = "text/plain",
-                           schema = @Schema(type = "string", example = "OpenFedNow Gateway — operational")))
+                           schema = @Schema(type = "string", example = "OpenInstantBridge Gateway — operational")))
     public ResponseEntity<String> health() {
-        return ResponseEntity.ok("OpenFedNow Gateway — operational");
+        return ResponseEntity.ok("OpenInstantBridge Gateway — operational");
     }
 }

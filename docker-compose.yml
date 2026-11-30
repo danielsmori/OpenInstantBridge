@@ -1,4 +1,4 @@
-# Local development environment for OpenFedNow
+# Local development environment for OpenInstantBridge
 # Starts Redis (Shadow Ledger cache), RabbitMQ (async message queue), and
 # Postgres (durable state: saga_state, idempotency_keys, reconciliation_run,
 # admin_audit_log). Postgres is required for the app to accept real traffic
@@ -24,7 +24,7 @@
 #   POSTGRES_PORT             host port for Postgres     (default 5432)
 # A second project alongside the first, e.g.:
 #   REDIS_PORT=16379 RABBITMQ_PORT=15673 RABBITMQ_MANAGEMENT_PORT=25672 \
-#   POSTGRES_PORT=15432 docker-compose -p openfednow-eval up -d
+#   POSTGRES_PORT=15432 docker-compose -p openinstantbridge-eval up -d
 # Postgres has no app-side port variable; put POSTGRES_PORT into DB_URL.
 #
 # Usage:

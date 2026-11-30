@@ -1,6 +1,6 @@
 # RTP reference compatibility boundary
 
-OpenFedNow has `RtpXmlParser` and `RtpXmlSerializer` utilities, an inbound `/rtp/receive` reference route, a source-rail field on legacy saga records, and `SandboxRtpClient` / `HttpRtpClient` implementations for local transport tests. XML parsing includes XXE protection. The inbound route can accept XML or sandbox JSON and returns a pacs.002-shaped result in the matching format.
+OpenInstantBridge has `RtpXmlParser` and `RtpXmlSerializer` utilities, an inbound `/rtp/receive` reference route, a source-rail field on legacy saga records, and `SandboxRtpClient` / `HttpRtpClient` implementations for local transport tests. XML parsing includes XXE protection. The inbound route can accept XML or sandbox JSON and returns a pacs.002-shaped result in the matching format.
 
 **Outbound `/rtp/send` is disabled:** it returns HTTP 503 / TS01 without calling `RtpClient`. The former direct-client path bypassed screening, balance reservation and idempotency. Configuring `RTP_ENDPOINT` activates an HTTP client bean for reference utilities; it does not re-enable the send route or prove TCH network connectivity. Certificate-validation hooks are no-ops without configured material and are not certification evidence.
 

@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 /**
  * Layer 2 — FIS Core Banking Adapter
  *
- * <p>Connects OpenFedNow to FIS core banking platforms (Horizon, IBS) via the
+ * <p>Connects OpenInstantBridge to FIS core banking platforms (Horizon, IBS) via the
  * FIS Code Connect REST API (codeconnect.fisglobal.com). FIS platforms serve
  * approximately 9% of U.S. banks and are the Phase 2 priority after Fiserv.
  *

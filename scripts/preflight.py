@@ -273,12 +273,12 @@ def report(checks, stream=sys.stdout, mode="host"):
               f"the evaluation.", file=stream)
     elif mode == "app":
         print("Preflight passed. Next:", file=stream)
-        print("  docker compose -p openfednow-app -f docker-compose.yml -f compose.app.yml "
+        print("  docker compose -p openinstantbridge-app -f docker-compose.yml -f compose.app.yml "
               "up -d --wait", file=stream)
         print("  curl http://127.0.0.1:${APP_PORT:-8080}/fednow/health", file=stream)
     else:
         print("Preflight passed. Next:", file=stream)
-        print("  docker compose -p openfednow-eval up -d --wait postgres redis rabbitmq",
+        print("  docker compose -p openinstantbridge-eval up -d --wait postgres redis rabbitmq",
               file=stream)
         print("  python3 scripts/evaluate.py --integration --negative-control --external",
               file=stream)

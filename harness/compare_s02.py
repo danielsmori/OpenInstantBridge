@@ -249,7 +249,7 @@ def main(argv=None):
                   "java_source_revision": baseline if args.mode == "both" else None},
               "predeclared_comparator_assertions": list(EXPECTED),
               "records": [], "execution_problems": []}
-    with tempfile.TemporaryDirectory(prefix="openfednow-s02-comparison-") as directory:
+    with tempfile.TemporaryDirectory(prefix="openinstantbridge-s02-comparison-") as directory:
         state = Path(directory)
         processes = []
         try:

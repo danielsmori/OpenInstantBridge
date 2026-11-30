@@ -1,5 +1,5 @@
 apiVersion: v2
-name: openfednow
+name: openinstantbridge
 description: >-
   Open-source middleware connecting legacy core banking systems to the Federal
   Reserve FedNow Instant Payment Service (ISO 20022 / HTTPS).
@@ -11,6 +11,6 @@ keywords:
   - payments
   - iso20022
   - banking
-home: https://github.com/danielsmori/open-fednow
+home: https://github.com/danielsmori/OpenInstantBridge
 sources:
-  - https://github.com/danielsmori/open-fednow
+  - https://github.com/danielsmori/OpenInstantBridge

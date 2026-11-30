@@ -1,11 +1,11 @@
-OpenFedNow {{ .Chart.AppVersion }} has been deployed.
+OpenInstantBridge {{ .Chart.AppVersion }} has been deployed.
 
 Profile:  {{ .Values.spring.profiles.active }}
 Adapter:  {{ .Values.openfednow.adapter }}
 Replicas: {{ if .Values.autoscaling.enabled }}{{ .Values.autoscaling.minReplicas }}–{{ .Values.autoscaling.maxReplicas }} (autoscaling enabled){{ else }}{{ .Values.replicaCount }}{{ end }}
 
 ━━━ Health check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  kubectl port-forward svc/{{ include "openfednow.fullname" . }} 8080:{{ .Values.service.port }}
+  kubectl port-forward svc/{{ include "openinstantbridge.fullname" . }} 8080:{{ .Values.service.port }}
   curl http://localhost:8080/actuator/health
 
 ━━━ FedNow endpoint ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

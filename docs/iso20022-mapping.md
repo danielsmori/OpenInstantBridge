@@ -1,6 +1,6 @@
 # ISO 20022-shaped reference models
 
-OpenFedNow has Java models for `pacs.008`, `pacs.002`, `pacs.004`, `camt.056` and `camt.029`-shaped messages. The gateway and vendor-shaped adapter tests exercise selected fields and reason-code mappings. They do not validate the complete applicable FedNow or RTP message profiles, schema versions, transport, security, or live status authority. The SQL reliability harness uses a deliberately smaller JSON fixture; its `/submit` and `/payments` routes are not FedNow messages or pacs.028.
+OpenInstantBridge has Java models for `pacs.008`, `pacs.002`, `pacs.004`, `camt.056` and `camt.029`-shaped messages. The gateway and vendor-shaped adapter tests exercise selected fields and reason-code mappings. They do not validate the complete applicable FedNow or RTP message profiles, schema versions, transport, security, or live status authority. The SQL reliability harness uses a deliberately smaller JSON fixture; its `/submit` and `/payments` routes are not FedNow messages or pacs.028.
 
 | Model or route | Local use | Boundary |
 |---|---|---|

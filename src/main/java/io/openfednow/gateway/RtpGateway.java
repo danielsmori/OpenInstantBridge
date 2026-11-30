@@ -217,13 +217,13 @@ public class RtpGateway {
     @ApiResponse(responseCode = "200", description = "RTP gateway is reachable",
         content = @Content(mediaType = "text/plain",
                            schema = @Schema(type = "string",
-                               example = "OpenFedNow RTP Gateway — outbound sends disabled; sandbox mode active")))
+                               example = "OpenInstantBridge RTP Gateway — outbound sends disabled; sandbox mode active")))
     public ResponseEntity<String> health() {
         boolean liveMode = rtpClient instanceof HttpRtpClient;
         String connectivity = liveMode
                 ? "HTTP transport configured; live connectivity not verified"
                 : "sandbox mode active";
         return ResponseEntity.ok(
-                "OpenFedNow RTP Gateway — outbound sends disabled; XML parsing and serialization active; " + connectivity);
+                "OpenInstantBridge RTP Gateway — outbound sends disabled; XML parsing and serialization active; " + connectivity);
     }
 }

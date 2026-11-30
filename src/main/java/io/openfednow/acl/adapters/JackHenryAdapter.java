@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 /**
  * Layer 2 — Jack Henry Core Banking Adapter
  *
- * <p>Connects OpenFedNow to Jack Henry core banking platforms (SilverLake, Symitar,
+ * <p>Connects OpenInstantBridge to Jack Henry core banking platforms (SilverLake, Symitar,
  * CIF 20/20) via the jXchange SOAP Service Gateway. Jack Henry platforms serve
  * approximately 21% of U.S. banks and 12% of U.S. credit unions.
  *

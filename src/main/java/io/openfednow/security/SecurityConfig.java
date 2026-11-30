@@ -21,7 +21,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import java.nio.file.Path;
 
 /**
- * Reference security configuration for OpenFedNow administrative endpoints.
+ * Reference security configuration for OpenInstantBridge administrative endpoints.
  *
  * <p>Access model:
  * <ul>
@@ -145,7 +145,7 @@ public class SecurityConfig {
     /**
      * CORS posture: <strong>deny by default</strong>.
      *
-     * <p>OpenFedNow is a server-to-server API — FedNow and TCH submit requests
+     * <p>OpenInstantBridge is a server-to-server API — FedNow and TCH submit requests
      * over mTLS, the institution's core banking adapter calls outbound. No
      * browser-origin client should ever hit these endpoints. The empty
      * configuration source registered here makes that intent explicit: there

@@ -1,6 +1,6 @@
 # Known Limitations
 
-This document catalogs the genuine limitations of the OpenFedNow framework — both architectural trade-offs that are intentional and implementation gaps that are not yet built. The distinction matters: an architectural trade-off has a documented reason and an accepted consequence; an implementation gap is work that is simply not done yet.
+This document catalogs the genuine limitations of the OpenInstantBridge framework — both architectural trade-offs that are intentional and implementation gaps that are not yet built. The distinction matters: an architectural trade-off has a documented reason and an accepted consequence; an implementation gap is work that is simply not done yet.
 
 ---
 

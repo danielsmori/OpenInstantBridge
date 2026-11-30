@@ -1,6 +1,6 @@
 spring:
   application:
-    name: openfednow
+    name: openinstantbridge
 
   # Graceful shutdown: on SIGTERM, refuse new requests and let in-flight
   # ones complete before the JVM exits. Critical for payments — a half-

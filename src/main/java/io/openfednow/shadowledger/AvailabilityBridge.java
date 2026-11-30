@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 /**
  * Layer 4 — 24/7 Availability Bridge
  *
- * <p>Manages the operational state of the OpenFedNow framework relative to
+ * <p>Manages the operational state of the OpenInstantBridge framework relative to
  * the core banking system's availability. Ensures that the institution
  * remains available to FedNow at all times, even during core system
  * maintenance windows.
