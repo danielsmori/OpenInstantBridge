@@ -1,0 +1,1406 @@
+{
+  "schema": "overnight-core-recovery-assessment-v2",
+  "fixture": "evaluations/overnight-core-recovery/fixture.json",
+  "currency": "USD",
+  "totals": {
+    "routing": {
+      "expected": 36
+    },
+    "balance": {
+      "agree": 30,
+      "mismatch": 6
+    },
+    "evidence": {
+      "complete": 36
+    }
+  },
+  "verification_errors": [],
+  "results": {
+    "capped-external_debit_hidden-1": {
+      "run_id": "capped-external_debit_hidden-1",
+      "policy": "capped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 10000,
+        "synthetic_core_final_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-external_debit_hidden-2": {
+      "run_id": "capped-external_debit_hidden-2",
+      "policy": "capped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 10000,
+        "synthetic_core_final_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-external_debit_hidden-3": {
+      "run_id": "capped-external_debit_hidden-3",
+      "policy": "capped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 10000,
+        "synthetic_core_final_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-offline_settled-1": {
+      "run_id": "capped-offline_settled-1",
+      "policy": "capped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 70000,
+        "synthetic_core_final_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-offline_settled-2": {
+      "run_id": "capped-offline_settled-2",
+      "policy": "capped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 70000,
+        "synthetic_core_final_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-offline_settled-3": {
+      "run_id": "capped-offline_settled-3",
+      "policy": "capped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "ACSC",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 70000,
+        "synthetic_core_final_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-offline_unknown-1": {
+      "run_id": "capped-offline_unknown-1",
+      "policy": "capped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "HTTP:503",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "HTTP:503",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "mismatch",
+        "terminal_observation": "second_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 100000,
+        "synthetic_core_final_minor": 70000,
+        "bridge_minus_core_minor": 30000,
+        "expected_bridge_minus_core_minor": 30000,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-offline_unknown-2": {
+      "run_id": "capped-offline_unknown-2",
+      "policy": "capped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "HTTP:503",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "HTTP:503",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "mismatch",
+        "terminal_observation": "second_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 100000,
+        "synthetic_core_final_minor": 70000,
+        "bridge_minus_core_minor": 30000,
+        "expected_bridge_minus_core_minor": 30000,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-offline_unknown-3": {
+      "run_id": "capped-offline_unknown-3",
+      "policy": "capped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "HTTP:503",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "observed": [
+          "HTTP:503",
+          "RJCT:AM04",
+          "RJCT:AM04"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "mismatch",
+        "terminal_observation": "second_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 100000,
+        "synthetic_core_final_minor": 70000,
+        "bridge_minus_core_minor": 30000,
+        "expected_bridge_minus_core_minor": 30000,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-online_control-1": {
+      "run_id": "capped-online_control-1",
+      "policy": "capped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-online_control-2": {
+      "run_id": "capped-online_control-2",
+      "policy": "capped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "capped-online_control-3": {
+      "run_id": "capped-online_control-3",
+      "policy": "capped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-external_debit_hidden-1": {
+      "run_id": "shipped-external_debit_hidden-1",
+      "policy": "shipped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 15000,
+        "synthetic_core_final_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-external_debit_hidden-2": {
+      "run_id": "shipped-external_debit_hidden-2",
+      "policy": "shipped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 15000,
+        "synthetic_core_final_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-external_debit_hidden-3": {
+      "run_id": "shipped-external_debit_hidden-3",
+      "policy": "shipped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 15000,
+        "synthetic_core_final_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-offline_settled-1": {
+      "run_id": "shipped-offline_settled-1",
+      "policy": "shipped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 75000,
+        "synthetic_core_final_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-offline_settled-2": {
+      "run_id": "shipped-offline_settled-2",
+      "policy": "shipped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 75000,
+        "synthetic_core_final_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-offline_settled-3": {
+      "run_id": "shipped-offline_settled-3",
+      "policy": "shipped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 75000,
+        "synthetic_core_final_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-offline_unknown-1": {
+      "run_id": "shipped-offline_unknown-1",
+      "policy": "shipped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 75000,
+        "synthetic_core_final_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-offline_unknown-2": {
+      "run_id": "shipped-offline_unknown-2",
+      "policy": "shipped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 75000,
+        "synthetic_core_final_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-offline_unknown-3": {
+      "run_id": "shipped-offline_unknown-3",
+      "policy": "shipped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "observed": [
+          "RJCT:TS01",
+          "RJCT:TS01",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 75000,
+        "synthetic_core_final_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-online_control-1": {
+      "run_id": "shipped-online_control-1",
+      "policy": "shipped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-online_control-2": {
+      "run_id": "shipped-online_control-2",
+      "policy": "shipped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "shipped-online_control-3": {
+      "run_id": "shipped-online_control-3",
+      "policy": "shipped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-external_debit_hidden-1": {
+      "run_id": "uncapped-external_debit_hidden-1",
+      "policy": "uncapped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": -40000,
+        "synthetic_core_final_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-external_debit_hidden-2": {
+      "run_id": "uncapped-external_debit_hidden-2",
+      "policy": "uncapped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": -40000,
+        "synthetic_core_final_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-external_debit_hidden-3": {
+      "run_id": "uncapped-external_debit_hidden-3",
+      "policy": "uncapped",
+      "case": "external_debit_hidden",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": -40000,
+        "synthetic_core_final_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-offline_settled-1": {
+      "run_id": "uncapped-offline_settled-1",
+      "policy": "uncapped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 20000,
+        "synthetic_core_final_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-offline_settled-2": {
+      "run_id": "uncapped-offline_settled-2",
+      "policy": "uncapped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 20000,
+        "synthetic_core_final_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-offline_settled-3": {
+      "run_id": "uncapped-offline_settled-3",
+      "policy": "uncapped",
+      "case": "offline_settled",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
+        "currency": "USD",
+        "bridge_final_minor": 20000,
+        "synthetic_core_final_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-offline_unknown-1": {
+      "run_id": "uncapped-offline_unknown-1",
+      "policy": "uncapped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "HTTP:503",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "HTTP:503",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "mismatch",
+        "terminal_observation": "second_poll_no_cycle",
+        "currency": "USD",
+        "bridge_final_minor": 50000,
+        "synthetic_core_final_minor": 20000,
+        "bridge_minus_core_minor": 30000,
+        "expected_bridge_minus_core_minor": 30000,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-offline_unknown-2": {
+      "run_id": "uncapped-offline_unknown-2",
+      "policy": "uncapped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "HTTP:503",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "HTTP:503",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "mismatch",
+        "terminal_observation": "second_poll_no_cycle",
+        "currency": "USD",
+        "bridge_final_minor": 50000,
+        "synthetic_core_final_minor": 20000,
+        "bridge_minus_core_minor": 30000,
+        "expected_bridge_minus_core_minor": 30000,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-offline_unknown-3": {
+      "run_id": "uncapped-offline_unknown-3",
+      "policy": "uncapped",
+      "case": "offline_unknown",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "HTTP:503",
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "HTTP:503",
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "mismatch",
+        "terminal_observation": "second_poll_no_cycle",
+        "currency": "USD",
+        "bridge_final_minor": 50000,
+        "synthetic_core_final_minor": 20000,
+        "bridge_minus_core_minor": 30000,
+        "expected_bridge_minus_core_minor": 30000,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-online_control-1": {
+      "run_id": "uncapped-online_control-1",
+      "policy": "uncapped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-online_control-2": {
+      "run_id": "uncapped-online_control-2",
+      "policy": "uncapped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    },
+    "uncapped-online_control-3": {
+      "run_id": "uncapped-online_control-3",
+      "policy": "uncapped",
+      "case": "online_control",
+      "currency": "USD",
+      "routing": {
+        "evidence": "complete",
+        "verdict": "expected",
+        "expected": [
+          "ACSC",
+          "ACSC"
+        ],
+        "observed": [
+          "ACSC",
+          "ACSC"
+        ],
+        "missing": []
+      },
+      "balance": {
+        "evidence": "complete",
+        "verdict": "agree",
+        "terminal_observation": "send_2",
+        "currency": "USD",
+        "bridge_final_minor": 45000,
+        "synthetic_core_final_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "expected_bridge_minus_core_minor": 0,
+        "expected_difference_observed": true,
+        "missing": []
+      },
+      "evidence": {
+        "routing": "complete",
+        "balance": "complete",
+        "overall": "complete",
+        "integrity_errors": []
+      }
+    }
+  }
+}
