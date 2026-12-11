@@ -41,6 +41,7 @@ import java.util.concurrent.locks.ReentrantLock;
 public class ReconciliationService {
 
     private static final Logger log = LoggerFactory.getLogger(ReconciliationService.class);
+    private static final int CONFIRM_ID_BATCH_SIZE = 500;
 
     private final ShadowLedger shadowLedger;
     private final JdbcTemplate jdbc;
@@ -524,11 +525,11 @@ public class ReconciliationService {
      * The per-account reconciliation, inside its own transaction, made safe
      * against payments that keep flowing while it runs (#142/#144):
      * <ol>
-     *   <li><strong>Defer unknown outcomes.</strong> A core balance read while
-     *       a send is still {@code OUTCOME_UNKNOWN} cannot prove whether its
-     *       debit will post later. Keep the debit unconfirmed and retry after
-     *       the saga resolves.</li>
-     *   <li><strong>Cutoff first.</strong> Read the highest unconfirmed row id.
+     *   <li><strong>Cutoff and eligibility first.</strong> Read the highest
+     *       unconfirmed row id and the exact IDs eligible for confirmation.
+     *       Defer while any debit saga is not terminal, including
+     *       {@code SUBMITTING} and {@code OUTCOME_UNKNOWN}.</li>
+     *   <li>The cutoff is read before the core balance:
      *       A ledger row is written after its Redis balance change, so every
      *       row at or below the cutoff is already reflected in any snapshot
      *       taken afterwards.</li>
@@ -544,43 +545,47 @@ public class ReconciliationService {
      *       (not as a discrepancy: the true difference is unknown), and the
      *       next cycle retries it. A blind overwrite would erase those
      *       payments.</li>
-     *   <li><strong>Confirm only up to the cutoff</strong>, plus the correction's
-     *       own RECONCILIATION row. Rows written after the cutoff may not be in
-     *       the balance that was just reconciled; they stay unconfirmed for the
-     *       next cycle rather than being confirmed against a balance that never
-     *       saw them.</li>
+     *   <li><strong>Confirm only the checked eligible IDs</strong>, plus
+     *       RECONCILIATION audit rows. A new unresolved debit found after the
+     *       core read defers the account; a row written after the cutoff is
+     *       never confirmed by this pass.</li>
      * </ol>
      *
      * @return {@code [transactionsConfirmed, discrepancyDetected, busy]}
      */
     private int[] reconcileOneAccountInTx(String accountId) {
         return perAccountTx.execute(status -> {
-            // An OUTCOME_UNKNOWN debit may not have posted to the core yet. A
-            // balance read now is only a snapshot, not proof that this debit
-            // will never post. Keep its ledger row unconfirmed so the next
-            // automatic cycle reads the core again after the saga resolves.
-            Integer unknownDebits = jdbc.queryForObject("""
-                    SELECT COUNT(*) FROM shadow_ledger_transaction_log l
-                    JOIN saga_state s ON s.transaction_id = l.transaction_id
-                    WHERE l.account_id = ? AND l.transaction_type = 'DEBIT'
-                      AND l.core_confirmed = FALSE AND s.state = 'OUTCOME_UNKNOWN'
-                    """, Integer.class, accountId);
-            if (unknownDebits != null && unknownDebits > 0) {
-                log.info("Deferring reconciliation until unknown payment outcome resolves account={}",
-                        io.openfednow.security.pii.PiiRedactor.maskAccount(accountId));
-                return new int[] { 0, 0, 1 };
-            }
-
             Long cutoff = jdbc.queryForObject(
                     "SELECT MAX(id) FROM shadow_ledger_transaction_log "
                             + "WHERE account_id = ? AND core_confirmed = FALSE",
                     Long.class, accountId);
+            if (hasUnresolvedDebit(accountId)) {
+                log.info("Deferring reconciliation until in-flight payment outcome resolves account={}",
+                        io.openfednow.security.pii.PiiRedactor.maskAccount(accountId));
+                return new int[] { 0, 0, 1 };
+            }
+            // Capture the eligible IDs before reading the core. The later
+            // UPDATE must not expand this set when a new row or saga arrives.
+            List<Long> eligibleIds = cutoff == null ? List.of() : jdbc.queryForList("""
+                    SELECT l.id FROM shadow_ledger_transaction_log l
+                    WHERE l.account_id = ? AND l.core_confirmed = FALSE AND l.id <= ?
+                      AND (l.transaction_type <> 'DEBIT' OR NOT EXISTS (
+                          SELECT 1 FROM saga_state s WHERE s.transaction_id = l.transaction_id
+                            AND s.state NOT IN ('COMPLETED', 'FAILED')))
+                    ORDER BY l.id
+                    """, Long.class, accountId, cutoff);
 
             int discrepancyDetected = 0;
             boolean settled = false;
             for (int attempt = 1; attempt <= BUSY_ACCOUNT_ATTEMPTS && !settled; attempt++) {
                 ShadowLedger.BalanceSnapshot snapshot = shadowLedger.snapshotBalance(accountId);
                 BigDecimal coreBalance = coreBankingAdapter.getAvailableBalance(accountId);
+                // A payment may have entered SUBMITTING or OUTCOME_UNKNOWN
+                // while the core read was in flight. Do not correct the
+                // shadow against a snapshot that cannot settle that payment.
+                if (hasUnresolvedDebit(accountId)) {
+                    return new int[] { 0, 0, 1 };
+                }
                 if (coreBalance.compareTo(snapshot.balance()) == 0) {
                     settled = true;
                 } else if (shadowLedger.reconcileIfUnchanged(accountId, snapshot, coreBalance)) {
@@ -598,14 +603,46 @@ public class ReconciliationService {
                 return new int[] { 0, 0, 1 };
             }
 
-            int confirmed = cutoff == null ? 0 : jdbc.update(
-                    "UPDATE shadow_ledger_transaction_log " +
-                    "SET core_confirmed = TRUE " +
-                    "WHERE account_id = ? AND core_confirmed = FALSE " +
-                    "AND (id <= ? OR transaction_type = 'RECONCILIATION')",
-                    accountId, cutoff);
-            return new int[] { confirmed, discrepancyDetected, 0 };
+            int eligibleConfirmed = confirmEligibleRows(accountId, eligibleIds);
+            // The correction's own audit row is created after the cutoff.
+            int correctionConfirmed = jdbc.update("UPDATE shadow_ledger_transaction_log "
+                    + "SET core_confirmed = TRUE WHERE account_id = ? "
+                    + "AND core_confirmed = FALSE AND transaction_type = 'RECONCILIATION'",
+                    accountId);
+            return new int[] { eligibleConfirmed + correctionConfirmed, discrepancyDetected,
+                    eligibleConfirmed < eligibleIds.size() ? 1 : 0 };
         });
+    }
+
+    private boolean hasUnresolvedDebit(String accountId) {
+        Boolean unresolved = jdbc.queryForObject("""
+                SELECT EXISTS (
+                    SELECT 1 FROM shadow_ledger_transaction_log l
+                    JOIN saga_state s ON s.transaction_id = l.transaction_id
+                    WHERE l.account_id = ? AND l.transaction_type = 'DEBIT'
+                      AND l.core_confirmed = FALSE
+                      AND s.state NOT IN ('COMPLETED', 'FAILED'))
+                """, Boolean.class, accountId);
+        return Boolean.TRUE.equals(unresolved);
+    }
+
+    private int confirmEligibleRows(String accountId, List<Long> eligibleIds) {
+        int confirmed = 0;
+        for (int start = 0; start < eligibleIds.size(); start += CONFIRM_ID_BATCH_SIZE) {
+            List<Long> batch = eligibleIds.subList(start,
+                    Math.min(start + CONFIRM_ID_BATCH_SIZE, eligibleIds.size()));
+            String placeholders = String.join(",", java.util.Collections.nCopies(batch.size(), "?"));
+            List<Object> parameters = new java.util.ArrayList<>();
+            parameters.add(accountId);
+            parameters.addAll(batch);
+            confirmed += jdbc.update("UPDATE shadow_ledger_transaction_log l "
+                    + "SET core_confirmed = TRUE WHERE l.account_id = ? AND l.core_confirmed = FALSE "
+                    + "AND l.id IN (" + placeholders + ") "
+                    + "AND (l.transaction_type <> 'DEBIT' OR NOT EXISTS ("
+                    + "SELECT 1 FROM saga_state s WHERE s.transaction_id = l.transaction_id "
+                    + "AND s.state NOT IN ('COMPLETED', 'FAILED')))", parameters.toArray());
+        }
+        return confirmed;
     }
 
     // ── Internal helpers ───────────────────────────────────────────────────────

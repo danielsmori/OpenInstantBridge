@@ -5,17 +5,17 @@
   "case" : "offline_unknown",
   "currency" : "USD",
   "sources" : {
-    "core" : "synthetic mock with separate balance",
     "bridge" : "running Java service",
     "rail" : "synthetic mock",
-    "infrastructure" : "PostgreSQL Redis RabbitMQ containers"
+    "infrastructure" : "PostgreSQL Redis RabbitMQ containers",
+    "core" : "synthetic mock with separate balance"
   },
   "account_id" : "EVAL-so3",
   "posted_once_transaction_ids" : [ "TXN-EVAL-so3-S3" ],
   "steps" : [ {
     "sequence" : "seed",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:33.521685-05:00",
+    "observed_at" : "2026-12-11T14:52:37.448452-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -31,7 +31,7 @@
   }, {
     "sequence" : "core_offline",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:33.580193-05:00",
+    "observed_at" : "2026-12-11T14:52:37.509324-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -47,7 +47,7 @@
   }, {
     "sequence" : "send_1",
     "record_type" : "bridge-observed",
-    "observed_at" : "2026-12-11T14:36:33.583930-05:00",
+    "observed_at" : "2026-12-11T14:52:37.516869-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -66,7 +66,7 @@
   }, {
     "sequence" : "send_2",
     "record_type" : "bridge-observed",
-    "observed_at" : "2026-12-11T14:36:33.587243-05:00",
+    "observed_at" : "2026-12-11T14:52:37.523838-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -85,7 +85,7 @@
   }, {
     "sequence" : "core_reachable_before_poll",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:33.589072-05:00",
+    "observed_at" : "2026-12-11T14:52:37.526571-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -101,7 +101,7 @@
   }, {
     "sequence" : "recovery_probe",
     "record_type" : "bridge-observed",
-    "observed_at" : "2026-12-11T14:36:33.596790-05:00",
+    "observed_at" : "2026-12-11T14:52:37.543090-05:00",
     "core_available_minor" : 75000,
     "bridge_available_minor" : 75000,
     "window_open" : false,
@@ -111,7 +111,7 @@
     "debit_rows" : 1,
     "unconfirmed_rows" : 1,
     "ledger_rows" : [ {
-      "id" : 53,
+      "id" : 48,
       "transaction_id" : "TXN-EVAL-so3-S3",
       "transaction_type" : "DEBIT",
       "amount" : 250.00,
@@ -132,7 +132,7 @@
   }, {
     "sequence" : "first_auto_recovery",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:33.759993-05:00",
+    "observed_at" : "2026-12-11T14:52:37.705253-05:00",
     "core_available_minor" : 75000,
     "bridge_available_minor" : 75000,
     "window_open" : false,
@@ -142,7 +142,7 @@
     "debit_rows" : 1,
     "unconfirmed_rows" : 0,
     "ledger_rows" : [ {
-      "id" : 53,
+      "id" : 48,
       "transaction_id" : "TXN-EVAL-so3-S3",
       "transaction_type" : "DEBIT",
       "amount" : 250.00,
@@ -155,9 +155,9 @@
       "end_to_end_id" : "E2E-EVAL-so3-S3",
       "state" : "COMPLETED"
     } ],
-    "reconciliation_run_ids" : [ 24 ],
+    "reconciliation_run_ids" : [ 18 ],
     "reconciliation_runs" : [ {
-      "id" : 24,
+      "id" : 18,
       "triggered_by" : "SCHEDULED",
       "successful" : true,
       "discrepancies_detected" : 0,

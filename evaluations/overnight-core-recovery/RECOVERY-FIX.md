@@ -13,18 +13,25 @@ cycle. Both paths ended with the bridge USD 300 above the synthetic core.
 ## Correction
 
 Reconciliation now defers an account while it has an unconfirmed debit whose
-saga is `OUTCOME_UNKNOWN`. It leaves that debit unconfirmed and the recovery
-marker pending. The aggregate window also stays in force when enabled. After
-the saga resolves, the next automatic cycle rereads the core and confirms the
-debit only after that read and any required bridge correction. A failed core
-read leaves the account for a later cycle.
+saga is not terminal, including `SUBMITTING` and `OUTCOME_UNKNOWN`. It captures
+the exact eligible ledger IDs before reading the core, checks again for newly
+unresolved debits after the read, and confirms only those captured IDs. It
+leaves an unresolved debit unconfirmed and the recovery marker pending. The
+aggregate window also stays in force when enabled. After the saga resolves,
+the next automatic cycle rereads the core and confirms the debit only after
+that read and any required bridge correction. A failed core read leaves the
+account for a later cycle.
 
 The integration regression simulates a USD 400 send with a lost rail response:
 the first core read is USD 10,000, and a later resolution changes it to
 USD 9,600. It checks that the first pass keeps the debit and marker pending,
 then that the second pass confirms the debit, clears the cap, and leaves the
-bridge at USD 9,600. The 36-scenario observer exercises the same path for both
-capped and uncapped policies with a USD 300 lost confirmation.
+bridge at USD 9,600. Two additional container-backed regressions cover a
+`SUBMITTING` debit already in the ledger and a new unresolved debit arriving
+during the core read. Both remain unconfirmed with recovery pending, then
+reconcile on a later cycle after final outcome and an available core balance.
+The 36-scenario observer exercises the lost-confirmation path for both capped
+and uncapped policies with a USD 300 send.
 
 ## Evidence and limits
 

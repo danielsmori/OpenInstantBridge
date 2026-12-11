@@ -5,17 +5,17 @@
   "case" : "offline_unknown",
   "currency" : "USD",
   "sources" : {
-    "core" : "synthetic mock with separate balance",
     "bridge" : "running Java service",
     "rail" : "synthetic mock",
-    "infrastructure" : "PostgreSQL Redis RabbitMQ containers"
+    "infrastructure" : "PostgreSQL Redis RabbitMQ containers",
+    "core" : "synthetic mock with separate balance"
   },
   "account_id" : "EVAL-uo1",
   "posted_once_transaction_ids" : [ "TXN-EVAL-uo1-S2", "TXN-EVAL-uo1-S3", "TXN-EVAL-uo1-S1" ],
   "steps" : [ {
     "sequence" : "seed",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:22.891912-05:00",
+    "observed_at" : "2026-12-11T14:52:30.097971-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -31,7 +31,7 @@
   }, {
     "sequence" : "core_offline",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:22.948487-05:00",
+    "observed_at" : "2026-12-11T14:52:30.158085-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 100000,
     "window_open" : false,
@@ -47,7 +47,7 @@
   }, {
     "sequence" : "send_1",
     "record_type" : "bridge-observed",
-    "observed_at" : "2026-12-11T14:36:22.971961-05:00",
+    "observed_at" : "2026-12-11T14:52:30.179797-05:00",
     "core_available_minor" : 100000,
     "bridge_available_minor" : 70000,
     "window_open" : false,
@@ -78,7 +78,7 @@
   }, {
     "sequence" : "send_2",
     "record_type" : "bridge-observed",
-    "observed_at" : "2026-12-11T14:36:22.988261-05:00",
+    "observed_at" : "2026-12-11T14:52:30.192268-05:00",
     "core_available_minor" : 75000,
     "bridge_available_minor" : 45000,
     "window_open" : false,
@@ -121,7 +121,7 @@
   }, {
     "sequence" : "core_reachable_before_poll",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:22.991945-05:00",
+    "observed_at" : "2026-12-11T14:52:30.195466-05:00",
     "core_available_minor" : 75000,
     "bridge_available_minor" : 45000,
     "window_open" : false,
@@ -161,7 +161,7 @@
   }, {
     "sequence" : "recovery_probe",
     "record_type" : "bridge-observed",
-    "observed_at" : "2026-12-11T14:36:23.005680-05:00",
+    "observed_at" : "2026-12-11T14:52:30.205857-05:00",
     "core_available_minor" : 50000,
     "bridge_available_minor" : 20000,
     "window_open" : false,
@@ -216,7 +216,7 @@
   }, {
     "sequence" : "first_auto_recovery",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:23.171534-05:00",
+    "observed_at" : "2026-12-11T14:52:30.365095-05:00",
     "core_available_minor" : 50000,
     "bridge_available_minor" : 20000,
     "window_open" : false,
@@ -274,7 +274,7 @@
   }, {
     "sequence" : "external_confirmation_of_unknown",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:23.181888-05:00",
+    "observed_at" : "2026-12-11T14:52:30.372607-05:00",
     "core_available_minor" : 20000,
     "bridge_available_minor" : 20000,
     "window_open" : false,
@@ -332,7 +332,7 @@
   }, {
     "sequence" : "second_auto_recovery",
     "record_type" : "bridge-observed + simulated-core + simulated-rail",
-    "observed_at" : "2026-12-11T14:36:24.450808-05:00",
+    "observed_at" : "2026-12-11T14:52:31.644952-05:00",
     "core_available_minor" : 20000,
     "bridge_available_minor" : 20000,
     "window_open" : false,
