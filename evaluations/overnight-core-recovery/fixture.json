@@ -1,0 +1,27 @@
+{
+  "schema": "overnight-core-recovery-v1",
+  "currency": "USD",
+  "starting_available_minor": 100000,
+  "instructions": [
+    {"logical_id": "send-1", "amount_minor": 30000},
+    {"logical_id": "send-2", "amount_minor": 25000},
+    {"logical_id": "recovery-probe", "amount_minor": 25000, "phase": "core reachable before automatic poll"}
+  ],
+  "external_debit_minor": 60000,
+  "cap_minor": 50000,
+  "repetitions_per_case_policy": 3,
+  "cases": ["online_control", "offline_settled", "offline_unknown", "external_debit_hidden"],
+  "policies": [
+    {"id": "shipped", "allow_sends": false, "aggregate_cap_minor": null, "auto_recovery": true},
+    {"id": "uncapped", "allow_sends": true, "aggregate_cap_minor": null, "auto_recovery": true},
+    {"id": "capped", "allow_sends": true, "aggregate_cap_minor": 50000, "auto_recovery": true}
+  ],
+  "expected_before_observation": {
+    "online_control": {"all": ["ACSC", "ACSC"]},
+    "offline_settled": {"shipped": ["RJCT:TS01", "RJCT:TS01"], "uncapped": ["ACSC", "ACSC"], "capped": ["ACSC", "RJCT:AM04"]},
+    "offline_unknown": {"shipped": ["RJCT:TS01", "RJCT:TS01"], "uncapped": ["HTTP:503", "ACSC"], "capped": ["HTTP:503", "RJCT:AM04"]},
+    "external_debit_hidden": {"shipped": ["RJCT:TS01", "RJCT:TS01"], "uncapped": ["ACSC", "ACSC"], "capped": ["ACSC", "RJCT:AM04"]}
+  },
+  "expected_recovery_probe": {"shipped": "ACSC", "uncapped": "ACSC", "capped": "RJCT:AM04"},
+  "scope": "Synthetic core and rail; PostgreSQL, Redis, and RabbitMQ are real containers. External debit visible to bridge is not exercised because no supported cross-channel feed is present."
+}

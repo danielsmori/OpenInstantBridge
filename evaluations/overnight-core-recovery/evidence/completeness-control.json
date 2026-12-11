@@ -1,0 +1,8 @@
+{
+  "mutation": "removed send_2 rail_attempts from a copy",
+  "source_run_id": "capped-external_debit_hidden-1",
+  "assessment": {
+    "verdict": "undetermined",
+    "reason": "missing required send_2 observation"
+  }
+}

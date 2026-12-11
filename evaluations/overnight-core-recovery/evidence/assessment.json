@@ -1,0 +1,675 @@
+{
+  "schema": "overnight-core-recovery-assessment-v1",
+  "fixture": "evaluations/overnight-core-recovery/fixture.json",
+  "totals": {
+    "pass": 36
+  },
+  "results": {
+    "capped-external_debit_hidden-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 10000,
+      "bridge_final_minor": 10000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-external_debit_hidden-1.json"
+    },
+    "capped-external_debit_hidden-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 10000,
+      "bridge_final_minor": 10000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-external_debit_hidden-2.json"
+    },
+    "capped-external_debit_hidden-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 10000,
+      "bridge_final_minor": 10000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-external_debit_hidden-3.json"
+    },
+    "capped-offline_settled-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 70000,
+      "bridge_final_minor": 70000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-offline_settled-1.json"
+    },
+    "capped-offline_settled-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 70000,
+      "bridge_final_minor": 70000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-offline_settled-2.json"
+    },
+    "capped-offline_settled-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "ACSC",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 70000,
+      "bridge_final_minor": 70000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-offline_settled-3.json"
+    },
+    "capped-offline_unknown-1": {
+      "verdict": "pass",
+      "expected": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 70000,
+      "bridge_final_minor": 100000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-offline_unknown-1.json"
+    },
+    "capped-offline_unknown-2": {
+      "verdict": "pass",
+      "expected": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 70000,
+      "bridge_final_minor": 100000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-offline_unknown-2.json"
+    },
+    "capped-offline_unknown-3": {
+      "verdict": "pass",
+      "expected": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "actual": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "core_final_minor": 70000,
+      "bridge_final_minor": 100000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-offline_unknown-3.json"
+    },
+    "capped-online_control-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-online_control-1.json"
+    },
+    "capped-online_control-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-online_control-2.json"
+    },
+    "capped-online_control-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "capped-online_control-3.json"
+    },
+    "shipped-external_debit_hidden-1": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 15000,
+      "bridge_final_minor": 15000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-external_debit_hidden-1.json"
+    },
+    "shipped-external_debit_hidden-2": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 15000,
+      "bridge_final_minor": 15000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-external_debit_hidden-2.json"
+    },
+    "shipped-external_debit_hidden-3": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 15000,
+      "bridge_final_minor": 15000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-external_debit_hidden-3.json"
+    },
+    "shipped-offline_settled-1": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 75000,
+      "bridge_final_minor": 75000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-offline_settled-1.json"
+    },
+    "shipped-offline_settled-2": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 75000,
+      "bridge_final_minor": 75000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-offline_settled-2.json"
+    },
+    "shipped-offline_settled-3": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 75000,
+      "bridge_final_minor": 75000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-offline_settled-3.json"
+    },
+    "shipped-offline_unknown-1": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 75000,
+      "bridge_final_minor": 75000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-offline_unknown-1.json"
+    },
+    "shipped-offline_unknown-2": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 75000,
+      "bridge_final_minor": 75000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-offline_unknown-2.json"
+    },
+    "shipped-offline_unknown-3": {
+      "verdict": "pass",
+      "expected": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "actual": [
+        "RJCT:TS01",
+        "RJCT:TS01",
+        "ACSC"
+      ],
+      "core_final_minor": 75000,
+      "bridge_final_minor": 75000,
+      "rail_attempts": 1,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-offline_unknown-3.json"
+    },
+    "shipped-online_control-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-online_control-1.json"
+    },
+    "shipped-online_control-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-online_control-2.json"
+    },
+    "shipped-online_control-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "shipped-online_control-3.json"
+    },
+    "uncapped-external_debit_hidden-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": -40000,
+      "bridge_final_minor": -40000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-external_debit_hidden-1.json"
+    },
+    "uncapped-external_debit_hidden-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": -40000,
+      "bridge_final_minor": -40000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-external_debit_hidden-2.json"
+    },
+    "uncapped-external_debit_hidden-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": -40000,
+      "bridge_final_minor": -40000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-external_debit_hidden-3.json"
+    },
+    "uncapped-offline_settled-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 20000,
+      "bridge_final_minor": 20000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-offline_settled-1.json"
+    },
+    "uncapped-offline_settled-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 20000,
+      "bridge_final_minor": 20000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-offline_settled-2.json"
+    },
+    "uncapped-offline_settled-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 20000,
+      "bridge_final_minor": 20000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-offline_settled-3.json"
+    },
+    "uncapped-offline_unknown-1": {
+      "verdict": "pass",
+      "expected": [
+        "HTTP:503",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "HTTP:503",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 20000,
+      "bridge_final_minor": 50000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-offline_unknown-1.json"
+    },
+    "uncapped-offline_unknown-2": {
+      "verdict": "pass",
+      "expected": [
+        "HTTP:503",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "HTTP:503",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 20000,
+      "bridge_final_minor": 50000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-offline_unknown-2.json"
+    },
+    "uncapped-offline_unknown-3": {
+      "verdict": "pass",
+      "expected": [
+        "HTTP:503",
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "HTTP:503",
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 20000,
+      "bridge_final_minor": 50000,
+      "rail_attempts": 3,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-offline_unknown-3.json"
+    },
+    "uncapped-online_control-1": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-online_control-1.json"
+    },
+    "uncapped-online_control-2": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-online_control-2.json"
+    },
+    "uncapped-online_control-3": {
+      "verdict": "pass",
+      "expected": [
+        "ACSC",
+        "ACSC"
+      ],
+      "actual": [
+        "ACSC",
+        "ACSC"
+      ],
+      "core_final_minor": 45000,
+      "bridge_final_minor": 45000,
+      "rail_attempts": 2,
+      "window_open": false,
+      "pending": false,
+      "trace": "uncapped-online_control-3.json"
+    }
+  }
+}
