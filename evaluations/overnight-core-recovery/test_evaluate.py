@@ -62,6 +62,38 @@ class VerifierGateTest(unittest.TestCase):
         path.write_text(json.dumps(trace))
         self.assertNotEqual(self.run_gate().returncode, 0)
 
+    def test_missing_terminal_recovery_makes_balance_undetermined(self):
+        path = self.raw / "capped-offline_unknown-1.json"
+        trace = json.loads(path.read_text())
+        self.assertEqual(trace["steps"][-1]["sequence"], "second_auto_recovery")
+        preceding = trace["steps"][-2]
+        self.assertIsNotNone(preceding["bridge_available_minor"])
+        self.assertIsNotNone(preceding["core_available_minor"])
+        trace["steps"].pop()
+        path.write_text(json.dumps(trace))
+
+        run = self.run_gate()
+        self.assertNotEqual(run.returncode, 0)
+        result = json.loads(self.output.read_text())["results"]["capped-offline_unknown-1"]
+        self.assertEqual(result["routing"]["verdict"], "expected")
+        self.assertEqual(result["balance"]["terminal_observation"], "second_auto_recovery")
+        self.assertEqual(result["balance"]["evidence"], "incomplete")
+        self.assertEqual(result["balance"]["verdict"], "undetermined")
+        self.assertIsNone(result["balance"]["bridge_minus_core_minor"])
+        self.assertIn("second_auto_recovery", result["balance"]["missing"])
+
+    def test_out_of_order_recovery_makes_balance_undetermined(self):
+        path = self.raw / "capped-offline_unknown-1.json"
+        trace = json.loads(path.read_text())
+        trace["steps"][-2], trace["steps"][-3] = trace["steps"][-3], trace["steps"][-2]
+        path.write_text(json.dumps(trace))
+
+        run = self.run_gate()
+        self.assertNotEqual(run.returncode, 0)
+        result = json.loads(self.output.read_text())["results"]["capped-offline_unknown-1"]
+        self.assertEqual(result["balance"]["verdict"], "undetermined")
+        self.assertIn("ordered recovery observations", result["balance"]["missing"])
+
 
 if __name__ == "__main__":
     unittest.main()

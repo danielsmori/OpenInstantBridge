@@ -30,7 +30,9 @@ difference. The table below groups identical three-repetition results;
 each linked trace is the first repetition. All 36 routing decisions
 matched the predeclared fixture; 30 final balances agreed and six
 complete lost-confirmation traces had the bridge USD 300.00 above the
-synthetic core. A complete mismatch is a valid experimental result.
+synthetic core. The verifier reads each final balance from the terminal
+observation named by that scenario's ordered fixture. A complete mismatch is a
+valid experimental result.
 
 | Policy / case | Observed decisions | Final bridge | Final synthetic core | Bridge minus core | Routing | Balance | Evidence | Example trace |
 |---|---|---:|---:|---:|---|---|---|---|

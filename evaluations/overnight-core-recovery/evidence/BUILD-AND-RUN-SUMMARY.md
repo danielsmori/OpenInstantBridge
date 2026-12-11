@@ -32,3 +32,14 @@ completeness control removed one rail-attempt observation from an in-memory
 copy and returned `undetermined` routing with incomplete evidence; the
 original trace remained unchanged. The public-checkout reproduction procedure
 and tested PR commit are recorded in the PR description.
+
+The verifier now requires scenario-specific recovery observations in fixture
+order and reads final balances only from the named terminal observation. A
+regression copy of `capped-offline_unknown-1` with `second_auto_recovery`
+removed retains earlier balances but exits nonzero with incomplete final-balance
+evidence and an `undetermined` balance verdict. Seven evaluator tests pass,
+including an out-of-order recovery control. Both the original committed traces
+and the previously generated public-checkout traces were rescored unchanged:
+each dataset still has 36 expected routing outcomes, 30 agreeing balances,
+six +USD 300.00 bridge-minus-core lost-confirmation mismatches, and 36 complete
+evidence sets. The original raw trace files were not edited.

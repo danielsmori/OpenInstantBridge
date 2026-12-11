@@ -36,11 +36,23 @@ def assess(trace, fixture):
         steps = []
         routing_missing.append("steps")
         balance_missing.append("steps")
+    if any(not isinstance(row, dict) for row in steps):
+        balance_missing.append("structured recovery observations")
     names = [row.get("sequence") for row in steps if isinstance(row, dict)]
     if len(names) != len(set(names)):
         routing_missing.append("unique step sequence")
         balance_missing.append("unique step sequence")
     by_name = {row.get("sequence"): row for row in steps if isinstance(row, dict)}
+    order_spec = fixture["required_observations"][case]
+    required_order = order_spec.get(policy, order_spec.get("all"))
+    terminal_observation = required_order[-1]
+    if names != required_order:
+        balance_missing.append("ordered recovery observations")
+        for name in required_order:
+            if name not in by_name:
+                balance_missing.append(name)
+    if names and names[-1] != terminal_observation:
+        balance_missing.append(f"terminal observation: {terminal_observation}")
     decision_names = ["send_1", "send_2"] + ([] if case == "online_control" else ["recovery_probe"])
     observed = []
     for name in decision_names:
@@ -74,14 +86,14 @@ def assess(trace, fixture):
                          "expected": expected, "observed": observed,
                          "missing": sorted(set(routing_missing))}
 
-    final = steps[-1] if steps and isinstance(steps[-1], dict) else {}
+    # A preceding snapshot is never a substitute for the scenario's terminal
+    # recovery observation, even if its numeric balances happen to match.
+    final = by_name.get(terminal_observation, {}) if names == required_order else {}
     bridge, core = final.get("bridge_available_minor"), final.get("core_available_minor")
     if not integer(bridge):
         balance_missing.append("final.bridge_available_minor")
     if not integer(core):
         balance_missing.append("final.core_available_minor")
-    if not integer(final.get("rail_attempts")):
-        routing_missing.append("final.rail_attempts")
     posted_ids = trace.get("posted_once_transaction_ids")
     if not isinstance(posted_ids, list) or not all(isinstance(x, str) for x in posted_ids):
         balance_missing.append("posted_once_transaction_ids")
@@ -96,16 +108,18 @@ def assess(trace, fixture):
         expected_core = fixture["starting_available_minor"] - external - posted
         if core != expected_core:
             integrity_errors.append(f"synthetic-core arithmetic {core} != {expected_core}")
-    if routing_complete and integer(final.get("rail_attempts")):
+    last_decision = by_name.get(decision_names[-1], {})
+    if routing_complete and integer(last_decision.get("rail_attempts")):
         expected_attempts = sum(x in ("ACSC", "HTTP:503") for x in observed)
-        if final["rail_attempts"] != expected_attempts:
-            integrity_errors.append(f"rail attempts {final['rail_attempts']} != {expected_attempts}")
+        if last_decision["rail_attempts"] != expected_attempts:
+            integrity_errors.append(f"rail attempts {last_decision['rail_attempts']} != {expected_attempts}")
     balance_complete = not balance_missing
     difference = bridge - core if balance_complete else None
     expected_difference = fixture["expected_final_bridge_minus_core_minor"][case][policy]
     result["balance"] = {
         "evidence": "complete" if balance_complete else "incomplete",
         "verdict": ("agree" if difference == 0 else "mismatch") if balance_complete else "undetermined",
+        "terminal_observation": terminal_observation,
         "currency": trace.get("currency"), "bridge_final_minor": bridge if integer(bridge) else None,
         "synthetic_core_final_minor": core if integer(core) else None,
         "bridge_minus_core_minor": difference, "expected_bridge_minus_core_minor": expected_difference,
@@ -113,13 +127,8 @@ def assess(trace, fixture):
         "missing": sorted(set(balance_missing))}
     if balance_complete and difference != expected_difference:
         integrity_errors.append(f"signed difference {difference} != expected {expected_difference}")
-    # A missing rail observation makes routing undetermined even if the final
-    # two balances are present. It does not erase a separately observed balance.
-    routing_complete = routing_complete and "final.rail_attempts" not in routing_missing
-    if not routing_complete:
-        result["routing"]["evidence"] = "incomplete"
-        result["routing"]["verdict"] = "undetermined"
-        result["routing"]["missing"] = sorted(set(routing_missing))
+    # Recovery completeness affects balance evidence; a missing later recovery
+    # step does not erase the independently recorded router decisions.
     result["evidence"] = {"routing": result["routing"]["evidence"],
                           "balance": result["balance"]["evidence"],
                           "overall": "complete" if routing_complete and balance_complete else "incomplete",
@@ -189,13 +198,14 @@ def render_table(results):
              "Balance compares the final bridge and synthetic-core values. "
              "Evidence is reported separately for each conclusion. "
              "A complete balance mismatch is a valid experimental observation.", "",
-             "| Trace | Routing | Balance | Routing evidence | Balance evidence | "
+             "| Trace | Terminal observation | Routing | Balance | Routing evidence | Balance evidence | "
              "Bridge | Synthetic core | Bridge minus core | Currency |",
-             "|---|---|---|---|---|---:|---:|---:|---|" ]
+             "|---|---|---|---|---|---|---:|---:|---:|---|" ]
     for run_id, result in sorted(results.items()):
         balance = result["balance"]
         lines.append(
-            f"| [{run_id}](raw/{run_id}.json) | {result['routing']['verdict']} | "
+            f"| [{run_id}](raw/{run_id}.json) | {balance['terminal_observation']} | "
+            f"{result['routing']['verdict']} | "
             f"{balance['verdict']} | {result['routing']['evidence']} | "
             f"{balance['evidence']} | {money(balance['bridge_final_minor'])} | "
             f"{money(balance['synthetic_core_final_minor'])} | "

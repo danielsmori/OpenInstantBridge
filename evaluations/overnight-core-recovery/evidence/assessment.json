@@ -39,6 +39,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 10000,
         "synthetic_core_final_minor": 10000,
@@ -77,6 +78,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 10000,
         "synthetic_core_final_minor": 10000,
@@ -115,6 +117,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 10000,
         "synthetic_core_final_minor": 10000,
@@ -153,6 +156,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 70000,
         "synthetic_core_final_minor": 70000,
@@ -191,6 +195,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 70000,
         "synthetic_core_final_minor": 70000,
@@ -229,6 +234,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 70000,
         "synthetic_core_final_minor": 70000,
@@ -267,6 +273,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "mismatch",
+        "terminal_observation": "second_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 100000,
         "synthetic_core_final_minor": 70000,
@@ -305,6 +312,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "mismatch",
+        "terminal_observation": "second_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 100000,
         "synthetic_core_final_minor": 70000,
@@ -343,6 +351,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "mismatch",
+        "terminal_observation": "second_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 100000,
         "synthetic_core_final_minor": 70000,
@@ -379,6 +388,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -415,6 +425,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -451,6 +462,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -489,6 +501,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 15000,
         "synthetic_core_final_minor": 15000,
@@ -527,6 +540,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 15000,
         "synthetic_core_final_minor": 15000,
@@ -565,6 +579,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 15000,
         "synthetic_core_final_minor": 15000,
@@ -603,6 +618,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 75000,
         "synthetic_core_final_minor": 75000,
@@ -641,6 +657,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 75000,
         "synthetic_core_final_minor": 75000,
@@ -679,6 +696,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 75000,
         "synthetic_core_final_minor": 75000,
@@ -717,6 +735,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 75000,
         "synthetic_core_final_minor": 75000,
@@ -755,6 +774,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 75000,
         "synthetic_core_final_minor": 75000,
@@ -793,6 +813,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 75000,
         "synthetic_core_final_minor": 75000,
@@ -829,6 +850,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -865,6 +887,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -901,6 +924,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -939,6 +963,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": -40000,
         "synthetic_core_final_minor": -40000,
@@ -977,6 +1002,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": -40000,
         "synthetic_core_final_minor": -40000,
@@ -1015,6 +1041,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": -40000,
         "synthetic_core_final_minor": -40000,
@@ -1053,6 +1080,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 20000,
         "synthetic_core_final_minor": 20000,
@@ -1091,6 +1119,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 20000,
         "synthetic_core_final_minor": 20000,
@@ -1129,6 +1158,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "first_auto_recovery",
         "currency": "USD",
         "bridge_final_minor": 20000,
         "synthetic_core_final_minor": 20000,
@@ -1167,6 +1197,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "mismatch",
+        "terminal_observation": "second_poll_no_cycle",
         "currency": "USD",
         "bridge_final_minor": 50000,
         "synthetic_core_final_minor": 20000,
@@ -1205,6 +1236,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "mismatch",
+        "terminal_observation": "second_poll_no_cycle",
         "currency": "USD",
         "bridge_final_minor": 50000,
         "synthetic_core_final_minor": 20000,
@@ -1243,6 +1275,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "mismatch",
+        "terminal_observation": "second_poll_no_cycle",
         "currency": "USD",
         "bridge_final_minor": 50000,
         "synthetic_core_final_minor": 20000,
@@ -1279,6 +1312,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -1315,6 +1349,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,
@@ -1351,6 +1386,7 @@
       "balance": {
         "evidence": "complete",
         "verdict": "agree",
+        "terminal_observation": "send_2",
         "currency": "USD",
         "bridge_final_minor": 45000,
         "synthetic_core_final_minor": 45000,

@@ -43,6 +43,10 @@ predeclared routing or balance result. The separate copied-trace completeness
 control must make routing `undetermined` and evidence `incomplete`.
 The generated assessment includes separate `routing`, `balance`, and `evidence`
 objects per run. `evidence/TRACE-RESULTS.md` presents those fields as a table.
+`fixture.json` declares the required observation sequence for each scenario
+(and policy where recovery differs). The verifier requires that order and reads
+the final balances only from its named terminal observation. Removing a later
+recovery step cannot turn a preceding balance snapshot into a final verdict.
 
 Expected final counts for **each** 36-trace set are routing expected 36,
 final balances agree 30 / mismatch 6, evidence complete 36. All six mismatches

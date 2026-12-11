@@ -26,6 +26,7 @@
     "balance": {
       "evidence": "complete",
       "verdict": "mismatch",
+      "terminal_observation": "second_auto_recovery",
       "currency": "USD",
       "bridge_final_minor": 100000,
       "synthetic_core_final_minor": 70000,
