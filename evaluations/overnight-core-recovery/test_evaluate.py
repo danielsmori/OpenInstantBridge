@@ -1,0 +1,67 @@
+"""Negative controls for the strict trace verifier; uses only committed evidence."""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "evidence" / "raw"
+FIXTURE = ROOT / "fixture.json"
+EVALUATOR = ROOT / "evaluate.py"
+
+
+class VerifierGateTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.raw = Path(self.temp.name) / "raw"
+        shutil.copytree(SOURCE, self.raw)
+        self.output = Path(self.temp.name) / "assessment.json"
+
+    def run_gate(self):
+        return subprocess.run(
+            [sys.executable, str(EVALUATOR), str(FIXTURE), str(self.raw), str(self.output)],
+            capture_output=True, text=True, check=False)
+
+    def test_original_traces_and_separate_incomplete_control(self):
+        run = self.run_gate()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        result = json.loads(self.output.read_text())
+        self.assertEqual(result["totals"], {
+            "routing": {"expected": 36},
+            "balance": {"agree": 30, "mismatch": 6},
+            "evidence": {"complete": 36},
+        })
+        control = json.loads(self.output.with_name("completeness-control.json").read_text())
+        self.assertEqual(control["assessment"]["routing"]["verdict"], "undetermined")
+        self.assertEqual(control["assessment"]["evidence"]["overall"], "incomplete")
+
+    def test_missing_trace_fails(self):
+        (self.raw / "capped-offline_unknown-1.json").unlink()
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_duplicate_trace_fails(self):
+        shutil.copy2(self.raw / "capped-offline_unknown-1.json", self.raw / "duplicate.json")
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_incomplete_trace_fails(self):
+        path = self.raw / "capped-offline_unknown-1.json"
+        trace = json.loads(path.read_text())
+        next(x for x in trace["steps"] if x["sequence"] == "send_2").pop("rail_attempts")
+        path.write_text(json.dumps(trace))
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_unexpected_balance_result_fails(self):
+        path = self.raw / "capped-offline_unknown-1.json"
+        trace = json.loads(path.read_text())
+        trace["steps"][-1]["bridge_available_minor"] = trace["steps"][-1]["core_available_minor"]
+        path.write_text(json.dumps(trace))
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

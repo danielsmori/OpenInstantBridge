@@ -13,8 +13,11 @@ An opt-in USD 500 aggregate cap allowed the first send, then declined the
 second and a USD 250 probe after the core became reachable but before
 reconciliation. The uncapped comparator allowed both outage sends. These
 outcomes came through the actual middleware outbound router, not a separate
-reference-payment endpoint. The predeclared fixture, 36 complete raw traces
-and evaluator assessment are in `fixture.json` and `evidence/`.
+reference-payment endpoint. The predeclared fixture, 36 complete raw traces, separate verdicts and
+evaluator assessment are in `fixture.json` and `evidence/`. Routing was expected
+in 36/36, final balances agreed in 30/36 and differed in 6/36, and evidence was
+complete in 36/36. All six differences were +USD 300.00 (bridge minus core) in
+the capped and uncapped lost-confirmation repetitions.
 
 The limit matters for a provider's decision. A separate synthetic USD 600
 debit reached the core fixture during the outage but was invisible to the

@@ -23,5 +23,11 @@
     "external_debit_hidden": {"shipped": ["RJCT:TS01", "RJCT:TS01"], "uncapped": ["ACSC", "ACSC"], "capped": ["ACSC", "RJCT:AM04"]}
   },
   "expected_recovery_probe": {"shipped": "ACSC", "uncapped": "ACSC", "capped": "RJCT:AM04"},
+  "expected_final_bridge_minus_core_minor": {
+    "online_control": {"shipped": 0, "uncapped": 0, "capped": 0},
+    "offline_settled": {"shipped": 0, "uncapped": 0, "capped": 0},
+    "offline_unknown": {"shipped": 0, "uncapped": 30000, "capped": 30000},
+    "external_debit_hidden": {"shipped": 0, "uncapped": 0, "capped": 0}
+  },
   "scope": "Synthetic core and rail; PostgreSQL, Redis, and RabbitMQ are real containers. External debit visible to bridge is not exercised because no supported cross-channel feed is present."
 }

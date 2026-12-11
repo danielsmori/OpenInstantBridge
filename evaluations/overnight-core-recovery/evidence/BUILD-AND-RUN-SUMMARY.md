@@ -24,8 +24,11 @@ short synthetic IDs and records the absence of a second cycle. No production
 code was changed. Intermediate successful runs preceded the final
 before-reconciliation probe; only the final 36 traces are in `evidence/raw/`.
 
-The final evaluator result is 36 `pass` trace/fixture verdicts. The evaluator's
+The updated evaluator separates the results: 36/36 expected routing decisions,
+30/36 agreeing final balances, 6/36 complete observed balance mismatches, and
+36/36 complete evidence sets. The six capped and uncapped lost-confirmation
+runs each have a USD +300.00 signed bridge-minus-core difference. The
 completeness control removed one rail-attempt observation from an in-memory
-copy of a trace and returned `undetermined`; the original trace remained
-unchanged. A `pass` does not imply balance safety: the report calls out
-negative and stale-balance observations separately.
+copy and returned `undetermined` routing with incomplete evidence; the
+original trace remained unchanged. The public-checkout reproduction procedure
+and tested PR commit are recorded in the PR description.

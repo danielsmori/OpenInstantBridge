@@ -1,8 +1,44 @@
 {
-  "mutation": "removed send_2 rail_attempts from a copy",
-  "source_run_id": "capped-external_debit_hidden-1",
+  "mutation": "removed send_2 rail_attempts from a copy; original trace preserved",
+  "source_run_id": "capped-offline_unknown-1",
   "assessment": {
-    "verdict": "undetermined",
-    "reason": "missing required send_2 observation"
+    "run_id": "capped-offline_unknown-1",
+    "policy": "capped",
+    "case": "offline_unknown",
+    "currency": "USD",
+    "routing": {
+      "evidence": "incomplete",
+      "verdict": "undetermined",
+      "expected": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "observed": [
+        "HTTP:503",
+        "RJCT:AM04",
+        "RJCT:AM04"
+      ],
+      "missing": [
+        "send_2.rail_attempts"
+      ]
+    },
+    "balance": {
+      "evidence": "complete",
+      "verdict": "mismatch",
+      "currency": "USD",
+      "bridge_final_minor": 100000,
+      "synthetic_core_final_minor": 70000,
+      "bridge_minus_core_minor": 30000,
+      "expected_bridge_minus_core_minor": 30000,
+      "expected_difference_observed": true,
+      "missing": []
+    },
+    "evidence": {
+      "routing": "incomplete",
+      "balance": "complete",
+      "overall": "incomplete",
+      "integrity_errors": []
+    }
   }
 }

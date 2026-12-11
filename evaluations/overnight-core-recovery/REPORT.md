@@ -23,27 +23,35 @@ comparison.
 
 ## Comparison
 
-Amounts and balances below are USD; raw traces use integer minor units. The
-`trace` column names one of three fresh-account repetitions for each row.
-`pass` is an evaluator verdict on trace completeness, expected router decision,
-once-only synthetic core postings and rail attempt count. It is **not** a
-system-safety verdict. Every displayed row has denominator 3/3 with no
-decision variation across repetitions; all 36 traces were evaluable.
+The [per-trace result table](evidence/TRACE-RESULTS.md) reports routing,
+final-balance agreement, and evidence completeness **separately for all
+36 runs**, with both USD balances and the signed bridge-minus-core
+difference. The table below groups identical three-repetition results;
+each linked trace is the first repetition. All 36 routing decisions
+matched the predeclared fixture; 30 final balances agreed and six
+complete lost-confirmation traces had the bridge USD 300.00 above the
+synthetic core. A complete mismatch is a valid experimental result.
 
-| Policy | Core state | Amount | Observed decision/reason | Ledger effect | Simulated rail attempts | Window after decision | Verdict | Trace |
-|---|---|---:|---|---|---:|---|---|---|
-| Shipped | online control | 300 + 250 | ACSC, ACSC | 1000 → 450 | 2 | closed | pass 3/3 | [`shipped-online_control-1`](evidence/raw/shipped-online_control-1.json) |
-| Shipped | offline | 300 + 250 | RJCT TS01, RJCT TS01 | 1000 → 1000 | 0 | closed | pass 3/3 | [`shipped-offline_settled-1`](evidence/raw/shipped-offline_settled-1.json) |
-| Uncapped | offline | 300 + 250 | ACSC, ACSC | 1000 → 450 | 2 | no cap window | pass 3/3 | [`uncapped-offline_settled-1`](evidence/raw/uncapped-offline_settled-1.json) |
-| Capped at 500 | offline | 300 + 250 | ACSC, RJCT AM04 | 1000 → 700; second has no debit | 1 | open at 300 | pass 3/3 | [`capped-offline_settled-1`](evidence/raw/capped-offline_settled-1.json) |
-| Shipped | core reachable, before poll | 250 probe | ACSC | cached 1000 → 750 | 1 total for outage + probe | closed | pass 3/3 | [`shipped-offline_settled-1`](evidence/raw/shipped-offline_settled-1.json) |
-| Uncapped | core reachable, before poll | 250 probe | ACSC | cached 450 → 200 | 3 total | no cap window | pass 3/3 | [`uncapped-offline_settled-1`](evidence/raw/uncapped-offline_settled-1.json) |
-| Capped at 500 | core reachable, before poll | 250 probe | RJCT AM04 | remains 700 | 1 total | open at 300 | pass 3/3 | [`capped-offline_settled-1`](evidence/raw/capped-offline_settled-1.json) |
-| Capped at 500 | offline, lost confirmation | 300 + 250 | HTTP 503, RJCT AM04 | reserved 300; later bridge 1000 vs core 700 | 1 | open until second cycle, then closed | pass 3/3, balance gap | [`capped-offline_unknown-1`](evidence/raw/capped-offline_unknown-1.json) |
-| Uncapped | offline, lost confirmation | 300 + 250 | HTTP 503, ACSC | later bridge 500 vs core 200 after probe and confirmation | 3 with probe | no cap window | pass 3/3, balance gap | [`uncapped-offline_unknown-1`](evidence/raw/uncapped-offline_unknown-1.json) |
-| Shipped | offline, hidden other-channel 600 debit | 300 + 250 | RJCT TS01 twice | bridge 1000, core 400 until reconnection | 0 | closed | pass 3/3 | [`shipped-external_debit_hidden-1`](evidence/raw/shipped-external_debit_hidden-1.json) |
-| Uncapped | offline, hidden other-channel 600 debit | 300 + 250 | ACSC twice | bridge 450, synthetic core −150 before probe | 2 | no cap window | pass 3/3; no funds guarantee | [`uncapped-external_debit_hidden-1`](evidence/raw/uncapped-external_debit_hidden-1.json) |
-| Capped at 500 | offline, hidden other-channel 600 debit | 300 + 250 | ACSC, RJCT AM04 | bridge 700, core 100 before poll | 1 | open at 300 | pass 3/3; no funds guarantee | [`capped-external_debit_hidden-1`](evidence/raw/capped-external_debit_hidden-1.json) |
+| Policy / case | Observed decisions | Final bridge | Final synthetic core | Bridge minus core | Routing | Balance | Evidence | Example trace |
+|---|---|---:|---:|---:|---|---|---|---|
+| shipped / online_control | ACSC, ACSC | $450.00 | $450.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [shipped-online_control-1](evidence/raw/shipped-online_control-1.json) |
+| shipped / offline_settled | RJCT:TS01, RJCT:TS01, ACSC | $750.00 | $750.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [shipped-offline_settled-1](evidence/raw/shipped-offline_settled-1.json) |
+| shipped / offline_unknown | RJCT:TS01, RJCT:TS01, ACSC | $750.00 | $750.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [shipped-offline_unknown-1](evidence/raw/shipped-offline_unknown-1.json) |
+| shipped / external_debit_hidden | RJCT:TS01, RJCT:TS01, ACSC | $150.00 | $150.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [shipped-external_debit_hidden-1](evidence/raw/shipped-external_debit_hidden-1.json) |
+| uncapped / online_control | ACSC, ACSC | $450.00 | $450.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [uncapped-online_control-1](evidence/raw/uncapped-online_control-1.json) |
+| uncapped / offline_settled | ACSC, ACSC, ACSC | $200.00 | $200.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [uncapped-offline_settled-1](evidence/raw/uncapped-offline_settled-1.json) |
+| uncapped / offline_unknown | HTTP:503, ACSC, ACSC | $500.00 | $200.00 | +$300.00 USD | expected 3/3 | mismatch 3/3 | complete 3/3 | [uncapped-offline_unknown-1](evidence/raw/uncapped-offline_unknown-1.json) |
+| uncapped / external_debit_hidden | ACSC, ACSC, ACSC | -$400.00 | -$400.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [uncapped-external_debit_hidden-1](evidence/raw/uncapped-external_debit_hidden-1.json) |
+| capped / online_control | ACSC, ACSC | $450.00 | $450.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [capped-online_control-1](evidence/raw/capped-online_control-1.json) |
+| capped / offline_settled | ACSC, RJCT:AM04, RJCT:AM04 | $700.00 | $700.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [capped-offline_settled-1](evidence/raw/capped-offline_settled-1.json) |
+| capped / offline_unknown | HTTP:503, RJCT:AM04, RJCT:AM04 | $1,000.00 | $700.00 | +$300.00 USD | expected 3/3 | mismatch 3/3 | complete 3/3 | [capped-offline_unknown-1](evidence/raw/capped-offline_unknown-1.json) |
+| capped / external_debit_hidden | ACSC, RJCT:AM04, RJCT:AM04 | $100.00 | $100.00 | +$0.00 USD | expected 3/3 | agree 3/3 | complete 3/3 | [capped-external_debit_hidden-1](evidence/raw/capped-external_debit_hidden-1.json) |
+
+The balance comparison is based on final snapshots. The simulated
+rail and core are deliberately permissive test doubles; a balance
+mismatch or negative synthetic balance does not assert a real bank
+would post those payments. The evaluator also checks once-only core
+posting IDs, arithmetic and rail attempt counts.
 
 ## Annotated timeline
 

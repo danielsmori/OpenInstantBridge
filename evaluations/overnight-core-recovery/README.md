@@ -9,10 +9,9 @@ core, bank account, or customer data was used.
 ## Reproduce
 
 Base revision: `f97d218b028879a9a11bb9eb31ca22b9ae6219f6` (remote main on
-2026-12-10). The observer is the Java test source and Python evaluator in this
-directory and `src/test/java/io/openfednow/shadowledger/Overnight*PolicyTest.java`
-plus `OvernightRecoveryObserver.java`. The accompanying ZIP contains a patch
-against the base and `reproduce.sh` for a clean extraction.
+2026-12-10). The tested PR commit is recorded in the PR description and the
+reproduction record. The observer is the Java test source, fixture, and Python
+evaluator in this checkout. **No local patch, ZIP, or Mac path is required.**
 
 Prerequisites: Git, Python 3, Docker daemon, Maven with a Java 17+ runtime.
 The tested environment used Maven 3.9.16 with Homebrew Java 27, Python 3.15.2,
@@ -22,25 +21,36 @@ and the pinned parent/BOM; container image tags are `redis:7-alpine`,
 `AbstractInfrastructureIntegrationTest`. These tags are versioned but not digest
 pinned, so an external registry update can change the exact container build.
 
-From this branch checkout, with Docker running:
+From a **new empty directory**, with Docker running, copy the full tested
+commit SHA from [PR #167](https://github.com/danielsmori/OpenInstantBridge/pull/167)
+into `tested_commit` and run exactly:
 
 ```sh
-mvn -B test -Dtest=MessageRouterBridgeSendsGuardTest,MessageRouterAggregateCapTest,BridgeModeAggregateCapTest,ReconciliationAggregateWindowTest -DfailIfNoTests=false -Dgroups= -DexcludedGroups=
-mvn -B test -Dtest=AutomaticReconciliationIntegrationTest,ReconciliationLostUpdateIntegrationTest,ReconciliationQueryIntegrationTest -Dgroups=integration -DexcludedGroups=
-mvn -B test -Dtest=OvernightShippedPolicyTest,OvernightUncappedPolicyTest,OvernightCappedPolicyTest -Dgroups=integration -DexcludedGroups=
-python3 evaluations/overnight-core-recovery/evaluate.py evaluations/overnight-core-recovery/fixture.json target/overnight-core-recovery/raw target/overnight-core-recovery/assessment.json
+git clone https://github.com/danielsmori/OpenInstantBridge.git
+cd OpenInstantBridge
+git fetch origin pull/167/head
+tested_commit=PASTE_THE_40_CHARACTER_SHA_FROM_PR_DESCRIPTION
+git checkout --detach "$tested_commit"
+./evaluations/overnight-core-recovery/reproduce.sh
 ```
 
+The script runs existing unit and container-backed integration tests, evaluator
+negative checks, and the three observer JUnit methods. It writes 36 new traces
+under `target/overnight-core-recovery/raw/`, then strictly verifies both those
+traces and the 36 original committed traces under `evidence/raw/`. The command
+exits nonzero if a trace is missing, duplicated, incomplete, or differs from the
+predeclared routing or balance result. The separate copied-trace completeness
+control must make routing `undetermined` and evidence `incomplete`.
+The generated assessment includes separate `routing`, `balance`, and `evidence`
+objects per run. `evidence/TRACE-RESULTS.md` presents those fields as a table.
+
+Expected final counts for **each** 36-trace set are routing expected 36,
+final balances agree 30 / mismatch 6, evidence complete 36. All six mismatches
+are the three capped and three uncapped lost-confirmation runs, each with
+`bridge minus synthetic core = +30000` USD minor units. A complete mismatch is
+a valid experimental result. `pass` is not used as a combined safety verdict.
 The first baseline executed 35 tests and the second executed 22 container-backed
-tests, all with zero failures/errors/skips. The observer executed three JUnit
-methods, each writing 12 independently reset traces: 36 traces total. Test
-methods and scenario repetitions have distinct denominators; the evaluation
-result concerns 36 traces, not 36 JUnit methods. The final evaluator prints
-`{"pass": 36}` for trace/fixture agreement and writes a completeness control
-that must read `undetermined` when an observation is removed from a trace copy.
-`pass` here means the trace is complete and the observed decision matches the
-predeclared fixture. It does **not** mean cross-channel funds availability is
-safe or the bridge and core balances agree after every recovery branch.
+tests, all with zero failures/errors/skips in the original run.
 
 ## Fixture and provenance
 
