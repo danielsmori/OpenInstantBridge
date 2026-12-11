@@ -1,0 +1,299 @@
+{
+  "schema" : "overnight-core-recovery-trace-v1",
+  "run_id" : "uncapped-external_debit_hidden-2",
+  "policy" : "uncapped",
+  "case" : "external_debit_hidden",
+  "currency" : "USD",
+  "sources" : {
+    "core" : "synthetic mock with separate balance",
+    "bridge" : "running Java service",
+    "rail" : "synthetic mock",
+    "infrastructure" : "PostgreSQL Redis RabbitMQ containers"
+  },
+  "account_id" : "EVAL-ue2",
+  "posted_once_transaction_ids" : [ "TXN-EVAL-ue2-S1", "TXN-EVAL-ue2-S2", "TXN-EVAL-ue2-S3" ],
+  "steps" : [ {
+    "sequence" : "seed",
+    "record_type" : "bridge-observed + simulated-core + simulated-rail",
+    "observed_at" : "2026-12-11T14:36:27.919984-05:00",
+    "core_available_minor" : 100000,
+    "bridge_available_minor" : 100000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : false,
+    "rail_attempts" : 0,
+    "debit_rows" : 0,
+    "unconfirmed_rows" : 0,
+    "ledger_rows" : [ ],
+    "saga_rows" : [ ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ]
+  }, {
+    "sequence" : "core_offline",
+    "record_type" : "bridge-observed + simulated-core + simulated-rail",
+    "observed_at" : "2026-12-11T14:36:27.978996-05:00",
+    "core_available_minor" : 100000,
+    "bridge_available_minor" : 100000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : true,
+    "rail_attempts" : 0,
+    "debit_rows" : 0,
+    "unconfirmed_rows" : 0,
+    "ledger_rows" : [ ],
+    "saga_rows" : [ ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ]
+  }, {
+    "sequence" : "other_channel_debit_core_only",
+    "record_type" : "bridge-observed + simulated-core + simulated-rail",
+    "observed_at" : "2026-12-11T14:36:27.983496-05:00",
+    "core_available_minor" : 40000,
+    "bridge_available_minor" : 100000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : true,
+    "rail_attempts" : 0,
+    "debit_rows" : 0,
+    "unconfirmed_rows" : 0,
+    "ledger_rows" : [ ],
+    "saga_rows" : [ ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ]
+  }, {
+    "sequence" : "send_1",
+    "record_type" : "bridge-observed",
+    "observed_at" : "2026-12-11T14:36:27.999067-05:00",
+    "core_available_minor" : 10000,
+    "bridge_available_minor" : 70000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : true,
+    "rail_attempts" : 1,
+    "debit_rows" : 1,
+    "unconfirmed_rows" : 1,
+    "ledger_rows" : [ {
+      "id" : 29,
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : false
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "end_to_end_id" : "E2E-EVAL-ue2-S1",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ],
+    "http_status" : 200,
+    "payment_status" : "ACSC",
+    "reason" : null
+  }, {
+    "sequence" : "send_2",
+    "record_type" : "bridge-observed",
+    "observed_at" : "2026-12-11T14:36:28.012796-05:00",
+    "core_available_minor" : -15000,
+    "bridge_available_minor" : 45000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : true,
+    "rail_attempts" : 2,
+    "debit_rows" : 2,
+    "unconfirmed_rows" : 2,
+    "ledger_rows" : [ {
+      "id" : 29,
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : false
+    }, {
+      "id" : 30,
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 700.00,
+      "balance_after" : 450.00,
+      "core_confirmed" : false
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "end_to_end_id" : "E2E-EVAL-ue2-S1",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "end_to_end_id" : "E2E-EVAL-ue2-S2",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ],
+    "http_status" : 200,
+    "payment_status" : "ACSC",
+    "reason" : null
+  }, {
+    "sequence" : "core_reachable_before_poll",
+    "record_type" : "bridge-observed + simulated-core + simulated-rail",
+    "observed_at" : "2026-12-11T14:36:28.015354-05:00",
+    "core_available_minor" : -15000,
+    "bridge_available_minor" : 45000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : true,
+    "rail_attempts" : 2,
+    "debit_rows" : 2,
+    "unconfirmed_rows" : 2,
+    "ledger_rows" : [ {
+      "id" : 29,
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : false
+    }, {
+      "id" : 30,
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 700.00,
+      "balance_after" : 450.00,
+      "core_confirmed" : false
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "end_to_end_id" : "E2E-EVAL-ue2-S1",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "end_to_end_id" : "E2E-EVAL-ue2-S2",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ]
+  }, {
+    "sequence" : "recovery_probe",
+    "record_type" : "bridge-observed",
+    "observed_at" : "2026-12-11T14:36:28.024819-05:00",
+    "core_available_minor" : -40000,
+    "bridge_available_minor" : 20000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : true,
+    "rail_attempts" : 3,
+    "debit_rows" : 3,
+    "unconfirmed_rows" : 3,
+    "ledger_rows" : [ {
+      "id" : 29,
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : false
+    }, {
+      "id" : 30,
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 700.00,
+      "balance_after" : 450.00,
+      "core_confirmed" : false
+    }, {
+      "id" : 31,
+      "transaction_id" : "TXN-EVAL-ue2-S3",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 450.00,
+      "balance_after" : 200.00,
+      "core_confirmed" : false
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "end_to_end_id" : "E2E-EVAL-ue2-S1",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "end_to_end_id" : "E2E-EVAL-ue2-S2",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-ue2-S3",
+      "end_to_end_id" : "E2E-EVAL-ue2-S3",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ],
+    "http_status" : 200,
+    "payment_status" : "ACSC",
+    "reason" : null
+  }, {
+    "sequence" : "first_auto_recovery",
+    "record_type" : "bridge-observed + simulated-core + simulated-rail",
+    "observed_at" : "2026-12-11T14:36:28.186855-05:00",
+    "core_available_minor" : -40000,
+    "bridge_available_minor" : -40000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : false,
+    "rail_attempts" : 3,
+    "debit_rows" : 3,
+    "unconfirmed_rows" : 0,
+    "ledger_rows" : [ {
+      "id" : 29,
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : true
+    }, {
+      "id" : 30,
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 700.00,
+      "balance_after" : 450.00,
+      "core_confirmed" : true
+    }, {
+      "id" : 31,
+      "transaction_id" : "TXN-EVAL-ue2-S3",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 450.00,
+      "balance_after" : 200.00,
+      "core_confirmed" : true
+    }, {
+      "id" : 32,
+      "transaction_id" : "RCN33638afbdab34c70bda1d4f0a8486679",
+      "transaction_type" : "RECONCILIATION",
+      "amount" : 600.00,
+      "balance_before" : 200.00,
+      "balance_after" : -400.00,
+      "core_confirmed" : true
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-ue2-S1",
+      "end_to_end_id" : "E2E-EVAL-ue2-S1",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-ue2-S2",
+      "end_to_end_id" : "E2E-EVAL-ue2-S2",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-ue2-S3",
+      "end_to_end_id" : "E2E-EVAL-ue2-S3",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ 11 ],
+    "reconciliation_runs" : [ {
+      "id" : 11,
+      "triggered_by" : "SCHEDULED",
+      "successful" : false,
+      "discrepancies_detected" : 1,
+      "summary" : "1 discrepancies detected across accounts; manual review required"
+    } ]
+  } ]
+}

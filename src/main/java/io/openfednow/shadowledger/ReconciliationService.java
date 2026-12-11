@@ -465,7 +465,8 @@ public class ReconciliationService {
      * <em>committed</em> — never inside it, so a rollback cannot lift the cap —
      * the sends the core has now confirmed are released from the window via
      * {@link ShadowLedger#closeConfirmedAggregate}. Accounts without a window
-     * take exactly the pre-existing path.
+     * also defer unresolved debits until their outcome is known, so an
+     * uncapped account cannot clear its recovery marker prematurely.
      *
      * @return how the account was handled
      */
@@ -523,6 +524,10 @@ public class ReconciliationService {
      * The per-account reconciliation, inside its own transaction, made safe
      * against payments that keep flowing while it runs (#142/#144):
      * <ol>
+     *   <li><strong>Defer unknown outcomes.</strong> A core balance read while
+     *       a send is still {@code OUTCOME_UNKNOWN} cannot prove whether its
+     *       debit will post later. Keep the debit unconfirmed and retry after
+     *       the saga resolves.</li>
      *   <li><strong>Cutoff first.</strong> Read the highest unconfirmed row id.
      *       A ledger row is written after its Redis balance change, so every
      *       row at or below the cutoff is already reflected in any snapshot
@@ -550,6 +555,22 @@ public class ReconciliationService {
      */
     private int[] reconcileOneAccountInTx(String accountId) {
         return perAccountTx.execute(status -> {
+            // An OUTCOME_UNKNOWN debit may not have posted to the core yet. A
+            // balance read now is only a snapshot, not proof that this debit
+            // will never post. Keep its ledger row unconfirmed so the next
+            // automatic cycle reads the core again after the saga resolves.
+            Integer unknownDebits = jdbc.queryForObject("""
+                    SELECT COUNT(*) FROM shadow_ledger_transaction_log l
+                    JOIN saga_state s ON s.transaction_id = l.transaction_id
+                    WHERE l.account_id = ? AND l.transaction_type = 'DEBIT'
+                      AND l.core_confirmed = FALSE AND s.state = 'OUTCOME_UNKNOWN'
+                    """, Integer.class, accountId);
+            if (unknownDebits != null && unknownDebits > 0) {
+                log.info("Deferring reconciliation until unknown payment outcome resolves account={}",
+                        io.openfednow.security.pii.PiiRedactor.maskAccount(accountId));
+                return new int[] { 0, 0, 1 };
+            }
+
             Long cutoff = jdbc.queryForObject(
                     "SELECT MAX(id) FROM shadow_ledger_transaction_log "
                             + "WHERE account_id = ? AND core_confirmed = FALSE",

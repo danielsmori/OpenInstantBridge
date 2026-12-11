@@ -1,0 +1,106 @@
+{
+  "schema" : "overnight-core-recovery-trace-v1",
+  "run_id" : "capped-online_control-2",
+  "policy" : "capped",
+  "case" : "online_control",
+  "currency" : "USD",
+  "sources" : {
+    "core" : "synthetic mock with separate balance",
+    "bridge" : "running Java service",
+    "rail" : "synthetic mock",
+    "infrastructure" : "PostgreSQL Redis RabbitMQ containers"
+  },
+  "account_id" : "EVAL-co2",
+  "posted_once_transaction_ids" : [ "TXN-EVAL-co2-S1", "TXN-EVAL-co2-S2" ],
+  "steps" : [ {
+    "sequence" : "seed",
+    "record_type" : "bridge-observed + simulated-core + simulated-rail",
+    "observed_at" : "2026-12-11T14:36:34.954663-05:00",
+    "core_available_minor" : 100000,
+    "bridge_available_minor" : 100000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : false,
+    "rail_attempts" : 0,
+    "debit_rows" : 0,
+    "unconfirmed_rows" : 0,
+    "ledger_rows" : [ ],
+    "saga_rows" : [ ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ]
+  }, {
+    "sequence" : "send_1",
+    "record_type" : "bridge-observed",
+    "observed_at" : "2026-12-11T14:36:34.961836-05:00",
+    "core_available_minor" : 70000,
+    "bridge_available_minor" : 70000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : false,
+    "rail_attempts" : 1,
+    "debit_rows" : 1,
+    "unconfirmed_rows" : 1,
+    "ledger_rows" : [ {
+      "id" : 62,
+      "transaction_id" : "TXN-EVAL-co2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : false
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-co2-S1",
+      "end_to_end_id" : "E2E-EVAL-co2-S1",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ],
+    "http_status" : 200,
+    "payment_status" : "ACSC",
+    "reason" : null
+  }, {
+    "sequence" : "send_2",
+    "record_type" : "bridge-observed",
+    "observed_at" : "2026-12-11T14:36:34.969968-05:00",
+    "core_available_minor" : 45000,
+    "bridge_available_minor" : 45000,
+    "window_open" : false,
+    "aggregate_counted_minor" : 0,
+    "pending" : false,
+    "rail_attempts" : 2,
+    "debit_rows" : 2,
+    "unconfirmed_rows" : 2,
+    "ledger_rows" : [ {
+      "id" : 62,
+      "transaction_id" : "TXN-EVAL-co2-S1",
+      "transaction_type" : "DEBIT",
+      "amount" : 300.00,
+      "balance_before" : 1000.00,
+      "balance_after" : 700.00,
+      "core_confirmed" : false
+    }, {
+      "id" : 63,
+      "transaction_id" : "TXN-EVAL-co2-S2",
+      "transaction_type" : "DEBIT",
+      "amount" : 250.00,
+      "balance_before" : 700.00,
+      "balance_after" : 450.00,
+      "core_confirmed" : false
+    } ],
+    "saga_rows" : [ {
+      "transaction_id" : "TXN-EVAL-co2-S1",
+      "end_to_end_id" : "E2E-EVAL-co2-S1",
+      "state" : "COMPLETED"
+    }, {
+      "transaction_id" : "TXN-EVAL-co2-S2",
+      "end_to_end_id" : "E2E-EVAL-co2-S2",
+      "state" : "COMPLETED"
+    } ],
+    "reconciliation_run_ids" : [ ],
+    "reconciliation_runs" : [ ],
+    "http_status" : 200,
+    "payment_status" : "ACSC",
+    "reason" : null
+  } ]
+}

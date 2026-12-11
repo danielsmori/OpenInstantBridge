@@ -94,6 +94,21 @@ class VerifierGateTest(unittest.TestCase):
         self.assertEqual(result["balance"]["verdict"], "undetermined")
         self.assertIn("ordered recovery observations", result["balance"]["missing"])
 
+    def test_unavailable_terminal_core_balance_is_undetermined(self):
+        path = self.raw / "capped-offline_unknown-1.json"
+        trace = json.loads(path.read_text())
+        trace["steps"][-1].pop("core_available_minor")
+        path.write_text(json.dumps(trace))
+
+        run = self.run_gate()
+        self.assertNotEqual(run.returncode, 0)
+        result = json.loads(self.output.read_text())["results"]["capped-offline_unknown-1"]
+        self.assertEqual(result["routing"]["verdict"], "expected")
+        self.assertEqual(result["balance"]["verdict"], "undetermined")
+        self.assertEqual(result["balance"]["evidence"], "incomplete")
+        self.assertIsNone(result["balance"]["synthetic_core_final_minor"])
+        self.assertIsNone(result["balance"]["bridge_minus_core_minor"])
+
 
 if __name__ == "__main__":
     unittest.main()
