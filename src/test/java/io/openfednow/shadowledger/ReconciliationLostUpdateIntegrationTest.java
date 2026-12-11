@@ -14,6 +14,7 @@ import org.springframework.test.context.TestPropertySource;
 
 import java.math.BigDecimal;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
@@ -39,6 +40,7 @@ class ReconciliationLostUpdateIntegrationTest extends AbstractInfrastructureInte
 
     @Autowired private ReconciliationService reconciliationService;
     @Autowired private ShadowLedger shadowLedger;
+    @Autowired private ReconciliationPendingMarker pendingMarker;
     @Autowired private StringRedisTemplate redis;
     @Autowired private JdbcTemplate jdbc;
 
@@ -50,7 +52,9 @@ class ReconciliationLostUpdateIntegrationTest extends AbstractInfrastructureInte
         deleteKeys("balance-version:*");
         deleteKeys("bridge:aggregate:*");
         jdbc.update("DELETE FROM shadow_ledger_transaction_log");
+        jdbc.update("DELETE FROM saga_state");
         jdbc.update("DELETE FROM reconciliation_run");
+        redis.delete(ReconciliationPendingMarker.PENDING_KEY);
         when(coreBankingAdapter.isCoreSystemAvailable()).thenReturn(true);
 
         shadowLedger.seedBalance(ACCOUNT, new BigDecimal("1300.00"));
@@ -58,6 +62,63 @@ class ReconciliationLostUpdateIntegrationTest extends AbstractInfrastructureInte
     }
 
     // ── Payments landing during the core read ────────────────────────────────
+
+    @Test
+    void submittingDebitPresentBeforeTheCoreReadStaysUnconfirmed() {
+        saga("TXN-BEFORE", "SUBMITTING");
+        pendingMarker.mark("submitting debit");
+        when(coreBankingAdapter.getAvailableBalance(anyString()))
+                .thenReturn(new BigDecimal("1300.00")); // posting has not appeared yet
+
+        ReconciliationAttempt first = reconciliationService.attemptReconciliation();
+
+        assertThat(first.fullyReconciled()).isFalse();
+        assertThat(first.deferredAccounts()).isEqualTo(1);
+        assertThat(confirmed("TXN-BEFORE")).isFalse();
+        assertThat(pendingMarker.currentToken()).isPresent();
+        assertThat(shadowLedger.getAvailableBalance(ACCOUNT)).isEqualByComparingTo("1000.00");
+
+        jdbc.update("UPDATE saga_state SET state = 'COMPLETED' WHERE transaction_id = 'TXN-BEFORE'");
+        when(coreBankingAdapter.getAvailableBalance(anyString()))
+                .thenReturn(new BigDecimal("1000.00"));
+        ReconciliationAttempt second = reconciliationService.attemptReconciliation();
+
+        assertThat(second.fullyReconciled()).isTrue();
+        assertThat(confirmed("TXN-BEFORE")).isTrue();
+        assertThat(shadowLedger.getAvailableBalance(ACCOUNT)).isEqualByComparingTo("1000.00");
+    }
+
+    @Test
+    void unresolvedDebitArrivingDuringTheCoreReadStaysUnconfirmed() {
+        pendingMarker.mark("reconciliation owed");
+        coreAnswers(() -> {
+            // Use another thread/SQL transaction, as a live payment would,
+            // while reconciliation waits on the core read.
+            CompletableFuture.runAsync(() -> {
+                shadowLedger.applyDebit(ACCOUNT, new BigDecimal("300.00"), "TXN-DURING");
+                saga("TXN-DURING", "SUBMITTING");
+                pendingMarker.mark("new unresolved debit");
+            }).join();
+            return new BigDecimal("1000.00"); // only TXN-BEFORE is in the core
+        }, () -> new BigDecimal("700.00"));
+
+        ReconciliationAttempt first = reconciliationService.attemptReconciliation();
+
+        assertThat(first.fullyReconciled()).isFalse();
+        assertThat(first.deferredAccounts()).isEqualTo(1);
+        assertThat(confirmed("TXN-DURING")).isFalse();
+        assertThat(confirmed("TXN-BEFORE")).isFalse();
+        assertThat(pendingMarker.currentToken()).isPresent();
+        assertThat(shadowLedger.getAvailableBalance(ACCOUNT)).isEqualByComparingTo("700.00");
+
+        jdbc.update("UPDATE saga_state SET state = 'COMPLETED' WHERE transaction_id = 'TXN-DURING'");
+        ReconciliationAttempt second = reconciliationService.attemptReconciliation();
+
+        assertThat(second.fullyReconciled()).isTrue();
+        assertThat(confirmed("TXN-DURING")).isTrue();
+        assertThat(confirmed("TXN-BEFORE")).isTrue();
+        assertThat(shadowLedger.getAvailableBalance(ACCOUNT)).isEqualByComparingTo("700.00");
+    }
 
     @Test
     void debitDuringTheCoreReadIsNotErasedWhenBalancesAgree() {
@@ -232,6 +293,12 @@ class ReconciliationLostUpdateIntegrationTest extends AbstractInfrastructureInte
         AtomicInteger calls = new AtomicInteger();
         when(coreBankingAdapter.getAvailableBalance(anyString()))
                 .thenAnswer(inv -> calls.getAndIncrement() == 0 ? first.get() : later.get());
+    }
+
+    private void saga(String transactionId, String state) {
+        jdbc.update("INSERT INTO saga_state (saga_id, transaction_id, end_to_end_id, state) "
+                        + "VALUES (?, ?, ?, ?)",
+                "SAGA-" + transactionId, transactionId, "E2E-" + transactionId, state);
     }
 
     private long version() {

@@ -10,7 +10,9 @@ mvn -B test -Dtest=MessageRouterBridgeSendsGuardTest,MessageRouterAggregateCapTe
 mvn -B test -Dtest=AutomaticReconciliationIntegrationTest,ReconciliationLostUpdateIntegrationTest,ReconciliationQueryIntegrationTest -Dgroups=integration -DexcludedGroups= > "$output/baseline-integration.log" 2>&1
 python3 -m unittest discover -s evaluations/overnight-core-recovery -p 'test_*.py' > "$output/evaluator-tests.log" 2>&1
 mvn -B test -Dtest=OvernightShippedPolicyTest,OvernightUncappedPolicyTest,OvernightCappedPolicyTest -Dgroups=integration -DexcludedGroups= > "$output/observer.log" 2>&1
-python3 evaluations/overnight-core-recovery/evaluate.py evaluations/overnight-core-recovery/fixture.json target/overnight-core-recovery/raw "$output/assessment.json"
-# Verify the originally committed traces independently of the newly generated ones.
-python3 evaluations/overnight-core-recovery/evaluate.py evaluations/overnight-core-recovery/fixture.json evaluations/overnight-core-recovery/evidence/raw "$output/original-assessment.json"
-echo "Reproduction complete: $output/assessment.json and $output/original-assessment.json"
+# Verify the preserved before evidence and the freshly observed after run
+# against their separate, predeclared expectations.
+python3 evaluations/overnight-core-recovery/evaluate.py evaluations/overnight-core-recovery/fixture.json evaluations/overnight-core-recovery/evidence/raw "$output/before-assessment.json"
+python3 evaluations/overnight-core-recovery/evaluate.py evaluations/overnight-core-recovery/after-fixture.json target/overnight-core-recovery/raw "$output/after-assessment.json"
+python3 evaluations/overnight-core-recovery/compare.py evaluations/overnight-core-recovery/evidence/raw target/overnight-core-recovery/raw "$output/BEFORE-AFTER.md"
+echo "Reproduction complete: $output/before-assessment.json, $output/after-assessment.json, and $output/BEFORE-AFTER.md"

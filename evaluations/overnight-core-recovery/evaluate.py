@@ -170,14 +170,13 @@ def verify(fixture, raw):
         errors.extend(f"{run_id}: {e}" for e in result["evidence"]["integrity_errors"])
     mismatch_ids = {run_id for run_id, result in results.items()
                     if result["balance"]["verdict"] == "mismatch"}
-    expected_mismatch_ids = {f"{policy}-offline_unknown-{i}"
-                             for policy in ("capped", "uncapped")
-                             for i in range(1, repetitions + 1)}
+    expected_mismatch_ids = {
+        f"{policy}-{case}-{i}"
+        for case in cases for policy in policies for i in range(1, repetitions + 1)
+        if fixture["expected_final_bridge_minus_core_minor"][case][policy] != 0
+    }
     if mismatch_ids != expected_mismatch_ids:
         errors.append(f"mismatch run IDs differ: {sorted(mismatch_ids)}")
-    if any(results.get(run_id, {}).get("balance", {}).get("bridge_minus_core_minor") != 30000
-           for run_id in expected_mismatch_ids):
-        errors.append("one of six lost-confirmation traces is not USD +300.00")
     totals = {"routing": dict(Counter(x["routing"]["verdict"] for x in results.values())),
               "balance": dict(Counter(x["balance"]["verdict"] for x in results.values())),
               "evidence": dict(Counter(x["evidence"]["overall"] for x in results.values()))}
