@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danielsmori/OpenInstantBridge/evaluations/provider_toolkit/schema/provider-evaluation-v1.schema.json",
+  "title": "Provider evaluation observations v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "dataset_id", "source_revision", "cases"],
+  "properties": {
+    "schema": {"const": "provider-evaluation-v1"},
+    "dataset_id": {"$ref": "#/$defs/id"},
+    "source_revision": {"$ref": "#/$defs/id"},
+    "cases": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/case"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$"},
+    "time": {"type": "object", "additionalProperties": false,
+      "required": ["basis", "value"],
+      "properties": {"basis": {"enum": ["none", "simulated_tick", "wall_utc"]},
+                     "value": {"type": ["integer", "string", "null"]}}},
+    "event": {"type": "object", "additionalProperties": false,
+      "required": ["event_id", "event_type", "source", "phase", "operation", "currency", "complete", "time", "source_ref"],
+      "properties": {
+        "event_id": {"$ref": "#/$defs/id"}, "operation": {"$ref": "#/$defs/id"},
+        "event_type": {"enum": ["balance", "posting", "submission", "outcome", "recovery"]},
+        "source": {"enum": ["bridge", "core", "ledger", "rail", "monitor", "processor"]},
+        "phase": {"enum": ["submission", "pending", "recovery", "terminal"]},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "amount_minor": {"type": "integer"}, "count": {"type": "integer", "minimum": 0},
+        "state": {"$ref": "#/$defs/id"}, "complete": {"type": "boolean"},
+        "time": {"$ref": "#/$defs/time"}, "source_ref": {"type": "string"}
+      }},
+    "case": {"type": "object", "additionalProperties": false,
+      "required": ["case_id", "scenario", "repetition", "correlation_key", "currency", "events"],
+      "properties": {
+        "case_id": {"$ref": "#/$defs/id"}, "scenario": {"$ref": "#/$defs/id"},
+        "repetition": {"type": "integer", "minimum": 0}, "correlation_key": {"$ref": "#/$defs/id"},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "events": {"type": "array", "maxItems": 1000, "items": {"$ref": "#/$defs/event"}}
+      }}
+  }
+}
