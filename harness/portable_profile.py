@@ -6,6 +6,7 @@ import importlib.util
 import json
 import re
 import sys
+from urllib.error import URLError
 from pathlib import Path
 
 from run import Client, OpenFedNowDriver, run_case
@@ -88,7 +89,7 @@ def validate_projection(case_id, projection):
             raise AssertionError("local or rail final state differs from expected outcome")
 
 
-def classify(error):
+def classify(error, stage="execution"):
     if isinstance(error, AssertionError):
         message = str(error)
         if message.startswith(("account seed failed", "could not seed", "could not advance synthetic inquiry clock")):
@@ -96,7 +97,20 @@ def classify(error):
         if message.startswith("submit failed"):
             return "BLOCKED", "target_submission_unavailable"
         return "FAIL", "invariant_violation"
-    return "BLOCKED", "execution_or_observation_unavailable"
+    if isinstance(error, (OSError, URLError, TimeoutError)):
+        return "BLOCKED", "environment_transport_unavailable"
+    if stage == "observation" and isinstance(error, (KeyError, TypeError, ValueError)):
+        return "BLOCKED", "observation_unavailable"
+    return "FAIL", "unexpected_execution_error"
+
+
+def safe_diagnostic(error, stage):
+    """Record only an allowlisted type/stage, never exception text or payloads."""
+    allowed = ("ConnectionRefusedError", "ConnectionResetError", "TimeoutError", "URLError",
+               "OSError", "KeyError", "TypeError", "ValueError", "RuntimeError",
+               "AssertionError", "JSONDecodeError")
+    name = type(error).__name__
+    return {"stage": stage, "exception_type": name if name in allowed else "OtherError"}
 
 
 class ObservationRecorder:
@@ -174,15 +188,19 @@ def case_result(case, driver, rail):
                 "missing_capabilities": missing, "expected": case["expected"],
                 "observed": {"local": {}, "rail": {}}}
     recorder = ObservationRecorder()
+    stage = "execution"
     try:
         trace = run_case(case, ObservedDriver(driver, recorder), ObservedRail(rail, recorder), "SYNC")
+        stage = "observation"
         projection = observed(case["id"], trace)
+        stage = "validation"
         validate_projection(case["id"], projection)
         return {"id": case["id"], "result": "PASS", "expected": case["expected"],
                 "observed": projection}
     except Exception as error:
-        status, reason = classify(error)
+        status, reason = classify(error, stage)
         return {"id": case["id"], "result": status, "reason": reason,
+                "diagnostic": safe_diagnostic(error, stage),
                 "expected": case["expected"], "observed": recorder.snapshot()}
 
 
@@ -225,8 +243,9 @@ def main(argv=None):
         driver = load_driver(args.driver_file, args.target_url, args.username, args.password, args.submit_path)
         rail = Client(args.rail_url)
         cases = [case_result(case, driver, rail) for case in profile["cases"] if case["id"] in selected]
-    except Exception:
+    except Exception as error:
         cases = [{"id": case["id"], "result": "BLOCKED", "reason": "driver_or_environment_unavailable",
+                  "diagnostic": safe_diagnostic(error, "driver_setup"),
                   "expected": case["expected"], "observed": {"local": {}, "rail": {}}}
                  for case in profile["cases"] if case["id"] in selected]
     report = build_report(profile, cases, args.target_revision, driver_name,

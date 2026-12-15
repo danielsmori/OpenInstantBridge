@@ -1,0 +1,401 @@
+{
+  "assessment_units": [
+    {
+      "alert_origin": null,
+      "case_id": "clean",
+      "check": "final_balance",
+      "classification": "TN",
+      "delay": {
+        "reason": "no_timely_alert",
+        "unit": null,
+        "value": null
+      },
+      "expected": "clean",
+      "feed_status": "complete",
+      "matched_alert_id": null,
+      "missing": [],
+      "observed": "clean",
+      "operation": "account",
+      "reason": "complete_feed_no_timely_alert",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "alert_origin": "project_synthetic_control",
+      "case_id": "duplicate",
+      "check": "duplicate_posting",
+      "classification": "TP",
+      "delay": {
+        "reason": null,
+        "unit": "simulated_ticks",
+        "value": 1
+      },
+      "expected": "issue",
+      "feed_status": "complete",
+      "matched_alert_id": "duplicate.0",
+      "missing": [],
+      "observed": "issue",
+      "operation": "S1",
+      "reason": "timely_alert",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "alert_origin": "project_synthetic_control",
+      "case_id": "extra",
+      "check": "extra_submission",
+      "classification": "TP",
+      "delay": {
+        "reason": null,
+        "unit": "simulated_ticks",
+        "value": 1
+      },
+      "expected": "issue",
+      "feed_status": "complete",
+      "matched_alert_id": "extra.0",
+      "missing": [],
+      "observed": "issue",
+      "operation": "S1",
+      "reason": "timely_alert",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "alert_origin": "project_synthetic_control",
+      "case_id": "false_alarm",
+      "check": "final_balance",
+      "classification": "FP",
+      "delay": {
+        "reason": null,
+        "unit": "simulated_ticks",
+        "value": 1
+      },
+      "expected": "clean",
+      "feed_status": "complete",
+      "matched_alert_id": "false_alarm.0",
+      "missing": [],
+      "observed": "clean",
+      "operation": "account",
+      "reason": "timely_alert",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "alert_origin": null,
+      "case_id": "late",
+      "check": "unresolved_outcome",
+      "classification": "FN",
+      "delay": {
+        "reason": "no_timely_alert",
+        "unit": null,
+        "value": null
+      },
+      "expected": "issue",
+      "feed_status": "complete",
+      "matched_alert_id": null,
+      "missing": [],
+      "observed": "issue",
+      "operation": "S1",
+      "reason": "complete_feed_no_timely_alert",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "recovery",
+      "window_end_phase": "recovery"
+    },
+    {
+      "alert_origin": null,
+      "case_id": "missed",
+      "check": "missing_posting",
+      "classification": "FN",
+      "delay": {
+        "reason": "no_timely_alert",
+        "unit": null,
+        "value": null
+      },
+      "expected": "issue",
+      "feed_status": "complete",
+      "matched_alert_id": null,
+      "missing": [],
+      "observed": "issue",
+      "operation": "S1",
+      "reason": "complete_feed_no_timely_alert",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "clean",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "clean",
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "case_id": "duplicate",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "duplicate",
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "case_id": "extra",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "extra",
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "case_id": "false_alarm",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "false_alarm",
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "case_id": "late",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "late",
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "case_id": "missed",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "missed",
+      "transaction_outcome": "COMPLETED"
+    }
+  ],
+  "dataset_id": "synthetic-control",
+  "duplicates": [
+    {
+      "alert_id": "duplicate.1",
+      "case_id": "duplicate",
+      "check": "duplicate_posting",
+      "origin": "project_synthetic_control"
+    }
+  ],
+  "late": [
+    {
+      "alert_id": "late.0",
+      "case_id": "late",
+      "check": "unresolved_outcome",
+      "origin": "project_synthetic_control"
+    }
+  ],
+  "metrics": {
+    "all": {
+      "FN": 2,
+      "FP": 1,
+      "TN": 1,
+      "TP": 2,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 2,
+        "display": "1/2",
+        "numerator": 1,
+        "value": 0.5
+      },
+      "precision": {
+        "denominator": 3,
+        "display": "2/3",
+        "numerator": 2,
+        "value": 0.6666666666666666
+      },
+      "recall": {
+        "denominator": 4,
+        "display": "2/4",
+        "numerator": 2,
+        "value": 0.5
+      }
+    },
+    "duplicate_posting": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 1,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 1,
+        "display": "1/1",
+        "numerator": 1,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 1,
+        "display": "1/1",
+        "numerator": 1,
+        "value": 1.0
+      }
+    },
+    "extra_submission": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 1,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 1,
+        "display": "1/1",
+        "numerator": 1,
+        "value": 1.0
+      },
+      "recall": {
+        "denominator": 1,
+        "display": "1/1",
+        "numerator": 1,
+        "value": 1.0
+      }
+    },
+    "final_balance": {
+      "FN": 0,
+      "FP": 1,
+      "TN": 1,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 2,
+        "display": "1/2",
+        "numerator": 1,
+        "value": 0.5
+      },
+      "precision": {
+        "denominator": 1,
+        "display": "0/1",
+        "numerator": 0,
+        "value": 0.0
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "missing_posting": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 1,
+        "display": "0/1",
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "unresolved_outcome": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 1,
+        "display": "0/1",
+        "numerator": 0,
+        "value": 0.0
+      }
+    }
+  },
+  "schema": "provider-evaluation-v1",
+  "scope": "Offline analysis; alert origin is retained; no retrospective finding is a native alert",
+  "source_revision": "project_synthetic_control_v1",
+  "unmatched": []
+}

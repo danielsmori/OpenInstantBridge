@@ -1,0 +1,105 @@
+{
+  "dataset_id": "synthetic-control",
+  "feeds": [
+    {
+      "alerts": [],
+      "case_id": "missed",
+      "status": "complete"
+    },
+    {
+      "alerts": [
+        {
+          "alert_id": "extra.0",
+          "check": "extra_submission",
+          "correlation_key": "extra",
+          "operation": "S1",
+          "origin": "project_synthetic_control",
+          "phase": "terminal",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 11
+          }
+        }
+      ],
+      "case_id": "extra",
+      "status": "complete"
+    },
+    {
+      "alerts": [
+        {
+          "alert_id": "duplicate.0",
+          "check": "duplicate_posting",
+          "correlation_key": "duplicate",
+          "operation": "S1",
+          "origin": "project_synthetic_control",
+          "phase": "terminal",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 11
+          }
+        },
+        {
+          "alert_id": "duplicate.1",
+          "check": "duplicate_posting",
+          "correlation_key": "duplicate",
+          "operation": "S1",
+          "origin": "project_synthetic_control",
+          "phase": "terminal",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 12
+          }
+        }
+      ],
+      "case_id": "duplicate",
+      "status": "complete"
+    },
+    {
+      "alerts": [
+        {
+          "alert_id": "late.0",
+          "check": "unresolved_outcome",
+          "correlation_key": "late",
+          "operation": "S1",
+          "origin": "project_synthetic_control",
+          "phase": "terminal",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 11
+          }
+        }
+      ],
+      "case_id": "late",
+      "status": "complete"
+    },
+    {
+      "alerts": [],
+      "case_id": "clean",
+      "status": "complete"
+    },
+    {
+      "alerts": [
+        {
+          "alert_id": "false_alarm.0",
+          "check": "final_balance",
+          "correlation_key": "false_alarm",
+          "operation": "account",
+          "origin": "project_synthetic_control",
+          "phase": "terminal",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 11
+          }
+        }
+      ],
+      "case_id": "false_alarm",
+      "status": "complete"
+    }
+  ],
+  "schema": "provider-evaluation-v1"
+}

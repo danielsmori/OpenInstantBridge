@@ -1,0 +1,68 @@
+{
+  "dataset_id": "synthetic-control",
+  "schema": "provider-evaluation-v1",
+  "units": [
+    {
+      "case_id": "missed",
+      "check": "missing_posting",
+      "expected": "issue",
+      "operation": "S1",
+      "reason": "independent_synthetic_observation",
+      "reference_count": 1,
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "extra",
+      "check": "extra_submission",
+      "expected": "issue",
+      "operation": "S1",
+      "reason": "independent_synthetic_observation",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "duplicate",
+      "check": "duplicate_posting",
+      "expected": "issue",
+      "operation": "S1",
+      "reason": "independent_synthetic_observation",
+      "reference_count": 1,
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "late",
+      "check": "unresolved_outcome",
+      "expected": "issue",
+      "operation": "S1",
+      "reason": "independent_synthetic_observation",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "recovery",
+      "window_end_phase": "recovery"
+    },
+    {
+      "case_id": "clean",
+      "check": "final_balance",
+      "expected": "clean",
+      "operation": "account",
+      "reason": "independent_synthetic_observation",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "false_alarm",
+      "check": "final_balance",
+      "expected": "clean",
+      "operation": "account",
+      "reason": "independent_synthetic_observation",
+      "source_ref": "evaluations/provider_toolkit/control.py",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    }
+  ]
+}
