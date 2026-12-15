@@ -22,13 +22,13 @@ and the pinned parent/BOM; container image tags are `redis:7-alpine`,
 pinned, so an external registry update can change the exact container build.
 
 From a **new empty directory**, with Docker running, copy the full tested
-commit SHA from [PR #167](https://github.com/danielsmori/OpenInstantBridge/pull/167)
+commit SHA from the recovery-fix PR
 into `tested_commit` and run exactly:
 
 ```sh
 git clone https://github.com/danielsmori/OpenInstantBridge.git
 cd OpenInstantBridge
-git fetch origin pull/167/head
+git fetch origin fix/late-core-confirmation-recovery
 tested_commit=PASTE_THE_40_CHARACTER_SHA_FROM_PR_DESCRIPTION
 git checkout --detach "$tested_commit"
 ./evaluations/overnight-core-recovery/reproduce.sh
@@ -36,8 +36,10 @@ git checkout --detach "$tested_commit"
 
 The script runs existing unit and container-backed integration tests, evaluator
 negative checks, and the three observer JUnit methods. It writes 36 new traces
-under `target/overnight-core-recovery/raw/`, then strictly verifies both those
-traces and the 36 original committed traces under `evidence/raw/`. The command
+under `target/overnight-core-recovery/raw/`, then strictly verifies the new
+traces against `after-fixture.json` and the 36 original committed traces under
+`evidence/raw/` against the original `fixture.json`. It also writes a
+per-scenario `BEFORE-AFTER.md` comparison in the reproduction output. The command
 exits nonzero if a trace is missing, duplicated, incomplete, or differs from the
 predeclared routing or balance result. The separate copied-trace completeness
 control must make routing `undetermined` and evidence `incomplete`.
@@ -48,8 +50,9 @@ objects per run. `evidence/TRACE-RESULTS.md` presents those fields as a table.
 the final balances only from its named terminal observation. Removing a later
 recovery step cannot turn a preceding balance snapshot into a final verdict.
 
-Expected final counts for **each** 36-trace set are routing expected 36,
-final balances agree 30 / mismatch 6, evidence complete 36. All six mismatches
+The preserved before set has routing expected 36, final balances agree 30 /
+mismatch 6, evidence complete 36. The corrected after set has routing expected
+36, final balances agree 36, evidence complete 36. All six original mismatches
 are the three capped and three uncapped lost-confirmation runs, each with
 `bridge minus synthetic core = +30000` USD minor units. A complete mismatch is
 a valid experimental result. `pass` is not used as a combined safety verdict.
@@ -90,7 +93,7 @@ polls; automatic retry backoff initial/max 1 second; all other values inherit
 `application.yml`. The observer directly calls the same poll method used by
 the scheduled path. No wall-clock overnight wait is needed.
 
-See `REPORT.md` for the observed operational results and limits, and
-`EVIDENCE-SUMMARY.md` for a plain-language citation. The source branch contains
-the machine-readable traces under `evidence/raw/` and the evaluator output
-under `evidence/`.
+See `REPORT.md` for the original observation and
+`evidence/BEFORE-AFTER.md` for the corrected comparison. The original raw
+traces under `evidence/raw/` are unchanged; corrected raw traces are under
+`evidence/after/raw/`. Both datasets use a synthetic core and rail.

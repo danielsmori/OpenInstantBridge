@@ -171,7 +171,9 @@ class AutomaticReconciliationIntegrationTest extends AbstractInfrastructureInteg
         doThrow(new RuntimeException("transport lost")).when(fedNowClient).submitCreditTransfer(any());
         send("UNRES-1", "400.00"); // 503, saga OUTCOME_UNKNOWN, send stays counted
 
-        coreOnline(new BigDecimal("9600.00"));
+        // A lost confirmation can precede the core's actual posting. Reading
+        // the old core balance must not confirm the debit or clear the marker.
+        coreOnline(new BigDecimal("10000.00"));
         double unsettledBefore = unsettledCycles();
         // wait for the trigger's own verdict on the cycle, not just the run row:
         // the marker decision is taken after the run record is closed
@@ -179,19 +181,21 @@ class AutomaticReconciliationIntegrationTest extends AbstractInfrastructureInteg
             availabilityBridge.pollCoreAvailability();
             return unsettledCycles() > unsettledBefore;
         });
-        // the cycle confirmed the debit but could not release an unresolved send:
-        // the account is still capped, so the owed reconciliation is not settled
-        assertThat(unconfirmedRows()).isZero();
+        assertThat(unconfirmedRows()).isEqualTo(1);
+        assertThat(shadowLedger.getAvailableBalance(DEBTOR)).isEqualByComparingTo("9600.00");
         assertThat(shadowLedger.hasOpenAggregate(DEBTOR)).isTrue();
         assertThat(pendingMarker.currentToken()).isPresent();
 
         // the outcome is resolved (e.g. investigated and found settled) ...
+        coreOnline(new BigDecimal("9600.00"));
         jdbc.update("UPDATE saga_state SET state = 'COMPLETED' WHERE transaction_id = 'TXN-UNRES-1'");
         // ... and a later automatic cycle releases the account, still with no operator
         awaitTrue(() -> {
             availabilityBridge.pollCoreAvailability();
             return !shadowLedger.hasOpenAggregate(DEBTOR) && pendingMarker.currentToken().isEmpty();
         });
+        assertThat(unconfirmedRows()).isZero();
+        assertThat(shadowLedger.getAvailableBalance(DEBTOR)).isEqualByComparingTo("9600.00");
     }
 
     @Test
