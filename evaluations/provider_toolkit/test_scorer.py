@@ -50,6 +50,73 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["all"]["TP"], 1)
         self.assertEqual(len(result["unmatched"]), 1)
 
+    def window_fixture(self, overlapping=False, second_alert=False, incomplete_pending=False):
+        observations, expectations, feeds = copy.deepcopy(self.observations), copy.deepcopy(self.expectations), copy.deepcopy(self.alerts)
+        observations["cases"] = [next(c for c in observations["cases"] if c["case_id"] == "missed")]
+        expectations["units"] = [next(u for u in expectations["units"] if u["case_id"] == "missed")]
+        feeds["feeds"] = [next(f for f in feeds["feeds"] if f["case_id"] == "missed")]
+        case = observations["cases"][0]
+        pending_event = copy.deepcopy(next(e for e in case["events"] if e["event_type"] == "posting"))
+        pending_event["event_id"] += ".pending"
+        pending_event["phase"] = "pending"
+        pending_event["complete"] = not incomplete_pending
+        case["events"].append(pending_event)
+        terminal = expectations["units"][0]
+        pending = copy.deepcopy(terminal)
+        pending["trigger_phase"] = "pending"
+        pending["window_end_phase"] = "terminal" if overlapping else "pending"
+        expectations["units"].append(pending)
+        feed = feeds["feeds"][0]
+        feed["alerts"] = [{"alert_id": "terminal-alert", "correlation_key": "missed",
+                           "operation": "S1", "check": "missing_posting", "phase": "terminal",
+                           "origin": "project_synthetic_control", "time": {"basis": "simulated_tick", "value": 11},
+                           "source_ref": "evaluations/provider_toolkit/control.py"}]
+        if second_alert:
+            another = copy.deepcopy(feed["alerts"][0])
+            another["alert_id"] = "terminal-alert-2"
+            feed["alerts"].append(another)
+        return observations, expectations, feeds
+
+    def test_terminal_alert_is_not_consumed_as_late_by_pending_window(self):
+        result = score(*self.window_fixture())
+        rows = {r["trigger_phase"]: r for r in result["assessment_units"]}
+        self.assertEqual(rows["pending"]["classification"], "FN")
+        self.assertEqual(rows["terminal"]["classification"], "TP")
+        self.assertEqual(result["late"], [])
+
+    def test_overlapping_windows_use_maximum_one_to_one_match(self):
+        one = score(*self.window_fixture(overlapping=True))
+        rows = {r["trigger_phase"]: r for r in one["assessment_units"]}
+        self.assertEqual(rows["pending"]["classification"], "FN")
+        self.assertEqual(rows["terminal"]["classification"], "TP")
+        two = score(*self.window_fixture(overlapping=True, second_alert=True))
+        self.assertEqual(two["metrics"]["all"]["TP"], 2)
+        self.assertEqual(two["metrics"]["all"]["FN"], 0)
+        self.assertEqual(two["duplicates"], [])
+        three_inputs = self.window_fixture(overlapping=True, second_alert=True)
+        extra = copy.deepcopy(three_inputs[2]["feeds"][0]["alerts"][0])
+        extra["alert_id"] = "terminal-alert-3"
+        three_inputs[2]["feeds"][0]["alerts"].append(extra)
+        three = score(*three_inputs)
+        self.assertEqual(three["metrics"]["all"]["TP"], 2)
+        self.assertEqual(len(three["duplicates"]), 1)
+
+    def test_matching_is_independent_of_unit_event_and_alert_order(self):
+        data = self.window_fixture(overlapping=True, second_alert=True)
+        baseline = score(*data)
+        reversed_data = copy.deepcopy(data)
+        reversed_data[0]["cases"][0]["events"].reverse()
+        reversed_data[1]["units"].reverse()
+        reversed_data[2]["feeds"][0]["alerts"].reverse()
+        self.assertEqual(score(*reversed_data), baseline)
+
+    def test_incomplete_pending_observation_cannot_steal_terminal_alert(self):
+        result = score(*self.window_fixture(incomplete_pending=True))
+        rows = {r["trigger_phase"]: r for r in result["assessment_units"]}
+        self.assertEqual(rows["pending"]["classification"], "undetermined")
+        self.assertEqual(rows["terminal"]["classification"], "TP")
+        self.assertEqual(result["late"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

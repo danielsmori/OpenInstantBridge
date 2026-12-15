@@ -119,6 +119,50 @@ def summarize(rows):
     return result
 
 
+def alert_order(alert):
+    stamp = alert["time"]
+    return (PHASES.index(alert["phase"]), stamp["basis"], str(stamp["value"]),
+            alert["alert_id"])
+
+
+def eligible(unit, alert):
+    return (PHASES.index(unit["trigger_phase"]) <= PHASES.index(alert["phase"])
+            <= PHASES.index(unit["window_end_phase"]))
+
+
+def match_windows(units, alerts):
+    """Maximum one-to-one window matching, independent of input ordering.
+
+    Process narrow windows first so a single alert is assigned to its most
+    specific eligible unit. An augmenting path preserves maximum
+    cardinality when simple greedy matching would lose a valid detection.
+    """
+    order = sorted(range(len(units)), key=lambda i: (
+        (PHASES.index(units[i]["window_end_phase"]) -
+          PHASES.index(units[i]["trigger_phase"])),
+        PHASES.index(units[i]["trigger_phase"]),
+        PHASES.index(units[i]["window_end_phase"]),
+        units[i]["source_ref"]))
+    ordered_alerts = sorted(alerts, key=alert_order)
+    owner = {}  # alert ID -> unit index
+
+    def augment(unit_index, seen):
+        for alert in ordered_alerts:
+            alert_id = alert["alert_id"]
+            if alert_id in seen or not eligible(units[unit_index], alert):
+                continue
+            seen.add(alert_id)
+            if alert_id not in owner or augment(owner[alert_id], seen):
+                owner[alert_id] = unit_index
+                return True
+        return False
+
+    for unit_index in order:
+        augment(unit_index, set())
+    by_id = {a["alert_id"]: a for a in ordered_alerts}
+    return {unit_index: by_id[alert_id] for alert_id, unit_index in owner.items()}
+
+
 def score(observations, expectations, alert_feeds):
     validate_observations(observations)
     cases = {c["case_id"]: c for c in observations["cases"]}
@@ -127,36 +171,44 @@ def score(observations, expectations, alert_feeds):
     if not (observations["dataset_id"] == expectations["dataset_id"] == alert_feeds["dataset_id"]):
         raise InputError("dataset_id differs between observations, expectations and alerts")
     feeds = {feed["case_id"]: feed for feed in alert_feeds["feeds"]}
-    remaining = {case_id: sorted(feed["alerts"], key=lambda a:
-                 (PHASES.index(a["phase"]), str(a["time"]["value"]), a["alert_id"]))
-                 for case_id, feed in feeds.items()}
-    rows, duplicates, late, unmatched = [], [], [], []
+    prepared = []
     for unit in sorted(expectations["units"], key=lambda u:
-                       (u["case_id"], u["operation"], u["check"], u["trigger_phase"])):
+                       (u["case_id"], u["operation"], u["check"], u["trigger_phase"],
+                        u["window_end_phase"])):
         case = cases[unit["case_id"]]
         observed, missing = observed_check(case, unit)
         if observed != "undetermined" and unit["expected"] != "undetermined" and observed != unit["expected"]:
             raise InputError(f"{unit['case_id']} {unit['check']}: expected fixture contradicts observations")
         feed = feeds.get(unit["case_id"], {"status": "missing", "alerts": []})
-        candidates = [a for a in remaining.get(unit["case_id"], [])
-                      if (a["correlation_key"] == case["correlation_key"]
-                          and a["operation"] == unit["operation"] and a["check"] == unit["check"])]
-        timely = [a for a in candidates if PHASES.index(unit["trigger_phase"])
-                  <= PHASES.index(a["phase"]) <= PHASES.index(unit["window_end_phase"])]
-        tardy = [a for a in candidates if PHASES.index(a["phase"]) > PHASES.index(unit["window_end_phase"])]
-        for a in tardy:
-            late.append({"case_id": unit["case_id"], "alert_id": a["alert_id"],
-                         "check": unit["check"], "origin": a["origin"]})
-            remaining[unit["case_id"]].remove(a)
-        matched = timely[0] if timely else None
-        if matched:
-            remaining[unit["case_id"]].remove(matched)
-        for a in timely[1:]:
-            duplicates.append({"case_id": unit["case_id"], "alert_id": a["alert_id"],
-                               "check": unit["check"], "origin": a["origin"]})
-            remaining[unit["case_id"]].remove(a)
         complete = feed["status"] == "complete" and observed != "undetermined"
-        if not complete or unit["expected"] == "undetermined":
+        prepared.append({"unit": unit, "case": case, "observed": observed,
+                         "missing": missing, "feed": feed,
+                         "scorable": complete and unit["expected"] != "undetermined"})
+
+    # Match across all assessment windows before labeling any unused alert.
+    groups = {}
+    for index, item in enumerate(prepared):
+        if item["scorable"]:
+            unit, case = item["unit"], item["case"]
+            key = (unit["case_id"], case["correlation_key"], unit["operation"], unit["check"])
+            groups.setdefault(key, []).append(index)
+    matched_by_row = {}
+    used_alerts = set()
+    for (case_id, correlation_key, operation, check), indexes in sorted(groups.items()):
+        alerts = [a for a in feeds[case_id]["alerts"]
+                  if a["correlation_key"] == correlation_key and
+                  a["operation"] == operation and a["check"] == check]
+        matches = match_windows([prepared[i]["unit"] for i in indexes], alerts)
+        for local_index, alert in matches.items():
+            matched_by_row[indexes[local_index]] = alert
+            used_alerts.add(alert["alert_id"])
+
+    rows, duplicates, late, unmatched = [], [], [], []
+    for index, item in enumerate(prepared):
+        unit, case = item["unit"], item["case"]
+        observed, missing, feed = item["observed"], item["missing"], item["feed"]
+        matched = matched_by_row.get(index)
+        if not item["scorable"]:
             classification = "undetermined"
             reason = "alert_feed_" + feed["status"] if feed["status"] != "complete" else (
                 "expected_evidence_unavailable" if unit["expected"] == "undetermined"
@@ -175,10 +227,21 @@ def score(observations, expectations, alert_feeds):
                      "delay": comparable_delay(trigger_event(case, unit), matched) if matched else
                               {"value": None, "unit": None, "reason": "no_timely_alert"},
                      "source_ref": unit["source_ref"]})
-    for case_id, alerts in remaining.items():
-        for alert in alerts:
-            unmatched.append({"case_id": case_id, "alert_id": alert["alert_id"],
-                              "check": alert["check"], "origin": alert["origin"]})
+    for case_id, feed in sorted(feeds.items()):
+        for alert in sorted(feed["alerts"], key=alert_order):
+            if alert["alert_id"] in used_alerts:
+                continue
+            key = (case_id, alert["correlation_key"], alert["operation"], alert["check"])
+            windows = [prepared[i]["unit"] for i in groups.get(key, [])]
+            record = {"case_id": case_id, "alert_id": alert["alert_id"],
+                      "check": alert["check"], "origin": alert["origin"]}
+            if any(eligible(unit, alert) for unit in windows):
+                duplicates.append(record)
+            elif windows and all(PHASES.index(alert["phase"]) >
+                                 PHASES.index(unit["window_end_phase"]) for unit in windows):
+                late.append(record)
+            else:
+                unmatched.append(record)
     case_results = [case_summary(cases[key]) for key in sorted(cases)]
     return {"schema": SCHEMA, "dataset_id": observations["dataset_id"],
             "source_revision": observations["source_revision"],
