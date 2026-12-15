@@ -1,0 +1,37 @@
+{
+  "report_schema": "portable-send-result-v1",
+  "profile_id": "send-reliability",
+  "profile_version": "1.0.0",
+  "profile_sha256": "b264e4b94a7cdbf782947faa4ed339a7f8f8507f0c3993f7a8c7e13c0d77992a",
+  "runner_version": "1.0.0",
+  "runner_sha256": "f8dd1096d4b7b26c1e7fba3b67b8ef78adcec32330d2013a8ceb31aaefeac3aa",
+  "oracle_sha256": "9914b8208e0d30a0973e932479184b2ad4e39d1f4b0d16f529c0b390960aeed0",
+  "scenario_manifest_sha256": "19b935e949696ed9459d743f5bb25ebbaddec3db4de602fbebbc2d8b7c1fe98b",
+  "target_revision": "unavailable",
+  "driver": "openfednow-http-v1",
+  "environment_type": "synthetic-local",
+  "cases": [
+    {
+      "id": "S02",
+      "result": "BLOCKED",
+      "reason": "environment_transport_unavailable",
+      "diagnostic": {
+        "stage": "execution",
+        "exception_type": "URLError"
+      },
+      "expected": {
+        "local": "OUTCOME_UNKNOWN keeps the hold and original ledger; repeat returns same operation; inquiry yields one POST, final hold zero",
+        "rail": "Simulator settles, drops reply, and records one submission"
+      },
+      "observed": {
+        "local": {},
+        "rail": {}
+      }
+    }
+  ],
+  "summary": {
+    "pass": 0,
+    "fail": 0,
+    "blocked": 1
+  }
+}

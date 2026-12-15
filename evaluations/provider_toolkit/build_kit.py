@@ -12,7 +12,7 @@ from make_samples import make as make_samples
 
 ROOT = Path(__file__).resolve().parents[2]
 KIT = Path(__file__).resolve().parent
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 
 def build(output):
@@ -41,6 +41,10 @@ def build(output):
                  "project-incident.json", "project-incident.pdf",
                  "partial-incident.json", "partial-incident.pdf"):
         content["reports/" + name] = (report_dir / name).read_bytes()
+    diagnostic_dir = report_dir.parent / "diagnostics"
+    for path in sorted(diagnostic_dir.iterdir()):
+        if path.suffix in (".json", ".md"):
+            content["reports/diagnostics/" + path.name] = path.read_bytes()
     manifest = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(content.items())}
     content["SHA256SUMS.json"] = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
     output = Path(output)

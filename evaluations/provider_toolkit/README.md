@@ -1,4 +1,4 @@
-# Offline provider evaluation kit v1.1.0
+# Offline provider evaluation kit v1.1.1
 
 This kit is a local analysis tool for sanitized synthetic test records. It needs Python 3.10+ and no credentials, Docker, Java, network access or running middleware. The project and mock exports are both project-generated; they do not demonstrate a provider integration. Core and rail in the overnight experiment are synthetic.
 
@@ -8,7 +8,7 @@ From an extracted archive, run:
 python3 evaluations/provider_toolkit/example.py
 ```
 
-The command verifies the archive file manifest, re-scores the 36 preserved original and 36 corrected overnight runs, scores the separate synthetic alert control, and compares a project trace mapping with a differently shaped mock provider export. It writes JSON files to `results/`. A printable US Letter report and its JSON source are in `reports/`. The original raw traces and fixture expectations are under `evaluations/overnight-core-recovery/`; no original file is modified. `SHA256SUMS.json` covers every source, sample and report file in the archive. The ZIP checksum is recorded beside the repository copy.
+The command verifies the archive file manifest, re-scores the 36 preserved original and 36 corrected overnight runs, scores the separate synthetic alert control, and compares a project trace mapping with a differently shaped mock provider export. It writes JSON files to `results/`. Printable US Letter reports, their JSON sources and sanitized smoke diagnostics are in `reports/`. The original raw traces and fixture expectations are under `evaluations/overnight-core-recovery/`; no original file is modified. `SHA256SUMS.json` covers every source, sample and report file in the archive. The ZIP checksum is recorded beside the repository copy.
 
 To score your own sanitized records, produce three JSON files: observations, declared expectations and an independent alert feed. See `schema/`, `FIELD-DICTIONARY.md`, `ALERTS.md` and `samples/`. Use `import_generic.py` with a simple column mapping for a generic flat export. It rejects extra fields, including customer and credential fields; do not place private data in the ZIP or published reports. The source must already be sanitized and pseudonymous. The importer never makes network calls or executes a payload.
 

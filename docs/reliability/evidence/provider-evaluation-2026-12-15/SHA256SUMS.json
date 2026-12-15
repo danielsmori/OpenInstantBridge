@@ -1,6 +1,11 @@
 {
   "BASELINE-SHA256SUMS.txt": "ea3907a0195b2aa7476aaeda50bf7fa6394a9d2f395f5483439411db2a190bcc",
-  "REPRODUCTION.md": "a662815e833193b219fd2ab0e86969a6d5a660163d9ec4d62b90d357b04d54e4",
+  "REPRODUCTION.md": "7902f9618c38df47eb129110ef23d732991f7a30c2dbceaba2985c62ee91ccf3",
+  "diagnostics/INVESTIGATION.md": "f435e8455c1db4f43041a0db43dd0d7290055456aa1da65184663d26c88e32c8",
+  "diagnostics/controlled-transport-block.json": "3128c8c3831b99eb4f4bc980a68172afbce71ab174554ee98d5dd6a05db9398f",
+  "diagnostics/initial-blocked.json": "bee3ea55842df45eda60f236b79157f38772b1d3c0dfa1e80d513c233773afba",
+  "diagnostics/repeat-passed.json": "9dcef35f4e4e4ec1b5907549f3bd98313861ac84432857a461551060408757ac",
+  "diagnostics/repeat-readiness.json": "25908b2e45abf1b1036966ca6f1ab53c91535d851e1a9b87f314da185b31e9da",
   "inputs/after-alerts.json": "cf710752c15ff075eb7e352cb2063e559cde81eee93cf244386a902baf211091",
   "inputs/after-expectations.json": "9feb9fdcc5e5415ba33c326d59d57c51677894a156d5c1233b211a217742cafd",
   "inputs/after-observations.json": "d58b69dd707d18d729907cedd346c5619951312f067dce867468267dd78b84d7",

@@ -1,0 +1,10 @@
+{
+  "environment_type": "synthetic-local",
+  "exception_type": null,
+  "rail_exit_before_stop": null,
+  "rail_health_ready": true,
+  "runner_exit_code": 0,
+  "schema": "synthetic-smoke-diagnostic-v1",
+  "target_exit_before_stop": null,
+  "target_health_ready": true
+}
