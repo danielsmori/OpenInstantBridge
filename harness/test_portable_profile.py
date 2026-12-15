@@ -48,10 +48,21 @@ class PortableProfileTest(unittest.TestCase):
         with patch.object(profile, "run_case", return_value={"local": {}}):
             result = profile.case_result(self.case, AllMethods(), object())
         self.assertEqual((result["result"], result["reason"]),
-                         ("BLOCKED", "execution_or_observation_unavailable"))
+                         ("BLOCKED", "observation_unavailable"))
+        self.assertEqual(result["diagnostic"], {"stage": "observation", "exception_type": "KeyError"})
         with patch.object(profile, "run_case", side_effect=RuntimeError("SECRET-PROVIDER-BODY")):
             result = profile.case_result(self.case, AllMethods(), object())
+        self.assertEqual((result["result"], result["reason"]), ("FAIL", "unexpected_execution_error"))
         self.assertNotIn("SECRET-PROVIDER-BODY", json.dumps(result))
+
+    def test_transport_block_is_distinct_from_unexpected_execution_error(self):
+        with patch.object(profile, "run_case", side_effect=ConnectionRefusedError("SENSITIVE-URL")):
+            result = profile.case_result(self.case, AllMethods(), object())
+        self.assertEqual((result["result"], result["reason"]),
+                         ("BLOCKED", "environment_transport_unavailable"))
+        self.assertEqual(result["diagnostic"],
+                         {"stage": "execution", "exception_type": "ConnectionRefusedError"})
+        self.assertNotIn("SENSITIVE-URL", json.dumps(result))
 
     def test_unexpected_final_state_fails_without_leaking_it(self):
         trace = {"local": {"operationId": "OP", "state": "SECRET-STATE"},
