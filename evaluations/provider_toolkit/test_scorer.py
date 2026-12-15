@@ -116,6 +116,24 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual(rows["pending"]["classification"], "undetermined")
         self.assertEqual(rows["terminal"]["classification"], "TP")
         self.assertEqual(result["late"], [])
+    def test_incompatible_time_basis_has_no_delay(self):
+        feeds = copy.deepcopy(self.alerts)
+        feeds["feeds"][1]["alerts"][0]["time"] = {"basis": "wall_utc", "value": "2026-11-15T00:00:00Z"}
+        result = score(self.observations, self.expectations, feeds)
+        row = next(r for r in result["assessment_units"] if r["case_id"] == "extra")
+        self.assertEqual(row["classification"], "TP")
+        self.assertIsNone(row["delay"]["value"])
+        self.assertEqual(row["delay"]["reason"], "incompatible_or_unavailable_time_basis")
+
+    def test_unmatched_case_and_duplicate_event_fail(self):
+        expected = copy.deepcopy(self.expectations)
+        expected["units"][0]["case_id"] = "nonexistent"
+        with self.assertRaises(InputError):
+            score(self.observations, expected, self.alerts)
+        observed = copy.deepcopy(self.observations)
+        observed["cases"][0]["events"].append(copy.deepcopy(observed["cases"][0]["events"][0]))
+        with self.assertRaises(InputError):
+            score(observed, self.expectations, self.alerts)
 
 
 if __name__ == "__main__":
