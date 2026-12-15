@@ -46,6 +46,9 @@ jobs:
       - name: Run portable reliability profile tests
         run: python3 -m unittest discover -s harness -p 'test_portable_profile.py'
 
+      - name: Run offline provider evaluation tests
+        run: python3 -m unittest discover -s evaluations/provider_toolkit -p 'test_*.py'
+
       - name: Check S02 comparison and smoke run
         run: |
           python3 -m unittest discover -s harness -p 'test_s02_comparison.py'
