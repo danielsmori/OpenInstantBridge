@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "historical": {
+    "after_balance_agree": 36,
+    "after_routing_expected": 36,
+    "before_balance_agree": 30,
+    "before_balance_mismatch": 6,
+    "before_mismatch_minor": 30000,
+    "before_routing_expected": 36,
+    "historical_alert_quality": "undetermined_missing_feed"
+  },
+  "partial_final_balance": "undetermined",
+  "portability": "equivalent_normalized_findings",
+  "schema": "provider-evaluation-results-v1",
+  "source_revision": "d9cffbac96577789c566eb4ff020e40394a1c79f",
+  "synthetic_control": {
+    "FN": 2,
+    "FP": 1,
+    "TN": 1,
+    "TP": 2
+  }
+}

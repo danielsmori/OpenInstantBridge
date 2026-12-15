@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "amount_minor": "sample_amount_minor",
+    "case_id": "sample_case_id",
+    "complete": "sample_complete",
+    "correlation_key": "sample_correlation_key",
+    "count": "sample_count",
+    "currency": "sample_currency",
+    "event_id": "sample_event_id",
+    "event_type": "sample_event_type",
+    "operation": "sample_operation",
+    "phase": "sample_phase",
+    "repetition": "sample_repetition",
+    "scenario": "sample_scenario",
+    "source": "sample_source",
+    "source_ref": "sample_source_ref",
+    "state": "sample_state",
+    "time_basis": "sample_time_basis",
+    "time_value": "sample_time_value"
+  },
+  "schema": "generic-mapping-v1"
+}

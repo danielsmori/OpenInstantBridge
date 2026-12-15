@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "case_id": "capped-offline_unknown-1",
+      "correlation_key": "capped-offline_unknown-1",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.balance.bridge.terminal.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "amount_minor": 70000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.balance.core.terminal.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.recovery.bridge.terminal.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "state": "complete",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.posting.core.terminal.S1",
+          "event_type": "posting",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.submission.rail.terminal.S1",
+          "event_type": "submission",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.105537+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.posting.core.terminal.S2",
+          "event_type": "posting",
+          "operation": "S2",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.submission.rail.terminal.S2",
+          "event_type": "submission",
+          "operation": "S2",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.112005+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.posting.core.terminal.S3",
+          "event_type": "posting",
+          "operation": "S3",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.submission.rail.terminal.S3",
+          "event_type": "submission",
+          "operation": "S3",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.121441+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.outcome.bridge.recovery.S1",
+          "event_type": "outcome",
+          "operation": "S1",
+          "phase": "recovery",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "state": "OUTCOME_UNKNOWN",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.286073+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "capped-offline_unknown-1.outcome.bridge.terminal.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "offline_unknown"
+    }
+  ],
+  "dataset_id": "portable-sample",
+  "schema": "provider-evaluation-v1",
+  "source_revision": "d9cffbac96577789c566eb4ff020e40394a1c79f"
+}

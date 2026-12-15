@@ -1,0 +1,586 @@
+{
+  "actual_financial_effect": "See per-case signed bridge-minus-core differences and evidence completeness",
+  "alert_quality": {
+    "all": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 11,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "duplicate_posting": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 3,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "extra_submission": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 3,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "final_balance": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 1,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "missing_posting": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 3,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "unresolved_outcome": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 1,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "assessment_units": [
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "duplicate_posting",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S1",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "extra_submission",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S1",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "missing_posting",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S1",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "unresolved_outcome",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "issue",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "issue",
+          "operation": "S1",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "recovery",
+          "window_end_phase": "recovery"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "duplicate_posting",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S2",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "extra_submission",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S2",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "missing_posting",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S2",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "duplicate_posting",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S3",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "extra_submission",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S3",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "missing_posting",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "S3",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "capped-offline_unknown-1",
+          "check": "final_balance",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "issue",
+          "feed_status": "missing",
+          "matched_alert_id": null,
+          "missing": [
+            "terminal bridge and core balances"
+          ],
+          "observed": "undetermined",
+          "operation": "account",
+          "reason": "alert_feed_missing",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        }
+      ],
+      "case_id": "capped-offline_unknown-1",
+      "currency": "USD",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": null,
+        "bridge_minus_core_minor": null,
+        "core_minor": null,
+        "currency": "USD",
+        "missing": [
+          "complete terminal bridge and core balance"
+        ],
+        "verdict": "undetermined"
+      },
+      "recovery": "complete",
+      "repetition": 1,
+      "scenario": "offline_unknown",
+      "timeline": [
+        {
+          "complete": true,
+          "event_id": "capped-offline_unknown-1.outcome.bridge.recovery.S1",
+          "event_type": "outcome",
+          "operation": "S1",
+          "phase": "recovery",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "state": "OUTCOME_UNKNOWN",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.286073+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "capped-offline_unknown-1.submission.rail.terminal.S1",
+          "event_type": "submission",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.105537+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "event_id": "capped-offline_unknown-1.submission.rail.terminal.S2",
+          "event_type": "submission",
+          "operation": "S2",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.112005+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "event_id": "capped-offline_unknown-1.submission.rail.terminal.S3",
+          "event_type": "submission",
+          "operation": "S3",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:00.121441+00:00"
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "capped-offline_unknown-1.balance.bridge.terminal.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "event_id": "capped-offline_unknown-1.outcome.bridge.terminal.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "capped-offline_unknown-1.posting.core.terminal.S1",
+          "event_type": "posting",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "event_id": "capped-offline_unknown-1.posting.core.terminal.S2",
+          "event_type": "posting",
+          "operation": "S2",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "event_id": "capped-offline_unknown-1.posting.core.terminal.S3",
+          "event_type": "posting",
+          "operation": "S3",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        },
+        {
+          "complete": true,
+          "event_id": "capped-offline_unknown-1.recovery.bridge.terminal.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+          "state": "complete",
+          "time": {
+            "basis": "wall_utc",
+            "value": "2026-12-11T12:39:01.561268+00:00"
+          }
+        }
+      ],
+      "transaction_outcome": "COMPLETED"
+    }
+  ],
+  "cause": {
+    "status": "unavailable",
+    "text": "Cause was not established by input observations."
+  },
+  "corrective_action": {
+    "status": "suggested",
+    "text": "Investigate observed differences and repeat the same case with independent terminal records."
+  },
+  "dataset_id": "portable-sample",
+  "duplicate_alerts": [],
+  "expected_financial_effect": "Predeclared per-unit expectations in supplied fixture",
+  "late_alerts": [],
+  "limitations": [
+    "Supplied records must be sanitized and pseudonymous.",
+    "An incomplete alert feed cannot establish a missed alert.",
+    "A final outcome must be visible in the core balance for terminal agreement."
+  ],
+  "repeat_test": "unavailable unless a paired case is supplied",
+  "responsible_party": "unavailable; assign with the institution",
+  "schema": "provider-incident-report-v1",
+  "scope": "Offline analysis of supplied sanitized records; alert origins retained",
+  "severity": {
+    "rationale": "Project triage label based on observed assessment units; institution severity unavailable.",
+    "value": "review_required"
+  },
+  "source_revision": "d9cffbac96577789c566eb4ff020e40394a1c79f",
+  "summary": "1 case(s), 1 independently observed assessment issue(s).",
+  "unmatched_alerts": [],
+  "unresolved_questions": [
+    "Which required records or alert feeds are missing?",
+    "Who owns investigation and correction?",
+    "What independent record proves closure?"
+  ]
+}

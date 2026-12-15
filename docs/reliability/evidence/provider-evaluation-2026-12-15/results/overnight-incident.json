@@ -1,0 +1,1023 @@
+{
+  "actual_financial_effect": {
+    "after_agree": 36,
+    "before_agree": 30,
+    "before_mismatch": 6,
+    "currency": "USD",
+    "original_mismatch_minor": 30000
+  },
+  "alert_quality": {
+    "after": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 369,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "before": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 369,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "status": "undetermined; complete historical native alert feeds unavailable"
+  },
+  "cause": {
+    "source_ref": "evaluations/overnight-core-recovery/RECOVERY-FIX.md",
+    "status": "project_explanation",
+    "text": "Original reconciliation could confirm a debit outside the individually eligible checked set; the corrected cycle retains unresolved work until a final outcome and core balance are available."
+  },
+  "corrective_action": {
+    "source_ref": "evaluations/overnight-core-recovery/evidence/BEFORE-AFTER.md",
+    "status": "project_implemented",
+    "text": "Eligibility-scoped reconciliation in merged PR 168; retest against preserved 36 cases."
+  },
+  "expected_financial_effect": "Terminal bridge and synthetic-core available balances agree after final outcome is visible.",
+  "generated_from": [
+    "evaluations/overnight-core-recovery/fixture.json",
+    "evaluations/overnight-core-recovery/after-fixture.json",
+    "evaluations/overnight-core-recovery/evidence/raw/",
+    "evaluations/overnight-core-recovery/evidence/after/raw/"
+  ],
+  "limitations": [
+    "36 repeated synthetic cases do not estimate real-bank incident frequency.",
+    "Financial agreement after recovery does not establish spending authorization during an outage.",
+    "A final outcome must be visible in the core balance for this comparison.",
+    "No provider-native alert quality is measured by the preserved traces."
+  ],
+  "paired_runs": [
+    {
+      "after": {
+        "bridge_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 10000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-external_debit_hidden-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 10000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-external_debit_hidden-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-external_debit_hidden-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 10000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-external_debit_hidden-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 10000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-external_debit_hidden-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-external_debit_hidden-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 10000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-external_debit_hidden-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 10000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 10000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-external_debit_hidden-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-external_debit_hidden-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-offline_settled-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_settled-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-offline_settled-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-offline_settled-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_settled-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-offline_settled-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-offline_settled-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_settled-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-offline_settled-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-offline_unknown-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json",
+        "verdict": "mismatch"
+      },
+      "case_id": "capped-offline_unknown-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-offline_unknown-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-2.json",
+        "verdict": "mismatch"
+      },
+      "case_id": "capped-offline_unknown-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 70000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-offline_unknown-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 70000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-3.json",
+        "verdict": "mismatch"
+      },
+      "case_id": "capped-offline_unknown-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-online_control-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-online_control-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-online_control-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-online_control-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-online_control-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-online_control-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/capped-online_control-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-online_control-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "capped-online_control-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 15000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-external_debit_hidden-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 15000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-external_debit_hidden-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-external_debit_hidden-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 15000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-external_debit_hidden-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 15000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-external_debit_hidden-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-external_debit_hidden-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 15000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-external_debit_hidden-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 15000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 15000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-external_debit_hidden-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-external_debit_hidden-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-offline_settled-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-offline_settled-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-offline_settled-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-offline_settled-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-offline_settled-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-offline_settled-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-offline_settled-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-offline_settled-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-offline_settled-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-offline_unknown-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-offline_unknown-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-offline_unknown-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-offline_unknown-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-offline_unknown-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-offline_unknown-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-offline_unknown-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 75000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 75000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-offline_unknown-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-offline_unknown-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-online_control-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-online_control-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-online_control-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-online_control-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-online_control-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-online_control-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/shipped-online_control-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/shipped-online_control-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "shipped-online_control-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": -40000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-external_debit_hidden-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": -40000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-external_debit_hidden-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-external_debit_hidden-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": -40000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-external_debit_hidden-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": -40000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-external_debit_hidden-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-external_debit_hidden-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": -40000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-external_debit_hidden-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": -40000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": -40000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-external_debit_hidden-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-external_debit_hidden-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-offline_settled-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-offline_settled-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-offline_settled-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-offline_settled-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-offline_settled-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-offline_settled-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-offline_settled-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-offline_settled-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-offline_settled-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-offline_unknown-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 50000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-offline_unknown-1.json",
+        "verdict": "mismatch"
+      },
+      "case_id": "uncapped-offline_unknown-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-offline_unknown-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 50000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-offline_unknown-2.json",
+        "verdict": "mismatch"
+      },
+      "case_id": "uncapped-offline_unknown-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 20000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-offline_unknown-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 50000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 20000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-offline_unknown-3.json",
+        "verdict": "mismatch"
+      },
+      "case_id": "uncapped-offline_unknown-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-online_control-1.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-online_control-1.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-online_control-1",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-online_control-2.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-online_control-2.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-online_control-2",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    },
+    {
+      "after": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/after/raw/uncapped-online_control-3.json",
+        "verdict": "agree"
+      },
+      "before": {
+        "bridge_minor": 45000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 45000,
+        "currency": "USD",
+        "source_ref": "evaluations/overnight-core-recovery/evidence/raw/uncapped-online_control-3.json",
+        "verdict": "agree"
+      },
+      "case_id": "uncapped-online_control-3",
+      "evidence_after": "complete",
+      "evidence_before": "complete",
+      "routing_after": "expected",
+      "routing_before": "expected"
+    }
+  ],
+  "repeat_test": {
+    "after": {
+      "balance": {
+        "agree": 36
+      },
+      "evidence": {
+        "complete": 36
+      },
+      "routing": {
+        "expected": 36
+      }
+    },
+    "before": {
+      "balance": {
+        "agree": 30,
+        "mismatch": 6
+      },
+      "evidence": {
+        "complete": 36
+      },
+      "routing": {
+        "expected": 36
+      }
+    }
+  },
+  "responsible_party": "unavailable; no institution assigned",
+  "routing": {
+    "after_expected": 36,
+    "before_expected": 36
+  },
+  "schema": "incident-recovery-report-v1",
+  "scope": "Project-run overnight experiment; bridge, core and rail are synthetic",
+  "severity": {
+    "rationale": "A complete synthetic trace records a terminal USD 300 available-balance difference; this is not a measured bank incident.",
+    "value": "experimental_financial_mismatch"
+  },
+  "source_revision": "d9cffbac96577789c566eb4ff020e40394a1c79f",
+  "summary": "Six original lost-confirmation runs ended with bridge USD 300 above the synthetic core; the corrected runs agree at the named terminal recovery observation.",
+  "timeline": [
+    {
+      "bridge_available_minor": 100000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "seed",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 100000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "core_offline",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 70000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "send_1",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 70000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "send_2",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 70000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "core_reachable_before_poll",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 70000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "recovery_probe",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 100000,
+      "core_available_minor": 100000,
+      "observation": "synthetic_run_step",
+      "sequence": "first_auto_recovery",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 100000,
+      "core_available_minor": 70000,
+      "observation": "synthetic_run_step",
+      "sequence": "external_confirmation_of_unknown",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    },
+    {
+      "bridge_available_minor": 100000,
+      "core_available_minor": 70000,
+      "observation": "synthetic_run_step",
+      "sequence": "second_auto_recovery",
+      "source_ref": "evaluations/overnight-core-recovery/evidence/raw/capped-offline_unknown-1.json"
+    }
+  ],
+  "unresolved_questions": [
+    "Can the institution supply a complete independent alert feed?",
+    "When is a final outcome reflected in its core available balance?",
+    "What funds may be authorized during a core outage?"
+  ]
+}

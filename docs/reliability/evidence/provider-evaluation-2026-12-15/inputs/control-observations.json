@@ -1,0 +1,481 @@
+{
+  "cases": [
+    {
+      "case_id": "missed",
+      "correlation_key": "missed",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missed.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missed.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missed.recovery.bridge.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "complete",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missed.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "currency": "USD",
+          "event_id": "missed.posting.core.S1",
+          "event_type": "posting",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "missed"
+    },
+    {
+      "case_id": "extra",
+      "correlation_key": "extra",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "extra.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "extra.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "extra.recovery.bridge.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "complete",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "extra.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "count": 2,
+          "currency": "USD",
+          "event_id": "extra.submission.rail.S1",
+          "event_type": "submission",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "extra"
+    },
+    {
+      "case_id": "duplicate",
+      "correlation_key": "duplicate",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "duplicate.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "duplicate.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "duplicate.recovery.bridge.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "complete",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "duplicate.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "count": 2,
+          "currency": "USD",
+          "event_id": "duplicate.posting.core.S1",
+          "event_type": "posting",
+          "operation": "S1",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "duplicate"
+    },
+    {
+      "case_id": "late",
+      "correlation_key": "late",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "late.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "late.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "late.recovery.bridge.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "complete",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "late.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "late.outcome.bridge.S1",
+          "event_type": "outcome",
+          "operation": "S1",
+          "phase": "recovery",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "SUBMITTING",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "late"
+    },
+    {
+      "case_id": "clean",
+      "correlation_key": "clean",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.recovery.bridge.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "complete",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "clean"
+    },
+    {
+      "case_id": "false_alarm",
+      "correlation_key": "false_alarm",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "false_alarm.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "false_alarm.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "false_alarm.recovery.bridge.account",
+          "event_type": "recovery",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "complete",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "false_alarm.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/provider_toolkit/control.py",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 10
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "false_alarm"
+    }
+  ],
+  "dataset_id": "synthetic-control",
+  "schema": "provider-evaluation-v1",
+  "source_revision": "project_synthetic_control_v1"
+}

@@ -12,15 +12,16 @@ from make_samples import make as make_samples
 
 ROOT = Path(__file__).resolve().parents[2]
 KIT = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def build(output):
     paths = []
     for name in ("ALERTS.md", "README.md", "FIELD-DICTIONARY.md", "QUESTIONNAIRE.md",
-                 "CAPABILITIES.md",
+                 "CAPABILITIES.md", "SOURCE-TO-TEST.md",
                  "model.py", "scorer.py", "run.py", "control.py", "historical.py",
-                 "import_generic.py", "make_samples.py", "example.py"):
+                 "import_generic.py", "make_samples.py", "example.py",
+                 "report.py", "report_generic.py", "report_pdf.py", "generate_evidence.py"):
         paths.append(KIT / name)
     paths.extend((KIT / "schema").glob("*.json"))
     overnight = ROOT / "evaluations/overnight-core-recovery"
@@ -35,6 +36,11 @@ def build(output):
         make_samples(folder)
         for path in folder.glob("*.json"):
             content["samples/" + path.name] = path.read_bytes()
+    report_dir = ROOT / "docs/reliability/evidence/provider-evaluation-2026-12-15/results"
+    for name in ("overnight-incident.json", "overnight-incident.pdf", "results-summary.json",
+                 "project-incident.json", "project-incident.pdf",
+                 "partial-incident.json", "partial-incident.pdf"):
+        content["reports/" + name] = (report_dir / name).read_bytes()
     manifest = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(content.items())}
     content["SHA256SUMS.json"] = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
     output = Path(output)

@@ -8,6 +8,7 @@ from historical import write_bundle as historical_bundle
 from import_generic import convert
 from make_samples import make as make_samples
 from model import read_json, write_json
+from report import build_report
 from scorer import score
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,7 +54,13 @@ def main():
         raise ValueError("partial export should leave final balance undetermined")
     for name, result in (("project", a), ("mock", b), ("partial", c)):
         write_json(output / f"{name}-score.json", result)
+    report = build_report()
+    write_json(output / "overnight-incident.json", report)
+    if (ROOT / "reports/overnight-incident.json").exists() and (
+            read_json(ROOT / "reports/overnight-incident.json") != report):
+        raise ValueError("archived incident report differs from reproducible trace result")
     print("portability: project and mock results identical; partial final balance undetermined")
+    print("report: 36 paired runs; PDF supplied in reports/ (optional renderer for regeneration)")
     print(f"results: {output}")
 
 
