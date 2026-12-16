@@ -73,10 +73,16 @@ def score(trace_dir, output, expected):
     if set(actual) != required or len(actual) != len(required):
         failures.append("missing, duplicate or unexpected case/repetition")
     counts = dict(sorted(Counter(r["observed"] for r in rows).items()))
+    by_case = {case: {"traces": sum(r["case_id"] == case for r in rows),
+                      "matched": sum(r["case_id"] == case and r["match"] for r in rows)} for case in cases}
     provider_misses = sum(r["observed"] in ("duplicate_settlement", "unpaid") and r["provider_local"] == "clean" for r in rows)
     clean_cases = {"CC01", "CC03", "CC06", "CC08"}
     false_positives = sum(r["case_id"] in clean_cases and r["observed"] != "paid_once" for r in rows)
     summary = {"schema": "cross-channel-result-v1", "trace_count": len(rows), "verdict_counts": counts,
+               "by_case": by_case, "injected_discrepancy_traces": sum(
+                   r["case_id"] in {"CC02", "CC07", "CC09", "CC10"} for r in rows),
+               "inconclusive_financial_traces": counts.get("unresolved", 0) + counts.get("linkage_gap", 0),
+               "external_runs_attempted": 0, "blocked_external_runs": 0,
                "matched_expectations": sum(r["match"] for r in rows), "provider_local_missed_duplicate_or_unpaid": provider_misses,
                "clean_control_traces": sum(r["case_id"] in clean_cases for r in rows),
                "clean_control_false_positives": false_positives, "failures": failures,
