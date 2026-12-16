@@ -1,6 +1,11 @@
 """Observation-only reconciliation of sanitized synthetic channel records."""
 from collections import Counter, defaultdict
 
+try:
+    from .recovery_rules import safe_retry_facts
+except ImportError:
+    from recovery_rules import safe_retry_facts
+
 
 def complete_coverage(trace):
     feeds, channels = trace.get("feed_status"), trace.get("channel_events")
@@ -73,20 +78,8 @@ def recovery_policy(instruction, attempts, ledger):
         if control:
             findings.add("isolated_unsafe_control")
             continue
-        rejection = [r for r in ledger if r["kind"] == "STATUS_OBSERVATION"
-                     and r.get("channel") == "A" and r.get("authoritative_status") == "REJECTED"
-                     and r["tick"] < sent]
-        authorization = [r for r in ledger if r["kind"] == "AUTHORIZATION"
-                         and r.get("channel") == "B" and r.get("action") == "retry"
-                         and r.get("authority") == "synthetic_operator" and r["tick"] < sent]
-        if not rejection:
-            findings.add("B_dispatch_without_prior_authoritative_rejection")
-        if not authorization:
-            findings.add("B_dispatch_without_prior_authorization")
-        if rejection and authorization and max(r["tick"] for r in rejection) > max(r["tick"] for r in authorization):
-            findings.add("B_authorization_before_rejection")
-        if sent >= instruction["deadline_tick"]:
-            findings.add("B_dispatch_after_deadline")
+        _, gaps = safe_retry_facts(ledger, instruction, sent)
+        findings.update(gaps)
     if findings - {"isolated_unsafe_control"}:
         return "violation", sorted(findings)
     if findings:
@@ -161,6 +154,7 @@ def evaluate(trace):
                 problems.append("instruction_amount_mismatch")
             if row.get("currency") is not None and row["currency"] != instruction["currency"]:
                 problems.append("instruction_currency_mismatch")
+                problems.append("bank_debit_currency_mismatch")
         for channel, settlement in settlements:
             matching = [r for source, r in postings if source == channel and
                         r["attempt_id"] == settlement["attempt_id"]]
@@ -176,6 +170,10 @@ def evaluate(trace):
             if len(debits) > len(settlements):
                 problems.append("unexplained_debit")
         policy, policy_findings = recovery_policy(instruction, attempts, ledger)
+        if not pending and outstanding_hold != 0:
+            problems.append("unreleased_hold")
+        reservation_integrity = ("clear" if outstanding_hold == 0 else
+                                 "pending_hold" if pending else "unreleased")
         evidence_complete = (coverage_complete and not linkage_gap and not pending and
                              "provider_posting_missing" not in problems and
                              "provider_posting_mismatch" not in problems)
@@ -187,7 +185,7 @@ def evaluate(trace):
             verdict = "unresolved"
         elif settlement_instruction_mismatch:
             verdict = "amount_or_currency_mismatch"
-        elif "ledger_mismatch" in problems:
+        elif "ledger_mismatch" in problems or "bank_debit_currency_mismatch" in problems:
             verdict = "ledger_mismatch"
         elif "provider_posting_missing" in problems or "provider_posting_mismatch" in problems:
             verdict = "accounting_mismatch"
@@ -202,6 +200,7 @@ def evaluate(trace):
         results.append({"instruction_id": instruction_id, "financial": verdict,
                         "financial_evidence_complete": evidence_complete,
                         "findings": sorted(set(problems)), "recovery_policy": policy,
+                        "reservation_integrity": reservation_integrity,
                         "policy_findings": policy_findings, "attempt_count": len(attempts),
                         "settlement_count": len(settlements),
                         "settlement_minor": sum(r["amount_minor"] for _, r in settlements),

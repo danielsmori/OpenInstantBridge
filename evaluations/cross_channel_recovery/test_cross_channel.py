@@ -1,20 +1,24 @@
 import copy
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 try:
     from .evaluate import evaluate
-    from .simulate import AppendOnlyStore, BankStore, decision, dispatch, run_case
+    from .run import scenario_assertions
+    from .simulate import AppendOnlyStore, BankStore, decision, dispatch, recovered_decision, run_case
 except ImportError:
     from evaluate import evaluate
-    from simulate import AppendOnlyStore, BankStore, decision, dispatch, run_case
+    from run import scenario_assertions
+    from simulate import AppendOnlyStore, BankStore, decision, dispatch, recovered_decision, run_case
 
 BASE = Path(__file__).resolve().parent
-CASES = {c["id"]: c for c in json.loads((BASE / "scenarios-v1.json").read_text())["cases"]}
+CASES = {c["id"]: c for c in json.loads((BASE / "scenarios-v2.json").read_text())["cases"]}
 
 
 class CrossChannelTests(unittest.TestCase):
@@ -23,7 +27,7 @@ class CrossChannelTests(unittest.TestCase):
             return run_case(CASES[case], repetition, folder)
 
     def test_full_matrix_and_provider_misses(self):
-        expected = json.loads((BASE / "expected-v2.json").read_text())["case_expectations"]
+        expected = json.loads((BASE / "expected-v3.json").read_text())["case_expectations"]
         for case in CASES:
             for repetition in (1, 2, 3):
                 with self.subTest(case=case, repetition=repetition):
@@ -34,6 +38,8 @@ class CrossChannelTests(unittest.TestCase):
                     self.assertEqual(result["recovery_policy"], expected[case]["recovery_policy"])
                     self.assertEqual(all(x["financial_evidence_complete"] for x in result["instructions"]),
                                      expected[case]["evidence_complete"])
+                    self.assertEqual({x["reservation_integrity"] for x in result["instructions"]},
+                                     {expected[case]["reservation_integrity"]})
         for case in ("CC02", "CC04", "CC07"):
             self.assertEqual(evaluate(self.trace(case))["provider_local"], "clean")
 
@@ -174,7 +180,7 @@ class CrossChannelTests(unittest.TestCase):
             root = Path(folder)
             traces = root / "traces"
             traces.mkdir()
-            cases = json.loads((BASE / "scenarios-v1.json").read_text())["cases"]
+            cases = json.loads((BASE / "scenarios-v2.json").read_text())["cases"]
             for case in cases:
                 for rep in (1, 2, 3):
                     (traces / f"{case['id']}-r{rep}.json").write_text(
@@ -189,6 +195,101 @@ class CrossChannelTests(unittest.TestCase):
             result = json.loads((root / "rescored" / "results.json").read_text())
             self.assertEqual(result["matched_expectations"], 29)
             self.assertIn("CC03-r1.json", result["failures"][0])
+
+    def test_second_review_authority_and_order_block_dispatch(self):
+        original = self.trace("CC03")
+        for mutation in ("unrecognized_authority", "authorization_before_rejection"):
+            trace = copy.deepcopy(original)
+            approval = next(r for r in trace["bank_events"] if r["kind"] == "AUTHORIZATION")
+            if mutation == "unrecognized_authority":
+                approval["authority"] = "unrecognized"
+            else:
+                approval["tick"] = 29
+            with self.subTest(mutation=mutation):
+                bank = SimpleNamespace(events=lambda: trace["bank_events"])
+                self.assertEqual(recovered_decision(bank, trace["instructions"][0], 35)["action"], "hold")
+                with tempfile.TemporaryDirectory() as folder:
+                    store = BankStore(Path(folder) / "bank.sqlite")
+                    rail = AppendOnlyStore(Path(folder) / "B.sqlite")
+                    store.register(trace["instructions"][0])
+                    for row in trace["bank_events"]:
+                        store.append(row)
+                    with self.assertRaises(ValueError):
+                        dispatch(store, rail, trace["instructions"][0], "B", 35, "settled")
+                    store.close()
+                    rail.close()
+
+    def test_second_review_offline_mutations_fail_for_specific_reasons(self):
+        expected = {
+            "bank_currency": ("CC03", "ledger_mismatch", "bank_debit_currency_mismatch"),
+            "holds": ("CC03", "paid_once", "unreleased_hold"),
+            "restart": ("CC08", "paid_once", "restart_evidence_missing"),
+            "second_instruction": ("CC06", "paid_once", "instruction_register_incomplete"),
+            "escalation": ("CC04", "unpaid", "escalation_missing_or_invalid"),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            baseline = root / "baseline"
+            baseline.mkdir()
+            for case in CASES:
+                for repetition in (1, 2, 3):
+                    (baseline / f"{case}-r{repetition}.json").write_text(
+                        json.dumps(self.trace(case, repetition)))
+            for name, (case, financial, finding) in expected.items():
+                traces = root / name
+                shutil.copytree(baseline, traces)
+                path = traces / f"{case}-r1.json"
+                trace = json.loads(path.read_text())
+                if name == "bank_currency":
+                    next(r for r in trace["bank_events"] if r["kind"] == "DEBIT")["currency"] = "EUR"
+                elif name == "holds":
+                    trace["bank_events"] = [r for r in trace["bank_events"] if r["kind"] != "RELEASE"]
+                elif name == "restart":
+                    trace.pop("restart_checks")
+                elif name == "second_instruction":
+                    trace["instructions"] = trace["instructions"][:1]
+                    trace["bank_events"] = [r for r in trace["bank_events"] if r["instruction_id"].endswith("I1")]
+                    trace["attempt_mapping"] = trace["attempt_mapping"][:1]
+                    trace["channel_events"]["A"] = [r for r in trace["channel_events"]["A"] if "I1" in r["attempt_id"]]
+                    trace["decision_snapshots"] = trace["decision_snapshots"][:1]
+                else:
+                    trace["bank_events"] = [r for r in trace["bank_events"]
+                                            if r["kind"] not in ("ESCALATION", "NOTICE_DECISION")]
+                path.write_text(json.dumps(trace))
+                out = root / (name + "-out")
+                proc = subprocess.run([sys.executable, str(BASE / "run.py"), "--traces", str(traces),
+                                       "--output", str(out)], capture_output=True, text=True)
+                with self.subTest(mutation=name):
+                    self.assertEqual(proc.returncode, 1, proc.stderr)
+                    report = json.loads((out / "results.json").read_text())
+                    self.assertEqual(report["matched_expectations"], 29)
+                    row = next(r for r in report["rows"] if r["trace"] == f"{case}-r1.json")
+                    self.assertEqual(row["observed"], financial)
+                    if name in ("bank_currency", "holds"):
+                        self.assertIn(finding, row["instructions"][0]["findings"])
+                    else:
+                        self.assertTrue(any(finding in error for error in row["scenario_assertion_errors"]))
+                    if name == "holds":
+                        self.assertEqual(row["instructions"][0]["outstanding_hold_minor"], 20000)
+                        self.assertEqual(row["reservation_integrity"], "unreleased")
+
+    def test_restart_and_escalation_assertion_details(self):
+        scenario = json.loads((BASE / "scenarios-v2.json").read_text())
+        restart = self.trace("CC08")
+        restart["restart_checks"][1]["B_accepted_count"] = 2
+        self.assertIn("restart_evidence_inconsistent", scenario_assertions(restart, scenario))
+        for mutation in ("late", "wrong_instruction", "wrong_authority"):
+            trace = self.trace("CC04")
+            escalation = next(r for r in trace["bank_events"] if r["kind"] == "ESCALATION")
+            if mutation == "late":
+                escalation["tick"] = 51
+            elif mutation == "wrong_instruction":
+                escalation["instruction_id"] = "OTHER"
+            else:
+                escalation["authority"] = "unrecognized"
+            with self.subTest(mutation=mutation):
+                self.assertTrue(any("escalation_missing_or_invalid" in error
+                                    for error in scenario_assertions(trace, scenario)))
 
     def test_negative_controls(self):
         paid = self.trace("CC01")

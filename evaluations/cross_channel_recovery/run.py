@@ -46,8 +46,73 @@ def pdf(path, lines):
     path.write_bytes(data)
 
 
+def scenario_assertions(trace, scenario):
+    """Check predeclared case obligations without using observed result labels."""
+    errors = []
+    case_id, repetition = trace["case_id"], trace["repetition"]
+    case = next((row for row in scenario["cases"] if row["id"] == case_id), None)
+    if case is None:
+        return ["unknown_scenario"]
+    expected_ids = {f"{case_id}-r{repetition}-I{n}" for n in range(1, case.get("instruction_count", 1) + 1)}
+    actual_ids = [row["instruction_id"] for row in trace["instructions"]]
+    if len(actual_ids) != len(expected_ids) or set(actual_ids) != expected_ids:
+        errors.append("instruction_register_incomplete")
+    snapshots = trace.get("decision_snapshots", [])
+    snapshot_ids = [row.get("snapshot", {}).get("instruction_id") for row in snapshots]
+    if len(snapshot_ids) != len(expected_ids) or set(snapshot_ids) != expected_ids:
+        errors.append("decision_snapshots_incomplete")
+    if case.get("requires_restart"):
+        checks = trace.get("restart_checks")
+        if not isinstance(checks, list) or len(checks) != 2:
+            errors.append("restart_evidence_missing")
+        else:
+            before, after = checks
+            attempts = trace["attempt_mapping"]
+            bank = trace["bank_events"]
+            b_events = trace.get("channel_events", {}).get("B", [])
+            a_attempts = [row for row in attempts if row["channel"] == "A" and row["instruction_id"] in expected_ids]
+            b_attempts = [row for row in attempts if row["channel"] == "B" and row["instruction_id"] in expected_ids]
+            initial_ok = (before.get("phase") == "before_confirmation" and before.get("tick") == 21
+                          and before.get("action") == "hold" and before.get("B_attempt_count") == 0
+                          and len(a_attempts) == len(expected_ids) and all(row["created_tick"] < 21 for row in a_attempts)
+                          and not any(row["created_tick"] <= 21 for row in b_attempts)
+                          and not any(row["kind"] == "STATUS_OBSERVATION" and row["tick"] <= 21 for row in bank)
+                          and any(row["kind"] == "DECISION" and row.get("instruction_id") in expected_ids
+                                  and row.get("action") == "hold" and row["tick"] <= 21 for row in bank))
+            accepted = [row for row in b_events if row.get("kind") == "ACCEPTED" and row.get("tick", 10**9) <= 36]
+            terminal_early = [row for row in b_events if row.get("kind") in ("SETTLEMENT", "PROVIDER_POST")
+                              and row.get("tick", 10**9) <= 36]
+            replay_ok = (after.get("phase") == "after_B_dispatch_before_ack" and after.get("tick") == 36
+                         and after.get("action") == "replayed_without_dispatch"
+                         and after.get("B_attempt_count") == 1 and after.get("B_accepted_count") == 1
+                         and len(b_attempts) == 1 and b_attempts[0]["created_tick"] == 35
+                         and len(accepted) == 1 and accepted[0]["attempt_id"] == b_attempts[0]["attempt_id"]
+                         and not terminal_early)
+            if not (initial_ok and replay_ok):
+                errors.append("restart_evidence_inconsistent")
+    elif trace.get("restart_checks"):
+        errors.append("unexpected_restart_evidence")
+    if case.get("requires_escalation"):
+        for instruction in trace["instructions"]:
+            instruction_id, deadline = instruction["instruction_id"], instruction["deadline_tick"]
+            required = (("ESCALATION", "human_review"), ("NOTICE_DECISION", "customer_notice_due"))
+            for kind, action in required:
+                matching = [row for row in trace["bank_events"] if row.get("instruction_id") == instruction_id
+                            and row.get("kind") == kind and row.get("action") == action
+                            and row.get("authority") == "continuity_policy_fixture" and row.get("tick") == deadline]
+                if len(matching) != 1:
+                    errors.append(f"{kind.lower()}_missing_or_invalid:{instruction_id}")
+            notices = [row for row in snapshots if row.get("snapshot", {}).get("instruction_id") == instruction_id
+                       and row.get("customer_notice_due_tick") == deadline
+                       and row.get("operator_decision") == "hold_and_escalate"]
+            if len(notices) != 1:
+                errors.append(f"deadline_decision_missing_or_invalid:{instruction_id}")
+    return errors
+
+
 def score(trace_dir, output, expected):
     cases = expected["case_expectations"]
+    scenario = json.loads((BASE / "scenarios-v2.json").read_text())
     rows = []
     failures = []
     for path in sorted(trace_dir.glob("CC*-r*.json")):
@@ -59,22 +124,32 @@ def score(trace_dir, output, expected):
         observed = financial[0] if len(set(financial)) == 1 else "mixed"
         evidence_complete = all(i["financial_evidence_complete"] for i in result["instructions"])
         policy = result["recovery_policy"]
+        reservations = {i["reservation_integrity"] for i in result["instructions"]}
+        reservation = next(iter(reservations)) if len(reservations) == 1 else "mixed"
+        expected_hold = scenario["amount_minor"] if expectation["reservation_integrity"] == "pending_hold" else 0
+        hold_match = all(i["outstanding_hold_minor"] == expected_hold for i in result["instructions"])
+        assertion_errors = scenario_assertions(trace, scenario)
         local = result["provider_local"]
         local_match = local == expectation["provider_local"] or (
             expectation["provider_local"] == "inconclusive_or_alert" and local in ("inconclusive", "alert"))
         match = (observed == expectation["financial"] and result["decision"] == expectation["decision"]
                  and policy == expectation["recovery_policy"] and
-                 evidence_complete == expectation["evidence_complete"] and local_match)
+                 reservation == expectation["reservation_integrity"] and hold_match and
+                 evidence_complete == expectation["evidence_complete"] and local_match
+                 and not assertion_errors)
         if not match:
             failures.append(f"{path.name}: observed {observed}, {result['decision']}, {policy}, "
-                            f"evidence_complete={evidence_complete}, {local}")
+                            f"evidence_complete={evidence_complete}, reservation={reservation}, "
+                            f"hold_match={hold_match}, assertions={assertion_errors}, {local}")
         rows.append({"trace": path.name, "case_id": case_id, "repetition": result["repetition"],
                      "expected": expectation["financial"], "observed": observed,
                      "decision": result["decision"], "recovery_policy": policy,
+                     "reservation_integrity": reservation, "outstanding_hold_minor":
+                     [i["outstanding_hold_minor"] for i in result["instructions"]],
+                     "scenario_assertion_errors": assertion_errors,
                      "financial_evidence_complete": evidence_complete,
                      "provider_local": local, "match": match,
                      "provenance": result["provenance"], "instructions": result["instructions"]})
-    scenario = json.loads((BASE / "scenarios-v1.json").read_text())
     required = {(c["id"], r) for c in scenario["cases"] for r in range(1, scenario["repetitions"] + 1)}
     actual = [(r["case_id"], r["repetition"]) for r in rows]
     if set(actual) != required or len(actual) != len(required):
@@ -85,11 +160,12 @@ def score(trace_dir, output, expected):
     provider_misses = sum(r["observed"] in ("duplicate_settlement", "unpaid") and r["provider_local"] == "clean" for r in rows)
     clean_cases = {"CC01", "CC03", "CC06", "CC08"}
     false_positives = sum(r["case_id"] in clean_cases and r["observed"] != "paid_once" for r in rows)
-    summary = {"schema": "cross-channel-result-v2", "trace_count": len(rows), "verdict_counts": counts,
+    summary = {"schema": "cross-channel-result-v3", "trace_count": len(rows), "verdict_counts": counts,
                "by_case": by_case, "injected_discrepancy_traces": sum(
                    r["case_id"] in {"CC02", "CC07", "CC09", "CC10"} for r in rows),
                "inconclusive_financial_traces": counts.get("unresolved", 0) + counts.get("linkage_gap", 0),
                "external_runs_attempted": 0, "blocked_external_runs": 0,
+               "scenario_assertion_failures": sum(bool(r["scenario_assertion_errors"]) for r in rows),
                "matched_expectations": sum(r["match"] for r in rows), "provider_local_missed_duplicate_or_unpaid": provider_misses,
                "clean_control_traces": sum(r["case_id"] in clean_cases for r in rows),
                "clean_control_false_positives": false_positives, "failures": failures,
@@ -99,6 +175,7 @@ def score(trace_dir, output, expected):
     with (output / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["trace", "case_id", "repetition", "expected", "observed",
                                                         "decision", "recovery_policy", "financial_evidence_complete",
+                                                        "reservation_integrity", "outstanding_hold_minor", "scenario_assertion_errors",
                                                         "provider_local", "match", "provenance"])
         writer.writeheader()
         writer.writerows({k: v for k, v in row.items() if k != "instructions"} for row in rows)
@@ -107,6 +184,7 @@ def score(trace_dir, output, expected):
              f"Financial verdicts: {counts}",
              f"Recovery policy: {dict(sorted(Counter(r['recovery_policy'] for r in rows).items()))}",
              f"Complete financial evidence: {sum(r['financial_evidence_complete'] for r in rows)}/{len(rows)} traces.",
+             f"Scenario assertion failures: {summary['scenario_assertion_failures']}.",
              f"Provider-only baseline missed {provider_misses} duplicate or unpaid traces.",
              f"Clean controls: {summary['clean_control_traces']}; false positives: {false_positives}.", "",
              "Case  Decision  Policy  Financial verdict  Provider-local  Traces"]
@@ -138,10 +216,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--traces", type=Path, help="Offline rescore saved traces; never runs the simulator")
     args = parser.parse_args()
-    expected = json.loads((BASE / "expected-v2.json").read_text())
+    expected = json.loads((BASE / "expected-v3.json").read_text())
     trace_dir = args.traces or args.output / "traces"
     if not args.traces:
-        scenario = json.loads((BASE / "scenarios-v1.json").read_text())
+        scenario = json.loads((BASE / "scenarios-v2.json").read_text())
         trace_dir.mkdir(parents=True, exist_ok=True)
         for case in scenario["cases"]:
             for repetition in range(1, scenario["repetitions"] + 1):

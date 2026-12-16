@@ -3,8 +3,13 @@ import json
 import sqlite3
 from pathlib import Path
 
+try:
+    from .recovery_rules import safe_retry_facts
+except ImportError:
+    from recovery_rules import safe_retry_facts
+
 BASE = Path(__file__).resolve().parent
-REGISTER = BASE / "scenarios-v1.json"
+REGISTER = BASE / "scenarios-v2.json"
 
 
 def stable_json(value):
@@ -122,8 +127,20 @@ def bank_effect(bank, instruction, suffix, kind, tick, amount):
                       currency=instruction["currency"]))
 
 
-def dispatch(bank, channel_store, instruction, channel, tick, outcome, equal_local_ids=False):
+def dispatch(bank, channel_store, instruction, channel, tick, outcome, equal_local_ids=False,
+             unsafe_control=False):
     instruction_id = instruction["instruction_id"]
+    if channel == "B":
+        if unsafe_control:
+            control = [row for row in bank.events() if row.get("kind") == "FAULT_CONTROL"
+                       and row.get("instruction_id") == instruction_id and row.get("action") == "dispatch_B"
+                       and row.get("authority") == "isolated_unsafe_fixture" and row["tick"] <= tick]
+            if not control:
+                raise ValueError("unsafe backup requires an isolated fault control")
+        else:
+            eligible, gaps = safe_retry_facts(bank.events(), instruction, tick)
+            if not eligible:
+                raise ValueError("B retry blocked: " + ",".join(gaps))
     attempt = {"attempt_id": instruction_id + "." + channel,
                "instruction_id": instruction_id, "channel": channel,
                "local_id": "LOCAL-SAME" if equal_local_ids else "LOCAL-" + channel + "-" + instruction_id,
@@ -138,14 +155,12 @@ def dispatch(bank, channel_store, instruction, channel, tick, outcome, equal_loc
 
 def recovered_decision(bank, instruction, tick):
     """Recover the post-reveal decision from persisted events, never a case label."""
-    rows = [r for r in bank.events() if r.get("instruction_id") == instruction["instruction_id"]]
-    statuses = [r for r in rows if r["kind"] == "STATUS_OBSERVATION" and r.get("channel") == "A"
-                and r["tick"] <= tick]
-    status = statuses[-1]["authoritative_status"] if statuses else "UNKNOWN"
-    authorization = any(r["kind"] == "AUTHORIZATION" and r.get("channel") == "B"
-                        and r.get("action") == "retry" and r["tick"] <= tick for r in rows)
-    return decision({"authoritative_status": status, "operator_authorized": authorization,
-                     "tick": tick, "deadline_tick": instruction["deadline_tick"]})
+    eligible, _ = safe_retry_facts(bank.events(), instruction, tick)
+    if eligible:
+        return {"action": "retry_B", "authority": "operator_authorized",
+                "reason": "definitive_non_settlement", "escalation_deadline_tick": instruction["deadline_tick"]}
+    return {"action": "hold", "authority": "continuity_policy_fixture",
+            "reason": "outcome_unproven", "escalation_deadline_tick": instruction["deadline_tick"]}
 
 
 def run_case(config, repetition, folder):
@@ -192,7 +207,8 @@ def run_case(config, repetition, folder):
             bank.append(event(primary["instruction_id"] + ".unsafe", "FAULT_CONTROL", 25,
                               instruction_id=primary["instruction_id"], action="dispatch_B",
                               authority="isolated_unsafe_fixture"))
-            dispatch(bank, b, primary, "B", 25, "settled", config.get("equal_local_ids", False))
+            dispatch(bank, b, primary, "B", 25, "settled", config.get("equal_local_ids", False),
+                     unsafe_control=True)
             bank_effect(bank, primary, "debit-B", "DEBIT", 28, primary["amount_minor"])
             bank_effect(bank, primary, "release-B", "RELEASE", 29, primary["amount_minor"])
         if config["a_outcome"] != "unknown":
