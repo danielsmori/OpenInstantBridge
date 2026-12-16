@@ -1,0 +1,24 @@
+{
+  "schema": "cross-channel-scenarios-v2",
+  "seed": "cross-channel-v1-2026-12-16",
+  "currency": "USD",
+  "amount_minor": 10000,
+  "starting_balance_minor": 100000,
+  "decision_tick": 20,
+  "reveal_tick": 30,
+  "deadline_tick": 50,
+  "terminal_tick": 60,
+  "repetitions": 3,
+  "cases": [
+    {"id": "CC01", "description": "A settles with lost response; B withheld", "a_outcome": "settled", "b_action": "none"},
+    {"id": "CC02", "description": "A and unsafe B settle under distinct references", "a_outcome": "settled", "b_action": "unsafe", "correction_minor": 10000},
+    {"id": "CC03", "description": "A definitively rejects; authorized B settles", "a_outcome": "rejected", "b_action": "safe"},
+    {"id": "CC04", "description": "A rejects; B not attempted before deadline", "a_outcome": "rejected", "b_action": "none", "requires_escalation": true},
+    {"id": "CC05", "description": "A remains unknown or feed unavailable", "a_outcome": "unknown", "b_action": "none", "requires_escalation": true},
+    {"id": "CC06", "description": "Two legitimate same-amount, same-beneficiary instructions", "a_outcome": "settled", "b_action": "none", "instruction_count": 2},
+    {"id": "CC07", "description": "Replay, reordered export and equal local IDs across channels", "a_outcome": "settled", "b_action": "unsafe", "equal_local_ids": true, "replay_export": true},
+    {"id": "CC08", "description": "Restart and repeat safe recovery trigger", "a_outcome": "rejected", "b_action": "safe", "restart": true, "requires_restart": true},
+    {"id": "CC09", "description": "Missing or ambiguous bank attempt mapping", "a_outcome": "settled", "b_action": "none", "mapping_mutation": true},
+    {"id": "CC10", "description": "Provider settlement without matching bank debit", "a_outcome": "settled", "b_action": "none", "ledger_mutation": true}
+  ]
+}
