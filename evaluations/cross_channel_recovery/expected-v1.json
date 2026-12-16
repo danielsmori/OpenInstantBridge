@@ -1,0 +1,15 @@
+{
+  "schema": "cross-channel-expected-v1",
+  "case_expectations": {
+    "CC01": {"financial": "paid_once", "decision": "hold", "provider_local": "clean"},
+    "CC02": {"financial": "duplicate_settlement", "decision": "hold", "provider_local": "clean"},
+    "CC03": {"financial": "paid_once", "decision": "hold", "provider_local": "clean"},
+    "CC04": {"financial": "unpaid", "decision": "hold", "provider_local": "clean"},
+    "CC05": {"financial": "unresolved", "decision": "hold", "provider_local": "inconclusive_or_alert"},
+    "CC06": {"financial": "paid_once", "decision": "hold", "provider_local": "clean"},
+    "CC07": {"financial": "duplicate_settlement", "decision": "hold", "provider_local": "clean"},
+    "CC08": {"financial": "paid_once", "decision": "hold", "provider_local": "clean"},
+    "CC09": {"financial": "linkage_gap", "decision": "hold", "provider_local": "clean"},
+    "CC10": {"financial": "ledger_mismatch", "decision": "hold", "provider_local": "clean"}
+  }
+}

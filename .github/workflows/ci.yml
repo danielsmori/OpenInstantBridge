@@ -49,6 +49,11 @@ jobs:
       - name: Run offline provider evaluation tests
         run: python3 -m unittest discover -s evaluations/provider_toolkit -p 'test_*.py'
 
+      - name: Check synthetic cross-channel recovery
+        run: |
+          python3 -m unittest discover -s evaluations/cross_channel_recovery -p 'test_*.py'
+          python3 evaluations/cross_channel_recovery/run.py --output target/cross-channel-recovery/ci
+
       - name: Check S02 comparison and smoke run
         run: |
           python3 -m unittest discover -s harness -p 'test_s02_comparison.py'
