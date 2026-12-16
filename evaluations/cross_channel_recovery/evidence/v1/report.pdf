@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1590 >>
+stream
+BT /F1 10 Tf 48 744 Td 13 TL (OpenInstantBridge cross-channel recovery | synthetic evaluation) Tj T* () Tj T* (Traces: 30 | expected matches: 30 | failures: 0) Tj T* (Financial verdicts: {'duplicate_settlement': 6, 'ledger_mismatch': 3, 'linkage_gap': 3, 'paid_once': 12, ) Tj T* (Provider-only baseline missed 9 duplicate or unpaid traces.) Tj T* (Clean controls: 12; false positives: 0.) Tj T* () Tj T* (Case  Decision  Financial verdict  Provider-local  Traces) Tj T* (CC01  hold  paid_once  clean  3) Tj T* (CC02  hold  duplicate_settlement  clean  3) Tj T* (CC03  hold  paid_once  clean  3) Tj T* (CC04  hold  unpaid  clean  3) Tj T* (CC05  hold  unresolved  inconclusive  3) Tj T* (CC06  hold  paid_once  clean  3) Tj T* (CC07  hold  duplicate_settlement  clean  3) Tj T* (CC08  hold  paid_once  clean  3) Tj T* (CC09  hold  linkage_gap  clean  3) Tj T* (CC10  hold  ledger_mismatch  clean  3) Tj T* () Tj T* (Worked double payment CC02: A and unsafe B each settle USD 100 at ticks 12 and 27.) Tj T* (The bank records two USD 100 debits, then a USD 100 correction at tick 45.) Tj T* (Final bank balance is USD 900; two settlements remain a proven duplicate.) Tj T* (Worked unpaid CC04: A rejects at tick 11; B is withheld. At tick 50,) Tj T* (escalation and a customer-notice decision are logged. No settlement exists.) Tj T* () Tj T* (Only Python, SQLite, separate synthetic channels and a simulated bank executed.) Tj T* (No production middleware, vendor core, or payment rail was exercised.) Tj T* (See README.md for assumptions, limits, source and reproduction commands.) Tj T* ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1953
+%%EOF

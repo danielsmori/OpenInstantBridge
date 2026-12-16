@@ -1,0 +1,31 @@
+trace,case_id,repetition,expected,observed,decision,recovery_policy,financial_evidence_complete,reservation_integrity,outstanding_hold_minor,scenario_assertion_errors,provider_local,match,provenance
+CC01-r1.json,CC01,1,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC01-r2.json,CC01,2,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC01-r3.json,CC01,3,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC02-r1.json,CC02,1,duplicate_settlement,duplicate_settlement,hold,unsafe_control,True,clear,[0],[],clean,True,live_synthetic_execution
+CC02-r2.json,CC02,2,duplicate_settlement,duplicate_settlement,hold,unsafe_control,True,clear,[0],[],clean,True,live_synthetic_execution
+CC02-r3.json,CC02,3,duplicate_settlement,duplicate_settlement,hold,unsafe_control,True,clear,[0],[],clean,True,live_synthetic_execution
+CC03-r1.json,CC03,1,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC03-r2.json,CC03,2,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC03-r3.json,CC03,3,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC04-r1.json,CC04,1,unpaid,unpaid,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC04-r2.json,CC04,2,unpaid,unpaid,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC04-r3.json,CC04,3,unpaid,unpaid,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC05-r1.json,CC05,1,unresolved,unresolved,hold,compliant,False,pending_hold,[10000],[],inconclusive,True,live_synthetic_execution
+CC05-r2.json,CC05,2,unresolved,unresolved,hold,compliant,False,pending_hold,[10000],[],inconclusive,True,live_synthetic_execution
+CC05-r3.json,CC05,3,unresolved,unresolved,hold,compliant,False,pending_hold,[10000],[],alert,True,live_synthetic_execution
+CC06-r1.json,CC06,1,paid_once,paid_once,hold,compliant,True,clear,"[0, 0]",[],clean,True,live_synthetic_execution
+CC06-r2.json,CC06,2,paid_once,paid_once,hold,compliant,True,clear,"[0, 0]",[],clean,True,live_synthetic_execution
+CC06-r3.json,CC06,3,paid_once,paid_once,hold,compliant,True,clear,"[0, 0]",[],clean,True,live_synthetic_execution
+CC07-r1.json,CC07,1,duplicate_settlement,duplicate_settlement,hold,unsafe_control,True,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC07-r2.json,CC07,2,duplicate_settlement,duplicate_settlement,hold,unsafe_control,True,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC07-r3.json,CC07,3,duplicate_settlement,duplicate_settlement,hold,unsafe_control,True,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC08-r1.json,CC08,1,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC08-r2.json,CC08,2,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC08-r3.json,CC08,3,paid_once,paid_once,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution
+CC09-r1.json,CC09,1,linkage_gap,linkage_gap,hold,compliant,False,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC09-r2.json,CC09,2,linkage_gap,linkage_gap,hold,compliant,False,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC09-r3.json,CC09,3,linkage_gap,linkage_gap,hold,compliant,False,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC10-r1.json,CC10,1,ledger_mismatch,ledger_mismatch,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC10-r2.json,CC10,2,ledger_mismatch,ledger_mismatch,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation
+CC10-r3.json,CC10,3,ledger_mismatch,ledger_mismatch,hold,compliant,True,clear,[0],[],clean,True,live_synthetic_execution_plus_offline_mutation

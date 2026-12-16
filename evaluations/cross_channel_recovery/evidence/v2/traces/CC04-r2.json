@@ -1,0 +1,123 @@
+{
+  "attempt_mapping": [
+    {
+      "attempt_id": "CC04-r2-I1.A",
+      "channel": "A",
+      "created_tick": 10,
+      "instruction_id": "CC04-r2-I1",
+      "local_id": "LOCAL-A-CC04-r2-I1"
+    }
+  ],
+  "bank_events": [
+    {
+      "authoritative_status": "REJECTED",
+      "channel": "A",
+      "event_id": "CC04-r2-I1.A-status",
+      "instruction_id": "CC04-r2-I1",
+      "kind": "STATUS_OBSERVATION",
+      "source": "synthetic_channel_A_inquiry",
+      "tick": 30
+    },
+    {
+      "action": "hold",
+      "authority": "continuity_policy_fixture",
+      "event_id": "CC04-r2-I1.decision",
+      "instruction_id": "CC04-r2-I1",
+      "kind": "DECISION",
+      "reason": "outcome_unproven",
+      "tick": 20
+    },
+    {
+      "action": "human_review",
+      "authority": "continuity_policy_fixture",
+      "event_id": "CC04-r2-I1.escalate",
+      "instruction_id": "CC04-r2-I1",
+      "kind": "ESCALATION",
+      "tick": 50
+    },
+    {
+      "amount_minor": 10000,
+      "currency": "USD",
+      "event_id": "CC04-r2-I1.hold-A",
+      "instruction_id": "CC04-r2-I1",
+      "kind": "HOLD",
+      "tick": 10
+    },
+    {
+      "action": "customer_notice_due",
+      "authority": "continuity_policy_fixture",
+      "event_id": "CC04-r2-I1.notice",
+      "instruction_id": "CC04-r2-I1",
+      "kind": "NOTICE_DECISION",
+      "tick": 50
+    },
+    {
+      "amount_minor": 10000,
+      "currency": "USD",
+      "event_id": "CC04-r2-I1.release-A",
+      "instruction_id": "CC04-r2-I1",
+      "kind": "RELEASE",
+      "tick": 30
+    }
+  ],
+  "case_id": "CC04",
+  "channel_events": {
+    "A": [
+      {
+        "attempt_id": "CC04-r2-I1.A",
+        "event_id": "CC04-r2-I1.A.reject",
+        "kind": "REJECTION",
+        "local_id": "LOCAL-A-CC04-r2-I1",
+        "status": "REJECTED",
+        "tick": 11
+      }
+    ],
+    "B": []
+  },
+  "clock_basis": "simulated_tick",
+  "decision_snapshots": [
+    {
+      "customer_notice_due_tick": 50,
+      "operator_decision": "hold_and_escalate",
+      "proposed": {
+        "action": "hold",
+        "authority": "continuity_policy_fixture",
+        "escalation_deadline_tick": 50,
+        "reason": "outcome_unproven"
+      },
+      "snapshot": {
+        "authoritative_status": "UNKNOWN",
+        "available_observations": [
+          "instruction_registered",
+          "attempt_A_correlated_before_send",
+          "A_response_withheld",
+          "A_inquiry_delayed"
+        ],
+        "deadline_tick": 50,
+        "instruction_id": "CC04-r2-I1",
+        "operator_authorized": false,
+        "tick": 20
+      }
+    }
+  ],
+  "feed_status": {
+    "A": "complete",
+    "B": "complete"
+  },
+  "instructions": [
+    {
+      "amount_minor": 10000,
+      "beneficiary_token": "BEN-SYN-1",
+      "currency": "USD",
+      "deadline_tick": 50,
+      "instruction_id": "CC04-r2-I1"
+    }
+  ],
+  "provenance": "live_synthetic_execution",
+  "repetition": 2,
+  "restart_checks": [],
+  "schema": "cross-channel-trace-v1",
+  "seed": "cross-channel-v1-2026-12-16",
+  "starting_balance_minor": 100000,
+  "terminal_tick": 60
+}
