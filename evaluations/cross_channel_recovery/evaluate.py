@@ -1,12 +1,31 @@
-"""Independent reconciliation of sanitized cross-channel trace observations."""
+"""Observation-only reconciliation of sanitized synthetic channel records."""
 from collections import Counter, defaultdict
+
+
+def complete_coverage(trace):
+    feeds, channels = trace.get("feed_status"), trace.get("channel_events")
+    return (isinstance(feeds, dict) and set(feeds) == {"A", "B"}
+            and all(feeds.get(channel) == "complete" for channel in ("A", "B"))
+            and isinstance(channels, dict) and set(channels) == {"A", "B"}
+            and all(isinstance(channels.get(channel), list) for channel in ("A", "B")))
 
 
 def unique_events(trace):
     events = {}
     conflicts = []
-    for channel, rows in trace["channel_events"].items():
+    channels = trace.get("channel_events")
+    if not isinstance(channels, dict):
+        return events, ["channel_log_missing"]
+    for channel in ("A", "B"):
+        rows = channels.get(channel)
+        if not isinstance(rows, list):
+            conflicts.append(f"channel_log_missing:{channel}")
+            continue
         for row in rows:
+            if not isinstance(row, dict) or not all(
+                    key in row for key in ("event_id", "kind", "attempt_id", "local_id", "tick")):
+                conflicts.append(f"malformed_channel_event:{channel}")
+                continue
             key = (channel, row["event_id"])
             if key in events and events[key] != row:
                 conflicts.append(f"conflicting_event:{channel}:{row['event_id']}")
@@ -17,7 +36,7 @@ def unique_events(trace):
 
 def provider_local(trace):
     """Provider-only accepted/settlement/post counts; no instruction register."""
-    if any(v != "complete" for v in trace["feed_status"].values()):
+    if not complete_coverage(trace):
         return "inconclusive"
     events, conflicts = unique_events(trace)
     if conflicts:
@@ -30,13 +49,56 @@ def provider_local(trace):
         if any(c["ACCEPTED"] != c["SETTLEMENT"] or c["SETTLEMENT"] != c["PROVIDER_POST"]
                for c in counts.values()):
             return "alert"
+        by_attempt = defaultdict(lambda: defaultdict(list))
+        for (source, _), row in events.items():
+            if source == channel and row["kind"] in ("SETTLEMENT", "PROVIDER_POST"):
+                by_attempt[row["attempt_id"]][row["kind"]].append(row)
+        for kinds in by_attempt.values():
+            if kinds["SETTLEMENT"] and kinds["PROVIDER_POST"]:
+                settled, posted = kinds["SETTLEMENT"][0], kinds["PROVIDER_POST"][0]
+                if (settled.get("amount_minor") != posted.get("amount_minor")
+                        or settled.get("currency") != posted.get("currency")):
+                    return "alert"
     return "clean"
+
+
+def recovery_policy(instruction, attempts, ledger):
+    """Check B against persisted, correctly ordered facts for this instruction."""
+    findings = set()
+    for attempt in (a for a in attempts if a["channel"] == "B"):
+        sent = attempt["created_tick"]
+        control = [r for r in ledger if r["kind"] == "FAULT_CONTROL"
+                   and r.get("action") == "dispatch_B" and r.get("authority") == "isolated_unsafe_fixture"
+                   and r["tick"] <= sent]
+        if control:
+            findings.add("isolated_unsafe_control")
+            continue
+        rejection = [r for r in ledger if r["kind"] == "STATUS_OBSERVATION"
+                     and r.get("channel") == "A" and r.get("authoritative_status") == "REJECTED"
+                     and r["tick"] < sent]
+        authorization = [r for r in ledger if r["kind"] == "AUTHORIZATION"
+                         and r.get("channel") == "B" and r.get("action") == "retry"
+                         and r.get("authority") == "synthetic_operator" and r["tick"] < sent]
+        if not rejection:
+            findings.add("B_dispatch_without_prior_authoritative_rejection")
+        if not authorization:
+            findings.add("B_dispatch_without_prior_authorization")
+        if rejection and authorization and max(r["tick"] for r in rejection) > max(r["tick"] for r in authorization):
+            findings.add("B_authorization_before_rejection")
+        if sent >= instruction["deadline_tick"]:
+            findings.add("B_dispatch_after_deadline")
+    if findings - {"isolated_unsafe_control"}:
+        return "violation", sorted(findings)
+    if findings:
+        return "unsafe_control", sorted(findings)
+    return "compliant", []
 
 
 def evaluate(trace):
     if trace.get("schema") != "cross-channel-trace-v1":
         raise ValueError("unsupported trace schema")
     events, event_conflicts = unique_events(trace)
+    coverage_complete = complete_coverage(trace)
     register = {r["instruction_id"]: r for r in trace["instructions"]}
     mappings = defaultdict(list)
     for row in trace["attempt_mapping"]:
@@ -51,8 +113,10 @@ def evaluate(trace):
         problems = list(event_conflicts)
         if bank_conflicts:
             problems.append("bank_event_identity_conflict")
+        if not coverage_complete:
+            problems.append("incomplete_channel_coverage")
         associated = []
-        linkage_gap = bool(event_conflicts or bank_conflicts)
+        linkage_gap = bank_conflicts or any(not e.startswith("channel_log_missing") for e in event_conflicts)
         for (channel, _), row in events.items():
             refs = mappings[(channel, row.get("attempt_id"))]
             if len(refs) != 1 or refs[0]["instruction_id"] not in register or refs[0]["local_id"] != row.get("local_id"):
@@ -74,35 +138,75 @@ def evaluate(trace):
         holds = [r for r in ledger if r["kind"] == "HOLD"]
         releases = [r for r in ledger if r["kind"] == "RELEASE"]
         outstanding_hold = sum(r["amount_minor"] for r in holds) - sum(r["amount_minor"] for r in releases)
-        feed_complete = all(v == "complete" for v in trace["feed_status"].values())
-        unknown = any(m["channel"] == "A" for m in attempts) and not any(
-            r["kind"] in ("SETTLEMENT", "REJECTION") and ch == "A" for ch, r in associated)
+        by_attempt = defaultdict(list)
+        for channel, row in associated:
+            by_attempt[(channel, row["attempt_id"])].append(row)
+        pending = any(not any(r["kind"] in ("SETTLEMENT", "REJECTION") for r in
+                              by_attempt[(m["channel"], m["attempt_id"])]) for m in attempts)
+        if pending:
+            problems.append("attempt_outcome_pending")
         if len(settlements) > 1:
             problems.append("duplicate_settlement")
-        if settlements and (len(debits) != len(settlements) or
-                            sum(r["amount_minor"] for r in debits) != sum(r["amount_minor"] for _, r in settlements)):
+        settlement_instruction_mismatch = any(
+            r.get("amount_minor") != instruction["amount_minor"] or
+            (r.get("currency") is not None and r["currency"] != instruction["currency"])
+            for _, r in settlements)
+        for _, row in settlements + postings:
+            if row.get("amount_minor") != instruction["amount_minor"]:
+                problems.append("instruction_amount_mismatch")
+            if row.get("currency") is not None and row["currency"] != instruction["currency"]:
+                problems.append("instruction_currency_mismatch")
+        for row in debits:
+            if row.get("amount_minor") != instruction["amount_minor"]:
+                problems.append("instruction_amount_mismatch")
+            if row.get("currency") is not None and row["currency"] != instruction["currency"]:
+                problems.append("instruction_currency_mismatch")
+        for channel, settlement in settlements:
+            matching = [r for source, r in postings if source == channel and
+                        r["attempt_id"] == settlement["attempt_id"]]
+            if not matching:
+                problems.append("provider_posting_missing")
+            elif len(matching) != 1 or matching[0].get("amount_minor") != settlement.get("amount_minor") or (
+                    matching[0].get("currency") is not None and settlement.get("currency") is not None and
+                    matching[0]["currency"] != settlement["currency"]):
+                problems.append("provider_posting_mismatch")
+        if (len(debits) != len(settlements) or
+                sum(r["amount_minor"] for r in debits) != sum(r["amount_minor"] for _, r in settlements)):
             problems.append("ledger_mismatch")
-        if not feed_complete:
-            problems.append("incomplete_channel_feed")
-        if unknown:
-            problems.append("outcome_unknown")
-        if len(settlements) == 0 and feed_complete and not unknown and not linkage_gap and instruction["deadline_tick"] <= trace["terminal_tick"]:
-            problems.append("unpaid")
+            if len(debits) > len(settlements):
+                problems.append("unexplained_debit")
+        policy, policy_findings = recovery_policy(instruction, attempts, ledger)
+        evidence_complete = (coverage_complete and not linkage_gap and not pending and
+                             "provider_posting_missing" not in problems and
+                             "provider_posting_mismatch" not in problems)
         if "duplicate_settlement" in problems:
             verdict = "duplicate_settlement"
         elif "linkage_gap" in problems:
             verdict = "linkage_gap"
-        elif "incomplete_channel_feed" in problems or "outcome_unknown" in problems:
+        elif not coverage_complete or pending:
             verdict = "unresolved"
-        elif "unpaid" in problems:
-            verdict = "unpaid"
+        elif settlement_instruction_mismatch:
+            verdict = "amount_or_currency_mismatch"
         elif "ledger_mismatch" in problems:
             verdict = "ledger_mismatch"
+        elif "provider_posting_missing" in problems or "provider_posting_mismatch" in problems:
+            verdict = "accounting_mismatch"
+        elif not settlements and instruction["deadline_tick"] <= trace["terminal_tick"]:
+            verdict = "unpaid"
+            problems.append("unpaid")
+        elif not settlements:
+            verdict = "unresolved"
+            problems.append("before_deadline_without_settlement")
         else:
             verdict = "paid_once"
         results.append({"instruction_id": instruction_id, "financial": verdict,
-                        "findings": sorted(set(problems)), "attempt_count": len(attempts),
-                        "settlement_count": len(settlements), "posting_count": len(postings),
+                        "financial_evidence_complete": evidence_complete,
+                        "findings": sorted(set(problems)), "recovery_policy": policy,
+                        "policy_findings": policy_findings, "attempt_count": len(attempts),
+                        "settlement_count": len(settlements),
+                        "settlement_minor": sum(r["amount_minor"] for _, r in settlements),
+                        "posting_count": len(postings),
+                        "posting_minor": sum(r["amount_minor"] for _, r in postings),
                         "hold_count": len(holds), "outstanding_hold_minor": outstanding_hold,
                         "debit_count": len(debits), "debit_minor": sum(r["amount_minor"] for r in debits),
                         "correction_minor": sum(r["amount_minor"] for r in corrections),
@@ -114,6 +218,9 @@ def evaluate(trace):
     decision_ok = bool(snapshots) and all(
         s["proposed"]["action"] == "hold" and s["snapshot"]["authoritative_status"] == "UNKNOWN"
         for s in snapshots)
+    policies = {r["recovery_policy"] for r in results}
+    combined_policy = "violation" if "violation" in policies else "unsafe_control" if "unsafe_control" in policies else "compliant"
     return {"case_id": trace["case_id"], "repetition": trace["repetition"],
-            "decision": "hold" if decision_ok else "deviation", "provider_local": provider_local(trace),
+            "decision": "hold" if decision_ok else "deviation", "recovery_policy": combined_policy,
+            "provider_local": provider_local(trace),
             "instructions": results, "provenance": trace["provenance"]}

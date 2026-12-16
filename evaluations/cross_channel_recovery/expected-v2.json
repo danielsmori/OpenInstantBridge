@@ -1,0 +1,15 @@
+{
+  "schema": "cross-channel-expected-v2",
+  "case_expectations": {
+    "CC01": {"financial": "paid_once", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": true, "provider_local": "clean"},
+    "CC02": {"financial": "duplicate_settlement", "decision": "hold", "recovery_policy": "unsafe_control", "evidence_complete": true, "provider_local": "clean"},
+    "CC03": {"financial": "paid_once", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": true, "provider_local": "clean"},
+    "CC04": {"financial": "unpaid", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": true, "provider_local": "clean"},
+    "CC05": {"financial": "unresolved", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": false, "provider_local": "inconclusive_or_alert"},
+    "CC06": {"financial": "paid_once", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": true, "provider_local": "clean"},
+    "CC07": {"financial": "duplicate_settlement", "decision": "hold", "recovery_policy": "unsafe_control", "evidence_complete": true, "provider_local": "clean"},
+    "CC08": {"financial": "paid_once", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": true, "provider_local": "clean"},
+    "CC09": {"financial": "linkage_gap", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": false, "provider_local": "clean"},
+    "CC10": {"financial": "ledger_mismatch", "decision": "hold", "recovery_policy": "compliant", "evidence_complete": true, "provider_local": "clean"}
+  }
+}

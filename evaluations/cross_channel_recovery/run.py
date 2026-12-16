@@ -57,15 +57,22 @@ def score(trace_dir, output, expected):
         expectation = cases[case_id]
         financial = [i["financial"] for i in result["instructions"]]
         observed = financial[0] if len(set(financial)) == 1 else "mixed"
+        evidence_complete = all(i["financial_evidence_complete"] for i in result["instructions"])
+        policy = result["recovery_policy"]
         local = result["provider_local"]
         local_match = local == expectation["provider_local"] or (
             expectation["provider_local"] == "inconclusive_or_alert" and local in ("inconclusive", "alert"))
-        match = observed == expectation["financial"] and result["decision"] == expectation["decision"] and local_match
+        match = (observed == expectation["financial"] and result["decision"] == expectation["decision"]
+                 and policy == expectation["recovery_policy"] and
+                 evidence_complete == expectation["evidence_complete"] and local_match)
         if not match:
-            failures.append(f"{path.name}: observed {observed}, {result['decision']}, {local}")
+            failures.append(f"{path.name}: observed {observed}, {result['decision']}, {policy}, "
+                            f"evidence_complete={evidence_complete}, {local}")
         rows.append({"trace": path.name, "case_id": case_id, "repetition": result["repetition"],
                      "expected": expectation["financial"], "observed": observed,
-                     "decision": result["decision"], "provider_local": local, "match": match,
+                     "decision": result["decision"], "recovery_policy": policy,
+                     "financial_evidence_complete": evidence_complete,
+                     "provider_local": local, "match": match,
                      "provenance": result["provenance"], "instructions": result["instructions"]})
     scenario = json.loads((BASE / "scenarios-v1.json").read_text())
     required = {(c["id"], r) for c in scenario["cases"] for r in range(1, scenario["repetitions"] + 1)}
@@ -78,7 +85,7 @@ def score(trace_dir, output, expected):
     provider_misses = sum(r["observed"] in ("duplicate_settlement", "unpaid") and r["provider_local"] == "clean" for r in rows)
     clean_cases = {"CC01", "CC03", "CC06", "CC08"}
     false_positives = sum(r["case_id"] in clean_cases and r["observed"] != "paid_once" for r in rows)
-    summary = {"schema": "cross-channel-result-v1", "trace_count": len(rows), "verdict_counts": counts,
+    summary = {"schema": "cross-channel-result-v2", "trace_count": len(rows), "verdict_counts": counts,
                "by_case": by_case, "injected_discrepancy_traces": sum(
                    r["case_id"] in {"CC02", "CC07", "CC09", "CC10"} for r in rows),
                "inconclusive_financial_traces": counts.get("unresolved", 0) + counts.get("linkage_gap", 0),
@@ -91,18 +98,22 @@ def score(trace_dir, output, expected):
     write_json(output / "results.json", summary)
     with (output / "results.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["trace", "case_id", "repetition", "expected", "observed",
-                                                        "decision", "provider_local", "match", "provenance"])
+                                                        "decision", "recovery_policy", "financial_evidence_complete",
+                                                        "provider_local", "match", "provenance"])
         writer.writeheader()
         writer.writerows({k: v for k, v in row.items() if k != "instructions"} for row in rows)
     lines = ["OpenInstantBridge cross-channel recovery | synthetic evaluation", "",
              f"Traces: {len(rows)} | expected matches: {summary['matched_expectations']} | failures: {len(failures)}",
              f"Financial verdicts: {counts}",
+             f"Recovery policy: {dict(sorted(Counter(r['recovery_policy'] for r in rows).items()))}",
+             f"Complete financial evidence: {sum(r['financial_evidence_complete'] for r in rows)}/{len(rows)} traces.",
              f"Provider-only baseline missed {provider_misses} duplicate or unpaid traces.",
              f"Clean controls: {summary['clean_control_traces']}; false positives: {false_positives}.", "",
-             "Case  Decision  Financial verdict  Provider-local  Traces"]
+             "Case  Decision  Policy  Financial verdict  Provider-local  Traces"]
     for case in cases:
         subset = [r for r in rows if r["case_id"] == case]
-        lines.append(f"{case}  {subset[0]['decision'] if subset else '-'}  {subset[0]['observed'] if subset else '-'}  "
+        lines.append(f"{case}  {subset[0]['decision'] if subset else '-'}  "
+                     f"{subset[0]['recovery_policy'] if subset else '-'}  {subset[0]['observed'] if subset else '-'}  "
                      f"{subset[0]['provider_local'] if subset else '-'}  {len(subset)}")
     lines += ["", "Worked double payment CC02: A and unsafe B each settle USD 100 at ticks 12 and 27.",
               "The bank records two USD 100 debits, then a USD 100 correction at tick 45.",
@@ -127,7 +138,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--traces", type=Path, help="Offline rescore saved traces; never runs the simulator")
     args = parser.parse_args()
-    expected = json.loads((BASE / "expected-v1.json").read_text())
+    expected = json.loads((BASE / "expected-v2.json").read_text())
     trace_dir = args.traces or args.output / "traces"
     if not args.traces:
         scenario = json.loads((BASE / "scenarios-v1.json").read_text())

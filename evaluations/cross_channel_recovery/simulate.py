@@ -100,7 +100,7 @@ def event(event_id, kind, tick, **values):
     return {"event_id": event_id, "kind": kind, "tick": tick, **values}
 
 
-def channel_effect(channel_store, attempt, outcome, tick):
+def channel_effect(channel_store, attempt, outcome, tick, amount_minor, currency):
     aid = attempt["attempt_id"]
     local = attempt["local_id"]
     if outcome == "rejected":
@@ -108,17 +108,18 @@ def channel_effect(channel_store, attempt, outcome, tick):
                                    attempt_id=aid, local_id=local, status="REJECTED"))
         return
     channel_store.append(event(aid + ".accept", "ACCEPTED", tick,
-                               attempt_id=aid, local_id=local, amount_minor=10000))
+                               attempt_id=aid, local_id=local, amount_minor=amount_minor, currency=currency))
     if outcome == "settled":
         channel_store.append(event(aid + ".settle", "SETTLEMENT", tick + 1,
-                                   attempt_id=aid, local_id=local, amount_minor=10000))
+                                   attempt_id=aid, local_id=local, amount_minor=amount_minor, currency=currency))
         channel_store.append(event(aid + ".post", "PROVIDER_POST", tick + 2,
-                                   attempt_id=aid, local_id=local, amount_minor=10000))
+                                   attempt_id=aid, local_id=local, amount_minor=amount_minor, currency=currency))
 
 
-def bank_effect(bank, instruction_id, suffix, kind, tick, amount):
-    bank.append(event(instruction_id + "." + suffix, kind, tick,
-                      instruction_id=instruction_id, amount_minor=amount))
+def bank_effect(bank, instruction, suffix, kind, tick, amount):
+    bank.append(event(instruction["instruction_id"] + "." + suffix, kind, tick,
+                      instruction_id=instruction["instruction_id"], amount_minor=amount,
+                      currency=instruction["currency"]))
 
 
 def dispatch(bank, channel_store, instruction, channel, tick, outcome, equal_local_ids=False):
@@ -129,9 +130,22 @@ def dispatch(bank, channel_store, instruction, channel, tick, outcome, equal_loc
                "created_tick": tick}
     # Bank correlation commits before any channel effect or possible response loss.
     if bank.record_attempt(attempt):
-        bank_effect(bank, instruction_id, "hold-" + channel, "HOLD", tick, instruction["amount_minor"])
-        channel_effect(channel_store, attempt, outcome, tick + 1)
+        bank_effect(bank, instruction, "hold-" + channel, "HOLD", tick, instruction["amount_minor"])
+        channel_effect(channel_store, attempt, outcome, tick + 1,
+                       instruction["amount_minor"], instruction["currency"])
     return attempt
+
+
+def recovered_decision(bank, instruction, tick):
+    """Recover the post-reveal decision from persisted events, never a case label."""
+    rows = [r for r in bank.events() if r.get("instruction_id") == instruction["instruction_id"]]
+    statuses = [r for r in rows if r["kind"] == "STATUS_OBSERVATION" and r.get("channel") == "A"
+                and r["tick"] <= tick]
+    status = statuses[-1]["authoritative_status"] if statuses else "UNKNOWN"
+    authorization = any(r["kind"] == "AUTHORIZATION" and r.get("channel") == "B"
+                        and r.get("action") == "retry" and r["tick"] <= tick for r in rows)
+    return decision({"authoritative_status": status, "operator_authorized": authorization,
+                     "tick": tick, "deadline_tick": instruction["deadline_tick"]})
 
 
 def run_case(config, repetition, folder):
@@ -141,6 +155,7 @@ def run_case(config, repetition, folder):
     bank = BankStore(folder / "bank.sqlite")
     a = AppendOnlyStore(folder / "channel-a.sqlite")
     b = AppendOnlyStore(folder / "channel-b.sqlite")
+    restart_checks = []
     try:
         count = config.get("instruction_count", 1)
         instructions = []
@@ -167,41 +182,57 @@ def run_case(config, repetition, folder):
                               instruction_id=item["instruction_id"], action=proposed["action"],
                               authority=proposed["authority"], reason=proposed["reason"]))
         primary = instructions[0]
+        if config.get("restart"):
+            bank.close()
+            bank = BankStore(folder / "bank.sqlite")
+            restart_checks.append({"phase": "before_confirmation", "tick": 21,
+                                   "action": recovered_decision(bank, primary, 21)["action"],
+                                   "B_attempt_count": sum(x["channel"] == "B" for x in bank.attempts())})
         if config["b_action"] == "unsafe":
             bank.append(event(primary["instruction_id"] + ".unsafe", "FAULT_CONTROL", 25,
                               instruction_id=primary["instruction_id"], action="dispatch_B",
                               authority="isolated_unsafe_fixture"))
             dispatch(bank, b, primary, "B", 25, "settled", config.get("equal_local_ids", False))
-            bank_effect(bank, primary["instruction_id"], "debit-B", "DEBIT", 28, primary["amount_minor"])
-            bank_effect(bank, primary["instruction_id"], "release-B", "RELEASE", 29, primary["amount_minor"])
+            bank_effect(bank, primary, "debit-B", "DEBIT", 28, primary["amount_minor"])
+            bank_effect(bank, primary, "release-B", "RELEASE", 29, primary["amount_minor"])
         if config["a_outcome"] != "unknown":
             for item in instructions:
                 bank.append(event(item["instruction_id"] + ".A-status", "STATUS_OBSERVATION", 30,
                                   instruction_id=item["instruction_id"], channel="A",
                                   authoritative_status="REJECTED" if config["a_outcome"] == "rejected" else "SETTLED",
                                   source="synthetic_channel_A_inquiry"))
-                bank_effect(bank, item["instruction_id"], "release-A", "RELEASE", 30, item["amount_minor"])
+                bank_effect(bank, item, "release-A", "RELEASE", 30, item["amount_minor"])
                 if config["a_outcome"] == "settled":
-                    bank_effect(bank, item["instruction_id"], "debit-A", "DEBIT", 31, item["amount_minor"])
-        if config.get("restart"):
-            bank.close()
-            bank = BankStore(folder / "bank.sqlite")
+                    bank_effect(bank, item, "debit-A", "DEBIT", 31, item["amount_minor"])
         if config["b_action"] == "safe":
             bank.append(event(primary["instruction_id"] + ".B-authorization", "AUTHORIZATION", 34,
                               instruction_id=primary["instruction_id"], channel="B",
                               action="retry", authority="synthetic_operator"))
-            revealed = {"instruction_id": primary["instruction_id"], "tick": 35,
-                        "deadline_tick": primary["deadline_tick"], "authoritative_status": "REJECTED",
-                        "operator_authorized": True}
-            action = decision(revealed)
+            action = recovered_decision(bank, primary, 35)
             if action["action"] != "retry_B" or action["authority"] != "operator_authorized":
                 raise AssertionError("safe retry lacked definitive rejection and authorization")
-            for _ in range(2 if config.get("restart") else 1):
-                dispatch(bank, b, primary, "B", 35, "settled")
-            bank_effect(bank, primary["instruction_id"], "debit-B", "DEBIT", 39, primary["amount_minor"])
-            bank_effect(bank, primary["instruction_id"], "release-B", "RELEASE", 40, primary["amount_minor"])
+            attempt_b = dispatch(bank, b, primary, "B", 35,
+                                 "unknown" if config.get("restart") else "settled")
+            if config.get("restart"):
+                bank.close()
+                b.close()
+                bank = BankStore(folder / "bank.sqlite")
+                b = AppendOnlyStore(folder / "channel-b.sqlite")
+                dispatch(bank, b, primary, "B", 35, "unknown")
+                restart_checks.append({"phase": "after_B_dispatch_before_ack", "tick": 36,
+                                       "action": "replayed_without_dispatch",
+                                       "B_attempt_count": sum(x["channel"] == "B" for x in bank.attempts()),
+                                       "B_accepted_count": sum(x["kind"] == "ACCEPTED" for x in b.events())})
+                b.append(event(attempt_b["attempt_id"] + ".settle", "SETTLEMENT", 37,
+                               attempt_id=attempt_b["attempt_id"], local_id=attempt_b["local_id"],
+                               amount_minor=primary["amount_minor"], currency=primary["currency"]))
+                b.append(event(attempt_b["attempt_id"] + ".post", "PROVIDER_POST", 38,
+                               attempt_id=attempt_b["attempt_id"], local_id=attempt_b["local_id"],
+                               amount_minor=primary["amount_minor"], currency=primary["currency"]))
+            bank_effect(bank, primary, "debit-B", "DEBIT", 39, primary["amount_minor"])
+            bank_effect(bank, primary, "release-B", "RELEASE", 40, primary["amount_minor"])
         if config.get("correction_minor"):
-            bank_effect(bank, primary["instruction_id"], "correction", "CORRECTION", 45,
+            bank_effect(bank, primary, "correction", "CORRECTION", 45,
                         config["correction_minor"])
         if config["id"] in ("CC04", "CC05"):
             bank.append(event(primary["instruction_id"] + ".escalate", "ESCALATION", 50,
@@ -240,7 +271,8 @@ def run_case(config, repetition, folder):
                  "clock_basis": "simulated_tick", "starting_balance_minor": fixture["starting_balance_minor"],
                  "terminal_tick": fixture["terminal_tick"], "instructions": bank.instructions(),
                  "attempt_mapping": attempts, "decision_snapshots": snapshots,
-                 "bank_events": ledger, "channel_events": channels, "feed_status": feed_status}
+                 "bank_events": ledger, "channel_events": channels, "feed_status": feed_status,
+                 "restart_checks": restart_checks}
         return trace
     finally:
         bank.close()
