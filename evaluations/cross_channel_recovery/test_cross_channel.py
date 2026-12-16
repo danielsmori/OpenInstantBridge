@@ -40,12 +40,17 @@ class CrossChannelTests(unittest.TestCase):
             self.assertEqual(decision(snapshot)["action"], "hold")
         self.assertEqual(settled["proposed"], rejected["proposed"])
         self.assertEqual(decision({"authoritative_status": "REJECTED", "tick": 49,
-                                   "deadline_tick": 50})["action"], "retry_B")
+                                   "deadline_tick": 50, "operator_authorized": True})["action"], "retry_B")
+        self.assertEqual(decision({"authoritative_status": "REJECTED", "tick": 49,
+                                   "deadline_tick": 50, "operator_authorized": False})["action"], "hold")
         self.assertEqual(decision({"authoritative_status": "REJECTED", "tick": 50,
-                                   "deadline_tick": 50})["action"], "hold")
+                                   "deadline_tick": 50, "operator_authorized": True})["action"], "hold")
 
     def test_idempotent_restart_and_channel_scoped_replay(self):
         trace = self.trace("CC08")
+        self.assertEqual(len([x for x in trace["bank_events"] if x["kind"] == "AUTHORIZATION"]), 1)
+        self.assertEqual(len([x for x in trace["bank_events"] if x["kind"] == "STATUS_OBSERVATION"
+                              and x["authoritative_status"] == "REJECTED"]), 1)
         self.assertEqual(len([x for x in trace["attempt_mapping"] if x["channel"] == "B"]), 1)
         self.assertEqual(evaluate(trace)["instructions"][0]["settlement_count"], 1)
         replay = self.trace("CC07")

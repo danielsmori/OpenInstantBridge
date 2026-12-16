@@ -88,7 +88,8 @@ class BankStore(AppendOnlyStore):
 
 def decision(snapshot):
     """Pure policy: no hidden channel store, fixture label or eventual outcome input."""
-    if snapshot["authoritative_status"] == "REJECTED" and snapshot["tick"] < snapshot["deadline_tick"]:
+    if (snapshot["authoritative_status"] == "REJECTED" and snapshot.get("operator_authorized", False)
+            and snapshot["tick"] < snapshot["deadline_tick"]):
         return {"action": "retry_B", "authority": "operator_authorized",
                 "reason": "definitive_non_settlement", "escalation_deadline_tick": snapshot["deadline_tick"]}
     return {"action": "hold", "authority": "continuity_policy_fixture",
@@ -155,6 +156,7 @@ def run_case(config, repetition, folder):
         for item in instructions:
             snapshot = {"instruction_id": item["instruction_id"], "tick": fixture["decision_tick"],
                         "deadline_tick": item["deadline_tick"], "authoritative_status": "UNKNOWN",
+                        "operator_authorized": False,
                         "available_observations": ["instruction_registered", "attempt_A_correlated_before_send",
                                                    "A_response_withheld", "A_inquiry_delayed"]}
             proposed = decision(snapshot)
@@ -174,6 +176,10 @@ def run_case(config, repetition, folder):
             bank_effect(bank, primary["instruction_id"], "release-B", "RELEASE", 29, primary["amount_minor"])
         if config["a_outcome"] != "unknown":
             for item in instructions:
+                bank.append(event(item["instruction_id"] + ".A-status", "STATUS_OBSERVATION", 30,
+                                  instruction_id=item["instruction_id"], channel="A",
+                                  authoritative_status="REJECTED" if config["a_outcome"] == "rejected" else "SETTLED",
+                                  source="synthetic_channel_A_inquiry"))
                 bank_effect(bank, item["instruction_id"], "release-A", "RELEASE", 30, item["amount_minor"])
                 if config["a_outcome"] == "settled":
                     bank_effect(bank, item["instruction_id"], "debit-A", "DEBIT", 31, item["amount_minor"])
@@ -181,8 +187,12 @@ def run_case(config, repetition, folder):
             bank.close()
             bank = BankStore(folder / "bank.sqlite")
         if config["b_action"] == "safe":
+            bank.append(event(primary["instruction_id"] + ".B-authorization", "AUTHORIZATION", 34,
+                              instruction_id=primary["instruction_id"], channel="B",
+                              action="retry", authority="synthetic_operator"))
             revealed = {"instruction_id": primary["instruction_id"], "tick": 35,
-                        "deadline_tick": primary["deadline_tick"], "authoritative_status": "REJECTED"}
+                        "deadline_tick": primary["deadline_tick"], "authoritative_status": "REJECTED",
+                        "operator_authorized": True}
             action = decision(revealed)
             if action["action"] != "retry_B" or action["authority"] != "operator_authorized":
                 raise AssertionError("safe retry lacked definitive rejection and authorization")
