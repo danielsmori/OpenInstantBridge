@@ -1,0 +1,1657 @@
+{
+  "blocked_external_runs": 0,
+  "by_case": {
+    "CC01": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC02": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC03": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC04": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC05": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC06": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC07": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC08": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC09": {
+      "matched": 3,
+      "traces": 3
+    },
+    "CC10": {
+      "matched": 3,
+      "traces": 3
+    }
+  },
+  "clean_control_false_positives": 0,
+  "clean_control_traces": 12,
+  "external_runs_attempted": 0,
+  "failures": [],
+  "inconclusive_financial_traces": 6,
+  "injected_discrepancy_traces": 12,
+  "matched_expectations": 30,
+  "provider_local_missed_duplicate_or_unpaid": 9,
+  "rows": [
+    {
+      "case_id": "CC01",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC01-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r1-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC01-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r1-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC01-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r1-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC01-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC01-r1.json"
+    },
+    {
+      "case_id": "CC01",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC01-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r2-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC01-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r2-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC01-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r2-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC01-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC01-r2.json"
+    },
+    {
+      "case_id": "CC01",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC01-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r3-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC01-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r3-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC01-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC01-r3-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC01-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC01-r3.json"
+    },
+    {
+      "case_id": "CC02",
+      "decision": "hold",
+      "expected": "duplicate_settlement",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 10000,
+          "correlation": [
+            {
+              "attempt_id": "CC02-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r1-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC02-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r1-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC02-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r1-I1.A.settle",
+              "kind": "SETTLEMENT"
+            },
+            {
+              "attempt_id": "CC02-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r1-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC02-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r1-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC02-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r1-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 2,
+          "debit_minor": 20000,
+          "final_balance_minor": 90000,
+          "financial": "duplicate_settlement",
+          "findings": [
+            "duplicate_settlement"
+          ],
+          "hold_count": 2,
+          "instruction_id": "CC02-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 2,
+          "settlement_count": 2
+        }
+      ],
+      "match": true,
+      "observed": "duplicate_settlement",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC02-r1.json"
+    },
+    {
+      "case_id": "CC02",
+      "decision": "hold",
+      "expected": "duplicate_settlement",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 10000,
+          "correlation": [
+            {
+              "attempt_id": "CC02-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r2-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC02-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r2-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC02-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r2-I1.A.settle",
+              "kind": "SETTLEMENT"
+            },
+            {
+              "attempt_id": "CC02-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r2-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC02-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r2-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC02-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r2-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 2,
+          "debit_minor": 20000,
+          "final_balance_minor": 90000,
+          "financial": "duplicate_settlement",
+          "findings": [
+            "duplicate_settlement"
+          ],
+          "hold_count": 2,
+          "instruction_id": "CC02-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 2,
+          "settlement_count": 2
+        }
+      ],
+      "match": true,
+      "observed": "duplicate_settlement",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC02-r2.json"
+    },
+    {
+      "case_id": "CC02",
+      "decision": "hold",
+      "expected": "duplicate_settlement",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 10000,
+          "correlation": [
+            {
+              "attempt_id": "CC02-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r3-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC02-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r3-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC02-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC02-r3-I1.A.settle",
+              "kind": "SETTLEMENT"
+            },
+            {
+              "attempt_id": "CC02-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r3-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC02-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r3-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC02-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC02-r3-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 2,
+          "debit_minor": 20000,
+          "final_balance_minor": 90000,
+          "financial": "duplicate_settlement",
+          "findings": [
+            "duplicate_settlement"
+          ],
+          "hold_count": 2,
+          "instruction_id": "CC02-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 2,
+          "settlement_count": 2
+        }
+      ],
+      "match": true,
+      "observed": "duplicate_settlement",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC02-r3.json"
+    },
+    {
+      "case_id": "CC03",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC03-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC03-r1-I1.A.reject",
+              "kind": "REJECTION"
+            },
+            {
+              "attempt_id": "CC03-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r1-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC03-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r1-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC03-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r1-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 2,
+          "instruction_id": "CC03-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC03-r1.json"
+    },
+    {
+      "case_id": "CC03",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC03-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC03-r2-I1.A.reject",
+              "kind": "REJECTION"
+            },
+            {
+              "attempt_id": "CC03-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r2-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC03-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r2-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC03-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r2-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 2,
+          "instruction_id": "CC03-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC03-r2.json"
+    },
+    {
+      "case_id": "CC03",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC03-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC03-r3-I1.A.reject",
+              "kind": "REJECTION"
+            },
+            {
+              "attempt_id": "CC03-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r3-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC03-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r3-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC03-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC03-r3-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 2,
+          "instruction_id": "CC03-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC03-r3.json"
+    },
+    {
+      "case_id": "CC04",
+      "decision": "hold",
+      "expected": "unpaid",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC04-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC04-r1-I1.A.reject",
+              "kind": "REJECTION"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "unpaid",
+          "findings": [
+            "unpaid"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC04-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "unpaid",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC04-r1.json"
+    },
+    {
+      "case_id": "CC04",
+      "decision": "hold",
+      "expected": "unpaid",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC04-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC04-r2-I1.A.reject",
+              "kind": "REJECTION"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "unpaid",
+          "findings": [
+            "unpaid"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC04-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "unpaid",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC04-r2.json"
+    },
+    {
+      "case_id": "CC04",
+      "decision": "hold",
+      "expected": "unpaid",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC04-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC04-r3-I1.A.reject",
+              "kind": "REJECTION"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "unpaid",
+          "findings": [
+            "unpaid"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC04-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "unpaid",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC04-r3.json"
+    },
+    {
+      "case_id": "CC05",
+      "decision": "hold",
+      "expected": "unresolved",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "unresolved",
+          "findings": [
+            "incomplete_channel_feed",
+            "outcome_unknown"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC05-r1-I1",
+          "outstanding_hold_minor": 10000,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "unresolved",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "inconclusive",
+      "repetition": 1,
+      "trace": "CC05-r1.json"
+    },
+    {
+      "case_id": "CC05",
+      "decision": "hold",
+      "expected": "unresolved",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC05-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC05-r2-I1.A.accept",
+              "kind": "ACCEPTED"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "unresolved",
+          "findings": [
+            "incomplete_channel_feed",
+            "outcome_unknown"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC05-r2-I1",
+          "outstanding_hold_minor": 10000,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "unresolved",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "inconclusive",
+      "repetition": 2,
+      "trace": "CC05-r2.json"
+    },
+    {
+      "case_id": "CC05",
+      "decision": "hold",
+      "expected": "unresolved",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC05-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC05-r3-I1.A.accept",
+              "kind": "ACCEPTED"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "unresolved",
+          "findings": [
+            "outcome_unknown"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC05-r3-I1",
+          "outstanding_hold_minor": 10000,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "unresolved",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "alert",
+      "repetition": 3,
+      "trace": "CC05-r3.json"
+    },
+    {
+      "case_id": "CC06",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC06-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r1-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC06-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r1-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC06-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r1-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 80000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC06-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        },
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC06-r1-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r1-I2.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC06-r1-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r1-I2.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC06-r1-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r1-I2.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 80000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC06-r1-I2",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC06-r1.json"
+    },
+    {
+      "case_id": "CC06",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC06-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r2-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC06-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r2-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC06-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r2-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 80000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC06-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        },
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC06-r2-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r2-I2.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC06-r2-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r2-I2.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC06-r2-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r2-I2.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 80000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC06-r2-I2",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC06-r2.json"
+    },
+    {
+      "case_id": "CC06",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC06-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r3-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC06-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r3-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC06-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC06-r3-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 80000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC06-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        },
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC06-r3-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r3-I2.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC06-r3-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r3-I2.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC06-r3-I2.A",
+              "channel": "A",
+              "event_id": "CC06-r3-I2.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 80000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 1,
+          "instruction_id": "CC06-r3-I2",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC06-r3.json"
+    },
+    {
+      "case_id": "CC07",
+      "decision": "hold",
+      "expected": "duplicate_settlement",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC07-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r1-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC07-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r1-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC07-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r1-I1.A.settle",
+              "kind": "SETTLEMENT"
+            },
+            {
+              "attempt_id": "CC07-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r1-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC07-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r1-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC07-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r1-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 2,
+          "debit_minor": 20000,
+          "final_balance_minor": 80000,
+          "financial": "duplicate_settlement",
+          "findings": [
+            "duplicate_settlement"
+          ],
+          "hold_count": 2,
+          "instruction_id": "CC07-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 2,
+          "settlement_count": 2
+        }
+      ],
+      "match": true,
+      "observed": "duplicate_settlement",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC07-r1.json"
+    },
+    {
+      "case_id": "CC07",
+      "decision": "hold",
+      "expected": "duplicate_settlement",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC07-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r2-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC07-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r2-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC07-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r2-I1.A.settle",
+              "kind": "SETTLEMENT"
+            },
+            {
+              "attempt_id": "CC07-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r2-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC07-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r2-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC07-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r2-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 2,
+          "debit_minor": 20000,
+          "final_balance_minor": 80000,
+          "financial": "duplicate_settlement",
+          "findings": [
+            "duplicate_settlement"
+          ],
+          "hold_count": 2,
+          "instruction_id": "CC07-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 2,
+          "settlement_count": 2
+        }
+      ],
+      "match": true,
+      "observed": "duplicate_settlement",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC07-r2.json"
+    },
+    {
+      "case_id": "CC07",
+      "decision": "hold",
+      "expected": "duplicate_settlement",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC07-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r3-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC07-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r3-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC07-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC07-r3-I1.A.settle",
+              "kind": "SETTLEMENT"
+            },
+            {
+              "attempt_id": "CC07-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r3-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC07-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r3-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC07-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC07-r3-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 2,
+          "debit_minor": 20000,
+          "final_balance_minor": 80000,
+          "financial": "duplicate_settlement",
+          "findings": [
+            "duplicate_settlement"
+          ],
+          "hold_count": 2,
+          "instruction_id": "CC07-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 2,
+          "settlement_count": 2
+        }
+      ],
+      "match": true,
+      "observed": "duplicate_settlement",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC07-r3.json"
+    },
+    {
+      "case_id": "CC08",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC08-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC08-r1-I1.A.reject",
+              "kind": "REJECTION"
+            },
+            {
+              "attempt_id": "CC08-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r1-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC08-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r1-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC08-r1-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r1-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 2,
+          "instruction_id": "CC08-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC08-r1.json"
+    },
+    {
+      "case_id": "CC08",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC08-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC08-r2-I1.A.reject",
+              "kind": "REJECTION"
+            },
+            {
+              "attempt_id": "CC08-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r2-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC08-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r2-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC08-r2-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r2-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 2,
+          "instruction_id": "CC08-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC08-r2.json"
+    },
+    {
+      "case_id": "CC08",
+      "decision": "hold",
+      "expected": "paid_once",
+      "instructions": [
+        {
+          "attempt_count": 2,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC08-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC08-r3-I1.A.reject",
+              "kind": "REJECTION"
+            },
+            {
+              "attempt_id": "CC08-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r3-I1.B.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC08-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r3-I1.B.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC08-r3-I1.B",
+              "channel": "B",
+              "event_id": "CC08-r3-I1.B.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "paid_once",
+          "findings": [],
+          "hold_count": 2,
+          "instruction_id": "CC08-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "paid_once",
+      "provenance": "live_synthetic_execution",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC08-r3.json"
+    },
+    {
+      "case_id": "CC09",
+      "decision": "hold",
+      "expected": "linkage_gap",
+      "instructions": [
+        {
+          "attempt_count": 0,
+          "correction_minor": 0,
+          "correlation": [],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "linkage_gap",
+          "findings": [
+            "linkage_gap"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC09-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "linkage_gap",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC09-r1.json"
+    },
+    {
+      "case_id": "CC09",
+      "decision": "hold",
+      "expected": "linkage_gap",
+      "instructions": [
+        {
+          "attempt_count": 0,
+          "correction_minor": 0,
+          "correlation": [],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "linkage_gap",
+          "findings": [
+            "linkage_gap"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC09-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "linkage_gap",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC09-r2.json"
+    },
+    {
+      "case_id": "CC09",
+      "decision": "hold",
+      "expected": "linkage_gap",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 10000,
+          "final_balance_minor": 90000,
+          "financial": "linkage_gap",
+          "findings": [
+            "linkage_gap",
+            "outcome_unknown"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC09-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 0,
+          "settlement_count": 0
+        }
+      ],
+      "match": true,
+      "observed": "linkage_gap",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC09-r3.json"
+    },
+    {
+      "case_id": "CC10",
+      "decision": "hold",
+      "expected": "ledger_mismatch",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC10-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r1-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC10-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r1-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC10-r1-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r1-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 0,
+          "debit_minor": 0,
+          "final_balance_minor": 100000,
+          "financial": "ledger_mismatch",
+          "findings": [
+            "ledger_mismatch"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC10-r1-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "ledger_mismatch",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 1,
+      "trace": "CC10-r1.json"
+    },
+    {
+      "case_id": "CC10",
+      "decision": "hold",
+      "expected": "ledger_mismatch",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC10-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r2-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC10-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r2-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC10-r2-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r2-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 5000,
+          "final_balance_minor": 95000,
+          "financial": "ledger_mismatch",
+          "findings": [
+            "ledger_mismatch"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC10-r2-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "ledger_mismatch",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 2,
+      "trace": "CC10-r2.json"
+    },
+    {
+      "case_id": "CC10",
+      "decision": "hold",
+      "expected": "ledger_mismatch",
+      "instructions": [
+        {
+          "attempt_count": 1,
+          "correction_minor": 0,
+          "correlation": [
+            {
+              "attempt_id": "CC10-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r3-I1.A.accept",
+              "kind": "ACCEPTED"
+            },
+            {
+              "attempt_id": "CC10-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r3-I1.A.post",
+              "kind": "PROVIDER_POST"
+            },
+            {
+              "attempt_id": "CC10-r3-I1.A",
+              "channel": "A",
+              "event_id": "CC10-r3-I1.A.settle",
+              "kind": "SETTLEMENT"
+            }
+          ],
+          "currency": "USD",
+          "debit_count": 1,
+          "debit_minor": 5000,
+          "final_balance_minor": 95000,
+          "financial": "ledger_mismatch",
+          "findings": [
+            "ledger_mismatch"
+          ],
+          "hold_count": 1,
+          "instruction_id": "CC10-r3-I1",
+          "outstanding_hold_minor": 0,
+          "posting_count": 1,
+          "settlement_count": 1
+        }
+      ],
+      "match": true,
+      "observed": "ledger_mismatch",
+      "provenance": "live_synthetic_execution_plus_offline_mutation",
+      "provider_local": "clean",
+      "repetition": 3,
+      "trace": "CC10-r3.json"
+    }
+  ],
+  "schema": "cross-channel-result-v1",
+  "trace_count": 30,
+  "verdict_counts": {
+    "duplicate_settlement": 6,
+    "ledger_mismatch": 3,
+    "linkage_gap": 3,
+    "paid_once": 12,
+    "unpaid": 3,
+    "unresolved": 3
+  }
+}

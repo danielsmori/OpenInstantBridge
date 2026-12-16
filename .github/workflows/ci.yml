@@ -53,6 +53,14 @@ jobs:
         run: |
           python3 -m unittest discover -s evaluations/cross_channel_recovery -p 'test_*.py'
           python3 evaluations/cross_channel_recovery/run.py --output target/cross-channel-recovery/ci
+          python3 evaluations/cross_channel_recovery/run.py --traces evaluations/cross_channel_recovery/evidence/v4/traces --output target/cross-channel-recovery/ci-offline
+          cmp evaluations/cross_channel_recovery/evidence/v4/results.json target/cross-channel-recovery/ci-offline/results.json
+          cmp evaluations/cross_channel_recovery/evidence/v4/report.pdf target/cross-channel-recovery/ci-offline/report.pdf
+          python3 -c 'from pathlib import Path; p=Path("target/cross-channel-recovery/ci-offline/report.pdf").read_bytes(); labels=("paid_once=12", "duplicate_settlement=6", "unpaid=3", "unresolved=3", "linkage_gap=3", "ledger_mismatch=3"); assert all(x.encode() in p for x in labels)'
+          cd evaluations/cross_channel_recovery/evidence/v4 && sha256sum -c SHA256SUMS
+          cd ../v3 && sha256sum -c SHA256SUMS
+          cd ../v2 && sha256sum -c SHA256SUMS
+          cd ../v1 && sha256sum -c SHA256SUMS
 
       - name: Check S02 comparison and smoke run
         run: |
