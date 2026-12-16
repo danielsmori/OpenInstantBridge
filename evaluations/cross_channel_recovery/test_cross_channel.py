@@ -10,11 +10,11 @@ from types import SimpleNamespace
 
 try:
     from .evaluate import evaluate
-    from .run import scenario_assertions
+    from .run import pdf, scenario_assertions
     from .simulate import AppendOnlyStore, BankStore, decision, dispatch, recovered_decision, run_case
 except ImportError:
     from evaluate import evaluate
-    from run import scenario_assertions
+    from run import pdf, scenario_assertions
     from simulate import AppendOnlyStore, BankStore, decision, dispatch, recovered_decision, run_case
 
 BASE = Path(__file__).resolve().parent
@@ -27,7 +27,7 @@ class CrossChannelTests(unittest.TestCase):
             return run_case(CASES[case], repetition, folder)
 
     def test_full_matrix_and_provider_misses(self):
-        expected = json.loads((BASE / "expected-v3.json").read_text())["case_expectations"]
+        expected = json.loads((BASE / "expected-v4.json").read_text())["case_expectations"]
         for case in CASES:
             for repetition in (1, 2, 3):
                 with self.subTest(case=case, repetition=repetition):
@@ -290,6 +290,79 @@ class CrossChannelTests(unittest.TestCase):
             with self.subTest(mutation=mutation):
                 self.assertTrue(any("escalation_missing_or_invalid" in error
                                     for error in scenario_assertions(trace, scenario)))
+
+    def test_missing_and_cross_currency_financial_records_fail_offline(self):
+        mutations = {
+            "missing_debit_currency": ("DEBIT", None, "ledger_mismatch", "clear",
+                                       "bank_debit_currency_missing", {"USD": 100000}),
+            "hold_eur": ("HOLD", "EUR", "paid_once", "currency_mismatch",
+                         "financial_currency_mismatch:hold", {"USD": 90000}),
+            "release_eur": ("RELEASE", "EUR", "paid_once", "currency_mismatch",
+                            "financial_currency_mismatch:release", {"USD": 90000}),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            baseline = root / "baseline"
+            baseline.mkdir()
+            for case in CASES:
+                for rep in (1, 2, 3):
+                    (baseline / f"{case}-r{rep}.json").write_text(json.dumps(self.trace(case, rep)))
+            for name, (kind, currency, financial, reservation, finding, balance) in mutations.items():
+                traces = root / name
+                shutil.copytree(baseline, traces)
+                path = traces / "CC03-r1.json"
+                trace = json.loads(path.read_text())
+                record = next(row for row in trace["bank_events"] if row["kind"] == kind)
+                if currency is None:
+                    del record["currency"]
+                else:
+                    record["currency"] = currency
+                path.write_text(json.dumps(trace))
+                item = evaluate(trace)["instructions"][0]
+                with self.subTest(mutation=name):
+                    self.assertEqual(item["financial"], financial)
+                    self.assertFalse(item["financial_evidence_complete"])
+                    self.assertEqual(item["reservation_integrity"], reservation)
+                    self.assertIn(finding, item["findings"])
+                    self.assertEqual(item["account_balance_by_currency"], balance)
+                    if name == "missing_debit_currency":
+                        self.assertEqual(item["debit_by_currency"], {"UNSPECIFIED": 10000})
+                        self.assertEqual(item["debit_minor"], 0)
+                    elif name == "hold_eur":
+                        self.assertEqual(item["outstanding_hold_by_currency"], {"EUR": 10000, "USD": -10000})
+                    else:
+                        self.assertEqual(item["outstanding_hold_by_currency"], {"EUR": -10000, "USD": 10000})
+                    proc = subprocess.run([sys.executable, str(BASE / "run.py"), "--traces", str(traces),
+                                           "--output", str(root / (name + "-out"))], capture_output=True, text=True)
+                    self.assertEqual(proc.returncode, 1, proc.stderr)
+                    report = json.loads((root / (name + "-out") / "results.json").read_text())
+                    self.assertEqual(report["matched_expectations"], 29)
+        correction = self.trace("CC02")
+        next(row for row in correction["bank_events"] if row["kind"] == "CORRECTION")["currency"] = "EUR"
+        item = evaluate(correction)["instructions"][0]
+        self.assertEqual(item["financial"], "duplicate_settlement")
+        self.assertFalse(item["financial_evidence_complete"])
+        self.assertIn("financial_currency_mismatch:correction", item["findings"])
+        self.assertEqual(item["account_balance_by_currency"], {"EUR": 10000, "USD": 80000})
+        self.assertEqual(item["correction_by_currency"], {"EUR": 10000})
+        self.assertEqual(item["correction_minor"], 0)
+
+    def test_pdf_wraps_and_paginates_without_dropping_verdicts(self):
+        verdicts = {"paid_once": 12, "duplicate_settlement": 6, "unpaid": 3,
+                    "unresolved": 3, "linkage_gap": 3, "ledger_mismatch": 3}
+        lines = ["PDF_START " + "x" * 200 + " PDF_END"]
+        lines += [f"{name}: {count}" for name, count in verdicts.items()]
+        lines += [f"LINE_{n:03d}" for n in range(80)]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "report.pdf"
+            pdf(path, lines)
+            data = path.read_bytes()
+            self.assertIn(b"PDF_START", data)
+            self.assertIn(b"PDF_END", data)
+            self.assertIn(b"LINE_079", data)
+            for name, count in verdicts.items():
+                self.assertIn(f"{name}: {count}".encode(), data)
+            self.assertIn(b"/Count 2", data)
 
     def test_negative_controls(self):
         paid = self.trace("CC01")

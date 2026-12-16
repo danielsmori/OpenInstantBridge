@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import tempfile
+import textwrap
 from collections import Counter
 from pathlib import Path
 
@@ -23,21 +24,31 @@ def write_json(path, value):
 
 
 def pdf(path, lines):
-    """Small dependency-free, single-page US Letter text report."""
+    """Dependency-free, paginated US Letter report with no silent text loss."""
     def escape(s):
         return str(s).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-    content = "BT /F1 10 Tf 48 744 Td 13 TL " + " ".join(
-        f"({escape(line[:105])}) Tj T*" for line in lines[:50]) + " ET"
+    wrapped = []
+    for line in lines:
+        wrapped.extend(textwrap.wrap(str(line), width=78, break_long_words=True,
+                                     break_on_hyphens=False) or [""])
+    pages = [wrapped[i:i + 48] for i in range(0, len(wrapped), 48)] or [[""]]
+    page_ids = [4 + 2 * i for i in range(len(pages))]
     objects = ["<< /Type /Catalog /Pages 2 0 R >>",
-               "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-               "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-               "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-               f"<< /Length {len(content.encode())} >>\nstream\n{content}\nendstream"]
+               f"<< /Type /Pages /Kids [{' '.join(f'{i} 0 R' for i in page_ids)}] /Count {len(pages)} >>",
+               "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    for index, page in enumerate(pages):
+        content_id = page_ids[index] + 1
+        content = "BT /F1 10 Tf 48 744 Td 13 TL " + " ".join(
+            f"({escape(line)}) Tj T*" for line in page) + " ET"
+        encoded = content.encode("latin-1", errors="replace")
+        objects.extend([
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents {content_id} 0 R >>",
+            f"<< /Length {len(encoded)} >>\nstream\n{encoded.decode('latin-1')}\nendstream"])
     data = b"%PDF-1.4\n"
     offsets = [0]
     for index, obj in enumerate(objects, 1):
         offsets.append(len(data))
-        data += f"{index} 0 obj\n{obj}\nendobj\n".encode()
+        data += f"{index} 0 obj\n{obj}\nendobj\n".encode("latin-1")
     xref = len(data)
     data += f"xref\n0 {len(offsets)}\n0000000000 65535 f \n".encode()
     for offset in offsets[1:]:
@@ -57,6 +68,9 @@ def scenario_assertions(trace, scenario):
     actual_ids = [row["instruction_id"] for row in trace["instructions"]]
     if len(actual_ids) != len(expected_ids) or set(actual_ids) != expected_ids:
         errors.append("instruction_register_incomplete")
+    if any(row.get("currency") != scenario["currency"] or
+           row.get("amount_minor") != scenario["amount_minor"] for row in trace["instructions"]):
+        errors.append("instruction_terms_changed")
     snapshots = trace.get("decision_snapshots", [])
     snapshot_ids = [row.get("snapshot", {}).get("instruction_id") for row in snapshots]
     if len(snapshot_ids) != len(expected_ids) or set(snapshot_ids) != expected_ids:
@@ -160,7 +174,7 @@ def score(trace_dir, output, expected):
     provider_misses = sum(r["observed"] in ("duplicate_settlement", "unpaid") and r["provider_local"] == "clean" for r in rows)
     clean_cases = {"CC01", "CC03", "CC06", "CC08"}
     false_positives = sum(r["case_id"] in clean_cases and r["observed"] != "paid_once" for r in rows)
-    summary = {"schema": "cross-channel-result-v3", "trace_count": len(rows), "verdict_counts": counts,
+    summary = {"schema": "cross-channel-result-v4", "trace_count": len(rows), "verdict_counts": counts,
                "by_case": by_case, "injected_discrepancy_traces": sum(
                    r["case_id"] in {"CC02", "CC07", "CC09", "CC10"} for r in rows),
                "inconclusive_financial_traces": counts.get("unresolved", 0) + counts.get("linkage_gap", 0),
@@ -181,8 +195,9 @@ def score(trace_dir, output, expected):
         writer.writerows({k: v for k, v in row.items() if k != "instructions"} for row in rows)
     lines = ["OpenInstantBridge cross-channel recovery | synthetic evaluation", "",
              f"Traces: {len(rows)} | expected matches: {summary['matched_expectations']} | failures: {len(failures)}",
-             f"Financial verdicts: {counts}",
-             f"Recovery policy: {dict(sorted(Counter(r['recovery_policy'] for r in rows).items()))}",
+             "Financial verdicts: " + "; ".join(f"{key}={value}" for key, value in counts.items()),
+             "Recovery policy: " + "; ".join(
+                 f"{key}={value}" for key, value in sorted(Counter(r['recovery_policy'] for r in rows).items())),
              f"Complete financial evidence: {sum(r['financial_evidence_complete'] for r in rows)}/{len(rows)} traces.",
              f"Scenario assertion failures: {summary['scenario_assertion_failures']}.",
              f"Provider-only baseline missed {provider_misses} duplicate or unpaid traces.",
@@ -216,7 +231,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--traces", type=Path, help="Offline rescore saved traces; never runs the simulator")
     args = parser.parse_args()
-    expected = json.loads((BASE / "expected-v3.json").read_text())
+    expected = json.loads((BASE / "expected-v4.json").read_text())
     trace_dir = args.traces or args.output / "traces"
     if not args.traces:
         scenario = json.loads((BASE / "scenarios-v2.json").read_text())
