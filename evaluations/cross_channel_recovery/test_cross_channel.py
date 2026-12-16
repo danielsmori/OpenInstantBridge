@@ -8,10 +8,10 @@ from pathlib import Path
 
 try:
     from .evaluate import evaluate
-    from .simulate import AppendOnlyStore, BankStore, decision, run_case
+    from .simulate import AppendOnlyStore, BankStore, decision, dispatch, run_case
 except ImportError:
     from evaluate import evaluate
-    from simulate import AppendOnlyStore, BankStore, decision, run_case
+    from simulate import AppendOnlyStore, BankStore, decision, dispatch, run_case
 
 BASE = Path(__file__).resolve().parent
 CASES = {c["id"]: c for c in json.loads((BASE / "scenarios-v1.json").read_text())["cases"]}
@@ -225,6 +225,19 @@ class CrossChannelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reopened.append({**event, "amount_minor": 200})
             reopened.close()
+
+    def test_dispatch_uses_registered_amount_and_currency(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bank = BankStore(Path(folder) / "bank.sqlite")
+            channel = AppendOnlyStore(Path(folder) / "A.sqlite")
+            instruction = {"instruction_id": "I-200", "beneficiary_token": "SYN",
+                           "amount_minor": 20000, "currency": "EUR", "deadline_tick": 50}
+            bank.register(instruction)
+            dispatch(bank, channel, instruction, "A", 10, "settled")
+            self.assertEqual({r["amount_minor"] for r in channel.events() if "amount_minor" in r}, {20000})
+            self.assertEqual({r["currency"] for r in channel.events() if "currency" in r}, {"EUR"})
+            bank.close()
+            channel.close()
 
 
 if __name__ == "__main__":
