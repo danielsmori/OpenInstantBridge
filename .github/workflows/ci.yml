@@ -34,6 +34,9 @@ jobs:
       - name: Run Banking Hub preflight tests
         run: python3 -m unittest discover -s scripts -p 'test_fiserv_trial_preflight.py'
 
+      - name: Check governance links and published evidence examples
+        run: python3 scripts/check_governance_evidence.py
+
       - name: Run clean-checkout preflight tests
         run: python3 -m unittest discover -s scripts -p 'test_preflight.py'
 

@@ -1,102 +1,30 @@
-# Contributing to OpenFedNow
+# Contributing to OpenInstantBridge
 
-OpenFedNow is an open-source synthetic reference project for studying legacy-core and instant-payment integration. It has not measured the number of institutions blocked by core systems or validated a live deployment. Contributions should preserve the distinction between local fixture behavior and verified rail or vendor behavior.
+OpenInstantBridge is a synthetic reference project for legacy-core and instant-payment integration. Public code is available under [Apache License 2.0](LICENSE) without a service engagement. Local fixture results are not evidence of a live rail, vendor, or bank deployment. Read [governance](GOVERNANCE.md) and [security reporting](SECURITY.md) before submitting work.
 
----
+## Start with a reviewable scope
 
-## Where Contributions Are Most Needed
+1. Search existing issues and pull requests. For a significant change, open an issue describing the payment impact, reuse case, assumptions, and proposed evaluation.
+2. Fork the repository and use a focused branch. Preserve existing source, evidence, history, and author attribution.
+3. Use synthetic fixtures. Never upload credentials, customer data, restricted vendor specifications, or private engagement material. For authorized provider access, identify product, environment, API version, and claim limits without posting secrets.
+4. Run the tests that cover the affected behavior. For a payment outcome, rerun the relevant scenarios and inspect state, balance, holds, and submission counts. Record failed and unavailable observations.
+5. Submit a PR using the [template](.github/pull_request_template.md). Include exact commands, tested commit, outputs, limits, and rollback. The maintainer may request changes; authorship remains credited in Git history and applicable release notes.
 
-### Core Banking Adapters
+## Local setup
 
-The three vendor-shaped adapters implement the `CoreBankingAdapter` interface and have local fixture tests. Product compatibility and market coverage are unverified:
+Use Java 17, Maven, Python 3, and Docker with Compose for the service integration tests. From a clone:
 
-| Adapter | Platforms | Status | Reference |
-|---------|-----------|--------|-----------|
-| `FiservAdapter` | REST/JSON-shaped fixture | Local WireMock tests | [Capability matrix](docs/reliability/adapter-capabilities-v1.md) |
-| `FisAdapter` | REST/JSON-shaped fixture | Local WireMock tests | [Capability matrix](docs/reliability/adapter-capabilities-v1.md) |
-| `JackHenryAdapter` | jXchange SOAP-shaped fixture | Local WireMock tests | [Capability matrix](docs/reliability/adapter-capabilities-v1.md) |
-
-If you have access to a Fiserv, FIS, or Jack Henry sandbox environment, testing against a real vendor endpoint — rather than the WireMock suite — remains one of the most valuable contributions.
-
-### Other High-Value Areas
-
-- **Shadow Ledger** — Redis-backed balance tracking with optimistic locking (`ShadowLedger.java`)
-- **Saga Orchestration** — durable state persistence for `SagaOrchestrator.java`
-- **ISO 20022 Validation** — schema validation for pacs.008 and pacs.002 messages
-- **Test Coverage** — integration tests for the pacs.008/pacs.002 round-trip
-- **Documentation** — integration guides for specific core banking platforms
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Java 17+
-- Maven 3.8+
-- Docker with Compose (for local PostgreSQL, Redis, and RabbitMQ)
-
-### Local Setup
-
-```bash
-# Clone the repo
-git clone https://github.com/danielsmori/open-fednow.git
-cd open-fednow
-
-# Check the toolchain and host ports before anything else
+```sh
 python3 scripts/preflight.py
-
-# Start local dependencies (PostgreSQL + Redis + RabbitMQ)
 docker compose up -d
-
-# Or run the service in a container too, publishing only its own port:
-#   python3 scripts/preflight.py --mode app
-#   docker compose -f docker-compose.yml -f compose.app.yml up -d --wait
-
-# Build
-mvn -B --no-transfer-progress package -DskipTests
-
-# Default tests use H2; run the tagged integration suite with Docker separately
-mvn test
-mvn test -Dgroups=integration -DexcludedGroups=
+mvn -B test --no-transfer-progress
+mvn -B test -Dgroups=integration -DexcludedGroups= --no-transfer-progress
 ```
 
-### Running the Application Locally
+The app runs with `mvn spring-boot:run`; see [README.md](README.md) for the demo and local-only fixture gates. The published [provider toolkit](evaluations/provider_toolkit/README.md) runs offline without Docker. Do not claim provider validation from its mock exports.
 
-```bash
-mvn spring-boot:run
-```
+## Review and release practice
 
-The gateway starts on `http://localhost:8080`. Open the browser demo at <http://localhost:8080/demo/>, or verify via `curl http://localhost:8080/fednow/health`.
+Payment-impacting changes should come with a regression test and source-linked evidence. Use the [release checklist](docs/reliability/RELEASE-CHECKLIST.md) when preparing a versioned release. The checklist guides future work and does not certify older releases. Keep original failed evidence when publishing a corrected bundle. Record a durable design decision under [`docs/adr/`](docs/adr/) when behavior or claim boundaries change.
 
-The application requires PostgreSQL at runtime (the idempotency INSERT uses `ON CONFLICT DO NOTHING`, which H2 does not implement). Defaults in `application.yml` point at the docker-compose Postgres — override with `SPRING_DATASOURCE_URL` / `SPRING_DATASOURCE_USERNAME` / `SPRING_DATASOURCE_PASSWORD` for other environments.
-
----
-
-## How to Contribute
-
-1. **Check open issues** — look for issues labeled `help wanted` or `good first issue`
-2. **Open an issue first** for significant changes — describe what you want to build before writing code
-3. **Fork the repo** and create a branch: `git checkout -b feature/your-feature-name`
-4. **Write tests** for any new functionality
-5. **Submit a pull request** with a clear description of what the change does and why
-
----
-
-## Code Style
-
-- Standard Java conventions (no custom formatter required)
-- Javadoc on all public methods — especially important for the `CoreBankingAdapter` interface and its implementations
-- `TODO` comments are acceptable in stub implementations; use the format `// TODO: description (#issue-number)`
-
----
-
-## A Note on Core Banking Vendor Access
-
-Implementing a vendor adapter requires access to that vendor's API documentation and ideally a sandbox environment. If you have authorized access to a vendor sandbox, please propose a scoped test plan that identifies the exact product and API version. Do not include credentials, customer data, or proprietary specifications in an issue or pull request. Local WireMock behavior must remain labeled as fixture evidence.
-
----
-
-## License
-
-By contributing to OpenFedNow, you agree that your contributions will be licensed under the [Apache License 2.0](LICENSE).
+Standard Java conventions apply. Document public APIs and keep identifiers stable unless a migration is justified. Existing historical names in artifacts and code may remain for traceability.
