@@ -1,0 +1,58 @@
+{
+  "clean": {
+    "checks": [
+      "clean",
+      "clean",
+      "clean"
+    ],
+    "financial": [
+      "agree",
+      100000,
+      100000,
+      0
+    ],
+    "transaction_outcome": "COMPLETED"
+  },
+  "duplicate": {
+    "checks": [
+      "clean",
+      "clean",
+      "issue"
+    ],
+    "financial": [
+      "agree",
+      100000,
+      100000,
+      0
+    ],
+    "transaction_outcome": "COMPLETED"
+  },
+  "mismatch": {
+    "checks": [
+      "issue",
+      "clean",
+      "clean"
+    ],
+    "financial": [
+      "mismatch",
+      100000,
+      70000,
+      30000
+    ],
+    "transaction_outcome": "COMPLETED"
+  },
+  "missing_core": {
+    "checks": [
+      "undetermined",
+      "clean",
+      "clean"
+    ],
+    "financial": [
+      "undetermined",
+      null,
+      null,
+      null
+    ],
+    "transaction_outcome": "COMPLETED"
+  }
+}

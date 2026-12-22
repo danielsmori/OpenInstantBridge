@@ -1,0 +1,130 @@
+{
+  "dataset_id": "reuse-synthetic-v1",
+  "schema": "provider-evaluation-v1",
+  "units": [
+    {
+      "case_id": "clean",
+      "check": "final_balance",
+      "expected": "clean",
+      "operation": "account",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "clean",
+      "check": "missing_posting",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "reference_count": 1,
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "clean",
+      "check": "extra_submission",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "mismatch",
+      "check": "final_balance",
+      "expected": "issue",
+      "operation": "account",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "mismatch",
+      "check": "missing_posting",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "reference_count": 1,
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "mismatch",
+      "check": "extra_submission",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "missing_core",
+      "check": "final_balance",
+      "expected": "undetermined",
+      "operation": "account",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "missing_core",
+      "check": "missing_posting",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "reference_count": 1,
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "missing_core",
+      "check": "extra_submission",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "duplicate",
+      "check": "final_balance",
+      "expected": "clean",
+      "operation": "account",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "duplicate",
+      "check": "missing_posting",
+      "expected": "clean",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "reference_count": 1,
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    },
+    {
+      "case_id": "duplicate",
+      "check": "extra_submission",
+      "expected": "issue",
+      "operation": "payment",
+      "reason": "predeclared_synthetic",
+      "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+      "trigger_phase": "terminal",
+      "window_end_phase": "terminal"
+    }
+  ]
+}

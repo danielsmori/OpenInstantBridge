@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "amount_minor": "amount_minor",
+    "case_id": "case_id",
+    "complete": "complete",
+    "correlation_key": "correlation_key",
+    "count": "count",
+    "currency": "currency",
+    "event_id": "event_id",
+    "event_type": "event_type",
+    "operation": "operation",
+    "phase": "phase",
+    "repetition": "repetition",
+    "scenario": "scenario",
+    "source": "source",
+    "source_ref": "source_ref",
+    "state": "state",
+    "time_basis": "time_basis",
+    "time_value": "time_value"
+  },
+  "schema": "generic-mapping-v1"
+}
