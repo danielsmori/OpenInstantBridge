@@ -10,6 +10,8 @@
 - Measurement host: macOS arm64, Python 3.15.2. The exact command was `python3 evaluations/reuse_comparison/compare.py --output evaluations/reuse_comparison/evidence/v1/raw`. A clean public-checkout rerun is recorded below.
 - Verify: `cd evaluations/reuse_comparison/fixtures && shasum -a 256 -c SHA256SUMS`; then `cd ../evidence/v1 && shasum -a 256 -c SHA256SUMS`. Reproduce outputs with `python3 evaluations/reuse_comparison/compare.py --output target/reuse-comparison/reproduced` from repository root. Runtime values will vary; semantic projections must match.
 
+An outside-style reproduction used a new `/tmp` directory and `git clone --depth 1 --branch eval/provider-reuse-comparison https://github.com/danielsmori/OpenInstantBridge.git`. The public clone was at `b80ef597d271c5484024a04ded9fe455800c15a9`. From its root, `python3 evaluations/reuse_comparison/compare.py --output target/reuse-comparison/public-clone` returned `6/6 variants passed`; both fixture and evidence SHA-256 manifests passed; every saved variant pass result matched the fresh result. This was performed by the project author, not an independent engineer.
+
 ## Observed outcomes
 
 Each positive variant has four cases and 12 assessment units. `mismatch` is +USD 300 (bridge minus core) despite a completed transaction; `missing_core` has an undetermined final balance while posting and submission checks remain clean; `duplicate` has an extra rail submission. These are constructed synthetic records, not provider or middleware measurements.
