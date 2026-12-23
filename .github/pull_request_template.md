@@ -1,19 +1,27 @@
-## What this changes
+## Scope and reason
 
-## Why
+What changed, why, and which issue or decision record applies?
 
-## How it was checked
+## Payment and claim impact
 
-- [ ] `mvn test`
-- [ ] `python3 -m unittest discover -s harness -p 'test_portable_profile.py'`
-- [ ] `python3 -m unittest discover -s harness -p 'test_reference_target_guards.py'`
-- [ ] `python3 harness/smoke_profile.py --all`
+- [ ] No balance, hold, debit, submission, recovery, or claim boundary changes.
+- [ ] Payment or claim behavior changes; relevant scenarios and observed effects are below.
 
-## Payment outcomes
+## Verification
 
-- [ ] This change does not affect a balance, hold, debit or submission count.
-- [ ] It does, and I reran the relevant scenarios and attached the results.
+Tested commit:
 
-## Data
+Exact commands and environment:
 
-- [ ] No customer data, credentials or restricted specifications are included.
+Results, including failures and unavailable observations:
+
+Evidence paths and checksum verification (if applicable):
+
+## Review boundaries
+
+Limitations and synthetic versus provider/live claims:
+
+Rollback or correction path:
+
+- [ ] No customer data, credentials, confidential material, or restricted specifications appear in source, discussion, logs, or artifacts.
+- [ ] Relevant author credit is preserved; conflicts of interest have been disclosed if applicable.

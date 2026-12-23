@@ -193,7 +193,7 @@ Completed phases and open work are listed in [docs/roadmap.md](docs/roadmap.md).
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow, [GOVERNANCE.md](GOVERNANCE.md) for decisions and credit, and the [evaluated release checklist](docs/reliability/RELEASE-CHECKLIST.md) for future evidence packages.
 
 Areas where contributions are especially valuable:
 - Core banking vendor adapter implementations
