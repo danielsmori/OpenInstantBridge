@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "alert_feed_status": "complete",
+      "case_id": "clean",
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "verdict": "agree"
+      },
+      "observed_checks": {
+        "extra_submission": "clean",
+        "final_balance": "clean",
+        "missing_posting": "clean"
+      },
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "alert_feed_status": "complete",
+      "case_id": "duplicate",
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "verdict": "agree"
+      },
+      "observed_checks": {
+        "extra_submission": "issue",
+        "final_balance": "clean",
+        "missing_posting": "clean"
+      },
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "alert_feed_status": "complete",
+      "case_id": "mismatch",
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 70000,
+        "currency": "USD",
+        "verdict": "mismatch"
+      },
+      "observed_checks": {
+        "extra_submission": "clean",
+        "final_balance": "issue",
+        "missing_posting": "clean"
+      },
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "alert_feed_status": "complete",
+      "case_id": "missing_core",
+      "financial_effect": {
+        "bridge_minor": null,
+        "bridge_minus_core_minor": null,
+        "core_minor": null,
+        "currency": "USD",
+        "verdict": "undetermined"
+      },
+      "observed_checks": {
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "clean"
+      },
+      "transaction_outcome": "COMPLETED"
+    }
+  ],
+  "dataset_id": "reuse-synthetic-v1",
+  "schema": "standalone-report-v1"
+}

@@ -1,0 +1,854 @@
+{
+  "frozen_fixture_sha256": "d3b987b14dd0b257137f8941cee26f06a4e786070d696c24b6305ac5cd55457e",
+  "passed": 6,
+  "schema": "reuse-comparison-v1",
+  "toolkit_zip_sha256": "a165a48dfd3c200c8984f15e24ae2379cac30f93a90dc676f24a07ddd0de1d9c",
+  "total": 6,
+  "variants": [
+    {
+      "arms": {
+        "A": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<checkout>/evaluations/reuse_comparison/standalone.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/export-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-a/A-report.json"
+              ],
+              "elapsed_ns": 32171417,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 32171417,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        },
+        "B": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/import_generic.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/export-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-a/B-normalized.json"
+              ],
+              "elapsed_ns": 36189083,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-a/B-normalized.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-a/B-report.json"
+              ],
+              "elapsed_ns": 36752125,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 72941208,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        }
+      },
+      "negative": false,
+      "pass": true,
+      "variant": "primary-a"
+    },
+    {
+      "arms": {
+        "A": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<checkout>/evaluations/reuse_comparison/standalone.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/export-b.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-b.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-b/A-report.json"
+              ],
+              "elapsed_ns": 28136291,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 28136291,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        },
+        "B": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/import_generic.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/export-b.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-b.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-b/B-normalized.json"
+              ],
+              "elapsed_ns": 34020917,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-b/B-normalized.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/primary-b/B-report.json"
+              ],
+              "elapsed_ns": 44416792,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 78437709,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        }
+      },
+      "negative": false,
+      "pass": true,
+      "variant": "primary-b"
+    },
+    {
+      "arms": {
+        "A": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<checkout>/evaluations/reuse_comparison/standalone.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/holdout-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-a/A-report.json"
+              ],
+              "elapsed_ns": 33898084,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 33898084,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        },
+        "B": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/import_generic.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/holdout-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-a/B-normalized.json"
+              ],
+              "elapsed_ns": 30787000,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-a/B-normalized.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-a/B-report.json"
+              ],
+              "elapsed_ns": 29254834,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 60041834,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        }
+      },
+      "negative": false,
+      "pass": true,
+      "variant": "holdout-a"
+    },
+    {
+      "arms": {
+        "A": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<checkout>/evaluations/reuse_comparison/standalone.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/holdout-b.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-b.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-b/A-report.json"
+              ],
+              "elapsed_ns": 33809833,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 33809833,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        },
+        "B": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/import_generic.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/holdout-b.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-b.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-b/B-normalized.json"
+              ],
+              "elapsed_ns": 54155042,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-b/B-normalized.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/holdout-b/B-report.json"
+              ],
+              "elapsed_ns": 48321083,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 102476125,
+          "projection": {
+            "clean": {
+              "checks": [
+                "clean",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "duplicate": {
+              "checks": [
+                "clean",
+                "clean",
+                "issue"
+              ],
+              "financial": [
+                "agree",
+                100000,
+                100000,
+                0
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "mismatch": {
+              "checks": [
+                "issue",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "mismatch",
+                100000,
+                70000,
+                30000
+              ],
+              "transaction_outcome": "COMPLETED"
+            },
+            "missing_core": {
+              "checks": [
+                "undetermined",
+                "clean",
+                "clean"
+              ],
+              "financial": [
+                "undetermined",
+                null,
+                null,
+                null
+              ],
+              "transaction_outcome": "COMPLETED"
+            }
+          },
+          "report_exists": true,
+          "succeeded": true
+        }
+      },
+      "negative": false,
+      "pass": true,
+      "variant": "holdout-b"
+    },
+    {
+      "arms": {
+        "A": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<checkout>/evaluations/reuse_comparison/standalone.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/malformed-extra.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/malformed-extra/A-report.json"
+              ],
+              "elapsed_ns": 33609084,
+              "report_exists": false,
+              "returncode": 1,
+              "stderr": "standalone failed: unknown export field\n",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 33609084,
+          "report_exists": false,
+          "succeeded": false
+        },
+        "B": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/import_generic.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/malformed-extra.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/malformed-extra/B-normalized.json"
+              ],
+              "elapsed_ns": 28994791,
+              "report_exists": false,
+              "returncode": 1,
+              "stderr": "import failed: export.records[0]: unexpected fields ['customer_name']; missing fields []\n",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 28994791,
+          "report_exists": false,
+          "succeeded": false
+        }
+      },
+      "negative": true,
+      "pass": true,
+      "variant": "malformed-extra"
+    },
+    {
+      "arms": {
+        "A": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<checkout>/evaluations/reuse_comparison/standalone.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/export-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/contradictory-expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/contradictory/A-report.json"
+              ],
+              "elapsed_ns": 32002791,
+              "report_exists": false,
+              "returncode": 1,
+              "stderr": "standalone failed: clean final_balance: contradictory expectation\n",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 32002791,
+          "report_exists": false,
+          "succeeded": false
+        },
+        "B": {
+          "commands": [
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/import_generic.py",
+                "<checkout>/evaluations/reuse_comparison/fixtures/export-a.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/mapping-a.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/contradictory/B-normalized.json"
+              ],
+              "elapsed_ns": 32927166,
+              "report_exists": true,
+              "returncode": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            {
+              "command": [
+                "python3",
+                "<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py",
+                "evaluations/reuse_comparison/evidence/v1/raw/contradictory/B-normalized.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/contradictory-expectations.json",
+                "<checkout>/evaluations/reuse_comparison/fixtures/alerts.json",
+                "evaluations/reuse_comparison/evidence/v1/raw/contradictory/B-report.json"
+              ],
+              "elapsed_ns": 64929750,
+              "report_exists": false,
+              "returncode": 1,
+              "stderr": "Traceback (most recent call last):\n  File \"<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py\", line 72, in <module>\n    main()\n    ~~~~^^\n  File \"<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py\", line 63, in main\n    report = build(*(read_json(path) for path in\n                     (args.observations, args.expectations, args.alerts)))\n  File \"<toolkit-extraction>/evaluations/provider_toolkit/report_generic.py\", line 10, in build\n    result = score(observations, expectations, alerts)\n  File \"/private<toolkit-extraction>/evaluations/provider_toolkit/scorer.py\", line 181, in score\n    raise InputError(f\"{unit['case_id']} {unit['check']}: expected fixture contradicts observations\")\nmodel.InputError: clean final_balance: expected fixture contradicts observations\n",
+              "stdout": ""
+            }
+          ],
+          "elapsed_ns_total": 97856916,
+          "report_exists": false,
+          "succeeded": false
+        }
+      },
+      "negative": true,
+      "pass": true,
+      "variant": "contradictory"
+    }
+  ]
+}
