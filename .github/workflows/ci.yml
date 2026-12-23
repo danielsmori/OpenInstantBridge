@@ -52,6 +52,9 @@ jobs:
       - name: Run offline provider evaluation tests
         run: python3 -m unittest discover -s evaluations/provider_toolkit -p 'test_*.py'
 
+      - name: Reproduce frozen provider toolkit reuse comparison
+        run: python3 evaluations/reuse_comparison/compare.py --output target/reuse-comparison/ci
+
       - name: Check synthetic cross-channel recovery
         run: |
           python3 -m unittest discover -s evaluations/cross_channel_recovery -p 'test_*.py'

@@ -1,0 +1,796 @@
+{
+  "actual_financial_effect": "See per-case signed bridge-minus-core differences and evidence completeness",
+  "alert_quality": {
+    "all": {
+      "FN": 2,
+      "FP": 0,
+      "TN": 9,
+      "TP": 0,
+      "excluded": 1,
+      "false_positive_rate": {
+        "denominator": 9,
+        "display": "0/9",
+        "numerator": 0,
+        "value": 0.0
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 2,
+        "display": "0/2",
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "duplicate_posting": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "extra_submission": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 3,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 3,
+        "display": "0/3",
+        "numerator": 0,
+        "value": 0.0
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 1,
+        "display": "0/1",
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "final_balance": {
+      "FN": 1,
+      "FP": 0,
+      "TN": 2,
+      "TP": 0,
+      "excluded": 1,
+      "false_positive_rate": {
+        "denominator": 2,
+        "display": "0/2",
+        "numerator": 0,
+        "value": 0.0
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 1,
+        "display": "0/1",
+        "numerator": 0,
+        "value": 0.0
+      }
+    },
+    "missing_posting": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 4,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 4,
+        "display": "0/4",
+        "numerator": 0,
+        "value": 0.0
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    },
+    "unresolved_outcome": {
+      "FN": 0,
+      "FP": 0,
+      "TN": 0,
+      "TP": 0,
+      "excluded": 0,
+      "false_positive_rate": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "precision": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      },
+      "recall": {
+        "denominator": 0,
+        "display": "unavailable",
+        "numerator": 0,
+        "value": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "assessment_units": [
+        {
+          "alert_origin": null,
+          "case_id": "clean",
+          "check": "final_balance",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "account",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "clean",
+          "check": "extra_submission",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "clean",
+          "check": "missing_posting",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        }
+      ],
+      "case_id": "clean",
+      "currency": "USD",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "undetermined",
+      "repetition": 1,
+      "scenario": "synthetic_reuse",
+      "timeline": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "clean.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "clean.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "clean.posting.core.payment",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "clean.submission.rail.payment",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "event_id": "clean.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "assessment_units": [
+        {
+          "alert_origin": null,
+          "case_id": "duplicate",
+          "check": "final_balance",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "account",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "duplicate",
+          "check": "extra_submission",
+          "classification": "FN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "issue",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "issue",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "duplicate",
+          "check": "missing_posting",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        }
+      ],
+      "case_id": "duplicate",
+      "currency": "USD",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 0,
+        "core_minor": 100000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "agree"
+      },
+      "recovery": "undetermined",
+      "repetition": 1,
+      "scenario": "synthetic_reuse",
+      "timeline": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "duplicate.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "duplicate.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "duplicate.posting.core.payment",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 2,
+          "event_id": "duplicate.submission.rail.payment",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "event_id": "duplicate.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "assessment_units": [
+        {
+          "alert_origin": null,
+          "case_id": "mismatch",
+          "check": "final_balance",
+          "classification": "FN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "issue",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "issue",
+          "operation": "account",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "mismatch",
+          "check": "extra_submission",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "mismatch",
+          "check": "missing_posting",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        }
+      ],
+      "case_id": "mismatch",
+      "currency": "USD",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": 100000,
+        "bridge_minus_core_minor": 30000,
+        "core_minor": 70000,
+        "currency": "USD",
+        "missing": [],
+        "verdict": "mismatch"
+      },
+      "recovery": "undetermined",
+      "repetition": 1,
+      "scenario": "synthetic_reuse",
+      "timeline": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "mismatch.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 70000,
+          "complete": true,
+          "event_id": "mismatch.balance.core.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "mismatch.posting.core.payment",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "mismatch.submission.rail.payment",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "event_id": "mismatch.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "transaction_outcome": "COMPLETED"
+    },
+    {
+      "assessment_units": [
+        {
+          "alert_origin": null,
+          "case_id": "missing_core",
+          "check": "final_balance",
+          "classification": "undetermined",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "undetermined",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [
+            "terminal bridge and core balances"
+          ],
+          "observed": "undetermined",
+          "operation": "account",
+          "reason": "expected_evidence_unavailable",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "missing_core",
+          "check": "extra_submission",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        },
+        {
+          "alert_origin": null,
+          "case_id": "missing_core",
+          "check": "missing_posting",
+          "classification": "TN",
+          "delay": {
+            "reason": "no_timely_alert",
+            "unit": null,
+            "value": null
+          },
+          "expected": "clean",
+          "feed_status": "complete",
+          "matched_alert_id": null,
+          "missing": [],
+          "observed": "clean",
+          "operation": "payment",
+          "reason": "complete_feed_no_timely_alert",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "trigger_phase": "terminal",
+          "window_end_phase": "terminal"
+        }
+      ],
+      "case_id": "missing_core",
+      "currency": "USD",
+      "evidence_complete": true,
+      "financial_effect": {
+        "bridge_minor": null,
+        "bridge_minus_core_minor": null,
+        "core_minor": null,
+        "currency": "USD",
+        "missing": [
+          "complete terminal bridge and core balance"
+        ],
+        "verdict": "undetermined"
+      },
+      "recovery": "undetermined",
+      "repetition": 1,
+      "scenario": "synthetic_reuse",
+      "timeline": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "event_id": "missing_core.balance.bridge.account",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "missing_core.posting.core.payment",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "event_id": "missing_core.submission.rail.payment",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "event_id": "missing_core.outcome.bridge.account",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison/fixtures/export-a.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        }
+      ],
+      "transaction_outcome": "COMPLETED"
+    }
+  ],
+  "cause": {
+    "status": "unavailable",
+    "text": "Cause was not established by input observations."
+  },
+  "corrective_action": {
+    "status": "suggested",
+    "text": "Investigate observed differences and repeat the same case with independent terminal records."
+  },
+  "dataset_id": "reuse-synthetic-v1",
+  "duplicate_alerts": [],
+  "expected_financial_effect": "Predeclared per-unit expectations in supplied fixture",
+  "late_alerts": [],
+  "limitations": [
+    "Supplied records must be sanitized and pseudonymous.",
+    "An incomplete alert feed cannot establish a missed alert.",
+    "A final outcome must be visible in the core balance for terminal agreement."
+  ],
+  "repeat_test": "unavailable unless a paired case is supplied",
+  "responsible_party": "unavailable; assign with the institution",
+  "schema": "provider-incident-report-v1",
+  "scope": "Offline analysis of supplied sanitized records; alert origins retained",
+  "severity": {
+    "rationale": "Project triage label based on observed assessment units; institution severity unavailable.",
+    "value": "review_required"
+  },
+  "source_revision": "synthetic-v1",
+  "summary": "4 case(s), 2 independently observed assessment issue(s).",
+  "unmatched_alerts": [],
+  "unresolved_questions": [
+    "Which required records or alert feeds are missing?",
+    "Who owns investigation and correction?",
+    "What independent record proves closure?"
+  ]
+}

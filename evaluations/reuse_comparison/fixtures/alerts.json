@@ -1,0 +1,26 @@
+{
+  "dataset_id": "reuse-synthetic-v1",
+  "feeds": [
+    {
+      "alerts": [],
+      "case_id": "clean",
+      "status": "complete"
+    },
+    {
+      "alerts": [],
+      "case_id": "mismatch",
+      "status": "complete"
+    },
+    {
+      "alerts": [],
+      "case_id": "missing_core",
+      "status": "complete"
+    },
+    {
+      "alerts": [],
+      "case_id": "duplicate",
+      "status": "complete"
+    }
+  ],
+  "schema": "provider-evaluation-v1"
+}
