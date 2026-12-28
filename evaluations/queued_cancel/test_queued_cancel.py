@@ -7,18 +7,18 @@ import unittest
 from pathlib import Path
 
 from evaluate import evaluate
-from run import run, write
+from run import check_scenario_contract, run, write
 from simulate import CASES, simulate
 
 
 class QueuedCancellationTest(unittest.TestCase):
     def test_all_frozen_cases(self):
-        expected = json.loads((Path(__file__).parent / "expected-v3.json").read_text())["cases"]
+        expected = json.loads((Path(__file__).parent / "expected-v4.json").read_text())["cases"]
         for case in CASES:
             with self.subTest(case=case):
                 actual = evaluate(simulate(case))
                 for key, value in expected[case].items():
-                    if key in ("required_observations", "reordered_repeated_restart"):
+                    if key in ("required_observations", "reordered_repeated_restart", "scenario"):
                         continue
                     self.assertEqual(value, actual[key])
 
@@ -41,6 +41,98 @@ class QueuedCancellationTest(unittest.TestCase):
                                        capture_output=True, text=True, check=False)
             self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
         return result
+
+    def scenario_failures(self, trace):
+        expected = json.loads((Path(__file__).parent / "expected-v4.json").read_text())["cases"]
+        case = expected[trace["case_id"]]
+        return check_scenario_contract(trace, case["scenario"], case["reordered_repeated_restart"])
+
+    def test_complete_inquiry_conflicts_with_observed_settlement(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "inquiry").update(
+                queue="cancelled", settlement=False, posting=False)
+        trace = simulate("Q04_original_first")
+        mutate(trace)
+        result = self.assert_offline_fails("Q04_original_first", mutate, "inquiry_observation_conflict")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertEqual(result["balance_minor"], 90000)
+        self.assertFalse(result["evidence_complete"])
+        self.assertIn("provider:inquiry:A:typed_fields_mismatch", self.scenario_failures(trace))
+
+    def test_restart_scenario_requires_cancellation_lifecycle(self):
+        def mutate(trace):
+            trace["streams"]["bank"] = [e for e in trace["streams"]["bank"]
+                if e["kind"] != "cancel_request"]
+            trace["streams"]["provider"] = [e for e in trace["streams"]["provider"]
+                if e["kind"] != "cancel_result"]
+        trace = simulate("Q05_receiver_restart")
+        mutate(trace)
+        result = self.assert_offline_fails("Q05_receiver_restart", mutate)
+        self.assertEqual(result["outcome"], "paid_original")
+        self.assertIn("bank:cancel_request:A:required_count_mismatch", self.scenario_failures(trace))
+
+    def test_blocked_no_approval_scenario_forbids_approval(self):
+        def mutate(trace):
+            trace["streams"]["bank"].append({"event_id": "unexpected-approval", "tick": 7,
+                "order": 50, "instruction_id": "I", "attempt_id": "B", "kind": "approval",
+                "destination": "new", "amount_minor": 10000, "currency": "USD"})
+        trace = simulate("Q07_missing_approval")
+        mutate(trace)
+        result = self.assert_offline_fails("Q07_missing_approval", mutate)
+        self.assertEqual(result["outcome"], "unpaid")
+        self.assertIn("bank:approval:B:forbidden_observation", self.scenario_failures(trace))
+
+    def test_noninteger_order_is_invalid_before_scoring(self):
+        def mutate(trace):
+            for source, kind, value in (("ledger", "hold", "0"), ("bank", "dispatch", "10"),
+                                        ("provider", "submit", "2")):
+                next(e for e in trace["streams"][source] if e["kind"] == kind and
+                     e["attempt_id"] == "B")["order"] = value
+        trace = simulate("Q02_cancel_replace")
+        mutate(trace)
+        self.assertEqual(trace["schema"], "queued-cancel-trace-v1")
+        with self.assertRaisesRegex(ValueError, "invalid event tick or order"):
+            evaluate(trace)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            traces = root / "traces"
+            for case in CASES:
+                write(traces / f"{case}.json", trace if case == trace["case_id"] else simulate(case))
+            completed = subprocess.run([sys.executable, str(Path(__file__).parent / "run.py"),
+                                        "--traces", str(traces), "--output", str(root / "out")],
+                                       capture_output=True, text=True, check=False)
+            self.assertEqual(completed.returncode, 1)
+            self.assertIn("invalid event tick or order", completed.stderr)
+
+    def test_invalid_tick_and_order_domains(self):
+        for field, value in (("tick", True), ("tick", 1.5), ("tick", -1),
+                             ("order", False), ("order", 2.0), ("order", -1),
+                             ("order", None)):
+            trace = simulate("Q02_cancel_replace")
+            next(e for e in trace["streams"]["bank"] if e["kind"] == "dispatch" and
+                 e["attempt_id"] == "B")[field] = value
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(
+                    ValueError, "invalid event tick or order"):
+                evaluate(trace)
+
+    def test_original_first_requires_definitive_rejection_scenario(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "cancel_result")["final"] = False
+        trace = simulate("Q04_original_first")
+        mutate(trace)
+        result = self.assert_offline_fails("Q04_original_first", mutate)
+        self.assertEqual(result["outcome"], "paid_original")
+        self.assertIn("provider:cancel_result:A:typed_fields_mismatch", self.scenario_failures(trace))
+
+    def test_lost_reply_requires_unknown_incomplete_inquiry(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "inquiry").update(
+                complete=True, queue="settled", settlement=True, posting=True)
+        trace = simulate("Q03_cancel_unknown")
+        mutate(trace)
+        result = self.assert_offline_fails("Q03_cancel_unknown", mutate, "inquiry_observation_conflict")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertIn("provider:inquiry:A:typed_fields_mismatch", self.scenario_failures(trace))
 
     def test_early_provider_submission(self):
         def mutate(trace):
@@ -215,12 +307,12 @@ class QueuedCancellationTest(unittest.TestCase):
 
     def test_original_completion_and_cancel_conflict_blocks_replacement(self):
         trace = simulate("Q08_conflict")
-        trace["streams"]["bank"].append({"event_id": "injected.approval", "tick": 11,
+        trace["streams"]["bank"].append({"event_id": "injected.approval", "tick": 11, "order": 0,
             "instruction_id": "I", "attempt_id": "B", "kind": "approval", "destination": "new",
             "amount_minor": 10000, "currency": "USD"})
-        trace["streams"]["bank"].append({"event_id": "injected.dispatch", "tick": 12,
+        trace["streams"]["bank"].append({"event_id": "injected.dispatch", "tick": 12, "order": 1,
             "instruction_id": "I", "attempt_id": "B", "kind": "dispatch", "destination": "new"})
-        trace["streams"]["provider"].append({"event_id": "injected.submit", "tick": 12,
+        trace["streams"]["provider"].append({"event_id": "injected.submit", "tick": 12, "order": 2,
             "instruction_id": "I", "attempt_id": "B", "kind": "submit"})
         result = evaluate(trace)
         self.assertIn("cancel_settlement_conflict", result["findings"])

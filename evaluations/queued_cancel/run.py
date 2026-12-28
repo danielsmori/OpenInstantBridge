@@ -5,9 +5,11 @@ import csv
 import hashlib
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 from evaluate import evaluate
+from ordering import deduplicated_streams, event_before
 from simulate import CASES, simulate
 
 HERE = Path(__file__).resolve().parent
@@ -18,9 +20,65 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
+def exact_typed(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            exact_typed(actual[key], value) for key, value in expected.items())
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            exact_typed(left, right) for left, right in zip(actual, expected))
+    return actual == expected
+
+
+def check_scenario_contract(trace, contract, repeated_restart):
+    """Check frozen scenario obligations independently of the generic scorer."""
+    streams = deduplicated_streams(trace)
+    failures = []
+
+    def observed(spec):
+        return [e for e in streams[spec["source"]]
+                if e["kind"] == spec["kind"] and e["attempt_id"] == spec["attempt"]]
+
+    def label(spec):
+        return f"{spec['source']}:{spec['kind']}:{spec['attempt']}"
+
+    actual_counts = Counter(f"{source}:{event['kind']}:{event['attempt_id']}"
+                            for source, events in streams.items() for event in events)
+    if not exact_typed(dict(actual_counts), contract["dedup_counts"]):
+        failures.append("deduplicated_event_counts_mismatch")
+    for spec in contract["required"]:
+        events = observed(spec)
+        if len(events) != 1:
+            failures.append(f"{label(spec)}:required_count_mismatch")
+            continue
+        details = {key: value for key, value in events[0].items() if key not in
+                   ("event_id", "tick", "order", "instruction_id", "attempt_id", "kind")}
+        if not exact_typed(details, spec["fields"]):
+            failures.append(f"{label(spec)}:typed_fields_mismatch")
+    for spec in contract["forbidden"]:
+        if observed(spec):
+            failures.append(f"{label(spec)}:forbidden_observation")
+    for window in contract["windows"]:
+        first, second = observed(window["after"]), observed(window["before"])
+        if len(first) != 1 or len(second) != 1 or not event_before(first[0], second[0]):
+            failures.append(f"{label(window['after'])}->{label(window['before'])}:invalid_window")
+    if repeated_restart:
+        provider_submits = [e for e in trace["streams"]["provider"]
+                            if e["kind"] == "submit" and e["attempt_id"] == "A"]
+        repeated = len(provider_submits) >= 2 and len({e["event_id"] for e in provider_submits}) == 1
+        reordered = any(any((left["tick"], left["order"]) > (right["tick"], right["order"])
+                            for left, right in zip(events, events[1:]))
+                        for events in trace["streams"].values())
+        if not repeated or not reordered:
+            failures.append("repeated_reordered_restart_evidence_missing")
+    return failures
+
+
 def run(output, traces=None):
     output.mkdir(parents=True, exist_ok=True)
-    expected = json.loads((HERE / "expected-v3.json").read_text())["cases"]
+    expected = json.loads((HERE / "expected-v4.json").read_text())["cases"]
     if set(expected) != set(CASES):
         raise ValueError("expected matrix differs from scenario register")
     if traces is None:
@@ -38,51 +96,13 @@ def run(output, traces=None):
         if trace["case_id"] != path.stem:
             raise ValueError("trace filename and case ID differ")
         result = evaluate(trace)
-        obligations = expected[path.stem]["required_observations"]
-        missing = []
-
-        def observed(spec):
-            return [e for e in trace["streams"][spec["source"]]
-                    if e.get("kind") == spec["kind"] and e.get("attempt_id") == spec["attempt"]]
-
-        def before(first, second):
-            if first.get("tick") != second.get("tick"):
-                return isinstance(first.get("tick"), int) and isinstance(second.get("tick"), int) and \
-                       first["tick"] < second["tick"]
-            return isinstance(first.get("order"), int) and isinstance(second.get("order"), int) and \
-                   first["order"] < second["order"]
-
-        for obligation in obligations:
-            label = f"{obligation['source']}:{obligation['kind']}:{obligation['attempt']}"
-            found = observed(obligation)
-            if len({e["event_id"] for e in found}) != 1:
-                missing.append(f"{label}:missing_or_multiple")
-                continue
-            event = found[0]
-            if any(event.get(field) != value for field, value in obligation.get("equals", {}).items()):
-                missing.append(f"{label}:invalid_fields")
-            if "after" in obligation and (len(observed(obligation["after"])) != 1 or
-                                          not before(observed(obligation["after"])[0], event)):
-                missing.append(f"{label}:invalid_after_order")
-            if "before" in obligation and (len(observed(obligation["before"])) != 1 or
-                                           not before(event, observed(obligation["before"])[0])):
-                missing.append(f"{label}:invalid_before_order")
-        if expected[path.stem]["reordered_repeated_restart"]:
-            provider_submits = [e for e in trace["streams"]["provider"]
-                                if e["kind"] == "submit" and e["attempt_id"] == "A"]
-            repeated = len(provider_submits) >= 2 and len({e["event_id"] for e in provider_submits}) == 1
-            reordered = any(any(left["tick"] > right["tick"] for left, right in zip(events, events[1:]))
-                            for events in trace["streams"].values())
-            restart = next((e for e in trace["streams"]["bank"] if e["kind"] == "restart"), None)
-            receiver = next((e for e in trace["streams"]["provider"] if e["kind"] == "receiver_available"), None)
-            if not repeated or not reordered or restart is None or receiver is None or \
-                    receiver.get("available") is not True or not receiver["tick"] < restart["tick"]:
-                missing.append("reordered_repeated_durable_restart")
+        missing = check_scenario_contract(trace, expected[path.stem]["scenario"],
+                                          expected[path.stem]["reordered_repeated_restart"])
         matched = not missing and all(result[k] == expected[path.stem][k] for k in keys)
         rows.append({**result, "matched": matched,
                      "missing_scenario_observations": missing,
                      "expected": expected[path.stem]})
-    summary = {"schema": "queued-cancel-results-v3", "trace_count": len(rows),
+    summary = {"schema": "queued-cancel-results-v4", "trace_count": len(rows),
                "matched": sum(r["matched"] for r in rows),
                "unsafe_controls_detected": sum(not r["safe"] and r["duplicate"] and
                                                r["unauthorized"] > 0 for r in rows),

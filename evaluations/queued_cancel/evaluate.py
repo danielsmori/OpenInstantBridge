@@ -1,32 +1,22 @@
 """Score observed synthetic records without using a scenario name as an oracle."""
 
+from ordering import deduplicated_streams, event_before
+
 
 def evaluate(trace):
     if trace.get("schema") != "queued-cancel-trace-v1" or trace.get("currency") != "USD":
         raise ValueError("unsupported trace")
-    streams, findings = {}, set()
-    for source in ("bank", "provider", "ledger"):
-        seen = {}
-        for event in trace["streams"][source]:
-            if event.get("instruction_id") != "I" or event.get("attempt_id") not in ("A", "B"):
-                raise ValueError("unknown instruction or attempt")
-            key = event["event_id"]
-            if key in seen and seen[key] != event:
-                raise ValueError("conflicting duplicate event")
-            seen[key] = event
-        streams[source] = list(seen.values())
+    streams, findings = deduplicated_streams(trace), set()
 
     def rows(source, kind, attempt=None):
         return [e for e in streams[source] if e["kind"] == kind and
                 (attempt is None or e["attempt_id"] == attempt)]
 
     def before(first, second):
-        if first["tick"] != second["tick"]:
-            return first["tick"] < second["tick"]
-        if "order" not in first or "order" not in second or first["order"] == second["order"]:
+        if first["tick"] == second["tick"] and first["order"] == second["order"]:
             findings.add("ambiguous_same_tick_order")
             return False
-        return first["order"] < second["order"]
+        return event_before(first, second)
 
     register = rows("bank", "register", "A")
     if len(register) != 1 or any(register[0].get(k) != v for k, v in
@@ -67,6 +57,23 @@ def evaluate(trace):
     if len(complete_inquiries) > 1 and len({(e.get("queue"), e.get("settlement"), e.get("posting"))
                                             for e in complete_inquiries}) > 1:
         findings.add("conflicting_inquiries")
+    for inquiry_event in complete_inquiries:
+        queue = inquiry_event.get("queue")
+        if (queue == "cancelled" and inquiry_event.get("settlement") is False and
+                inquiry_event.get("posting") is False):
+            consistent = (cancelled and before(final_cancel[0], inquiry_event) and
+                          not any(event_before(e, inquiry_event) for e in
+                                  settled["A"] + posted["A"] + debits["A"]))
+        elif (queue == "settled" and inquiry_event.get("settlement") is True and
+              inquiry_event.get("posting") is True):
+            consistent = (not cancelled and len(settled["A"]) == 1 and
+                          len(posted["A"]) == 1 and len(debits["A"]) == 1 and
+                          before(settled["A"][0], inquiry_event) and
+                          before(posted["A"][0], inquiry_event))
+        else:
+            consistent = False
+        if not consistent:
+            findings.add("inquiry_observation_conflict")
     cancel_requests = rows("bank", "cancel_request", "A")
     if queued and ((cancel_requests and not before(queued[0], cancel_requests[0])) or
                    (settled["A"] and not before(queued[0], settled["A"][0]))):
@@ -180,6 +187,7 @@ def evaluate(trace):
     if duplicate:
         outcome = "duplicate"
     elif contradictory or findings.intersection({"conflicting_cancel_results", "conflicting_inquiries",
+                                                 "inquiry_observation_conflict",
                                                  "terminal_outcome_conflict"}) or invalid_financial:
         outcome = "unresolved"
     elif settled["A"]:
@@ -194,7 +202,8 @@ def evaluate(trace):
     else:
         outcome = "unresolved"
     evidence_complete = bool((cancelled or settled["A"]) and not findings.intersection(
-        {"conflicting_cancel_results", "conflicting_inquiries", "cancel_settlement_conflict",
+        {"conflicting_cancel_results", "conflicting_inquiries", "inquiry_observation_conflict",
+         "cancel_settlement_conflict",
          "invalid_cancel_inquiry", "orphan_settlement", "orphan_posting", "orphan_debit",
          "reservation_missing_or_duplicate", "release_without_final_outcome", "nonfinal_rejection",
          "inquiry_after_replacement_dispatch", "rejection_before_submit", "terminal_outcome_conflict",

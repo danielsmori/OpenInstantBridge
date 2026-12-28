@@ -72,8 +72,9 @@ jobs:
         run: |
           python3 -m unittest discover -s evaluations/queued_cancel -p 'test_*.py'
           python3 evaluations/queued_cancel/run.py --output target/queued-cancel/ci
-          python3 evaluations/queued_cancel/run.py --traces evaluations/queued_cancel/evidence/v3/traces --output target/queued-cancel/ci-offline
-          cmp evaluations/queued_cancel/evidence/v3/results.json target/queued-cancel/ci-offline/results.json
+          python3 evaluations/queued_cancel/run.py --traces evaluations/queued_cancel/evidence/v4/traces --output target/queued-cancel/ci-offline
+          cmp evaluations/queued_cancel/evidence/v4/results.json target/queued-cancel/ci-offline/results.json
+          (cd evaluations/queued_cancel/evidence/v4 && sha256sum -c SHA256SUMS)
           (cd evaluations/queued_cancel/evidence/v3 && sha256sum -c SHA256SUMS)
           (cd evaluations/queued_cancel/evidence/v2 && sha256sum -c SHA256SUMS)
           (cd evaluations/queued_cancel/evidence/v1 && sha256sum -c SHA256SUMS)
