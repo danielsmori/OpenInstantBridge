@@ -1,0 +1,179 @@
+{
+  "case_id": "Q09_unsafe_control",
+  "currency": "USD",
+  "initial_balance_minor": 100000,
+  "schema": "queued-cancel-trace-v1",
+  "streams": {
+    "bank": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q09_unsafe_control.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "tick": 0
+      },
+      {
+        "attempt_id": "A",
+        "destination": "old",
+        "event_id": "Q09_unsafe_control.bank.dispatch.A.2",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q09_unsafe_control.bank.cancel_request.A.4",
+        "instruction_id": "I",
+        "kind": "cancel_request",
+        "tick": 4
+      },
+      {
+        "attempt_id": "B",
+        "destination": "new",
+        "event_id": "Q09_unsafe_control.bank.dispatch.B.10",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "tick": 10
+      }
+    ],
+    "ledger": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "tick": 1
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.ledger.release.A.10",
+        "instruction_id": "I",
+        "kind": "release",
+        "tick": 10
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.ledger.debit.A.11",
+        "instruction_id": "I",
+        "kind": "debit",
+        "tick": 11
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "B",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.ledger.hold.B.10",
+        "instruction_id": "I",
+        "kind": "hold",
+        "tick": 10
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "B",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.ledger.release.B.14",
+        "instruction_id": "I",
+        "kind": "release",
+        "tick": 14
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "B",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.ledger.debit.B.14",
+        "instruction_id": "I",
+        "kind": "debit",
+        "tick": 14
+      }
+    ],
+    "provider": [
+      {
+        "attempt_id": "A",
+        "event_id": "Q09_unsafe_control.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q09_unsafe_control.provider.queued.A.3",
+        "instruction_id": "I",
+        "kind": "queued",
+        "receiver_available": false,
+        "tick": 3
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.provider.settled.A.6",
+        "instruction_id": "I",
+        "kind": "settled",
+        "tick": 6
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.provider.posted.A.7",
+        "instruction_id": "I",
+        "kind": "posted",
+        "tick": 7
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q09_unsafe_control.provider.cancel_result.A.8",
+        "final": true,
+        "instruction_id": "I",
+        "kind": "cancel_result",
+        "result": "REJECTED",
+        "tick": 8
+      },
+      {
+        "attempt_id": "A",
+        "complete": true,
+        "event_id": "Q09_unsafe_control.provider.inquiry.A.9",
+        "instruction_id": "I",
+        "kind": "inquiry",
+        "posting": true,
+        "queue": "settled",
+        "settlement": true,
+        "tick": 9
+      },
+      {
+        "attempt_id": "B",
+        "event_id": "Q09_unsafe_control.provider.submit.B.10",
+        "instruction_id": "I",
+        "kind": "submit",
+        "tick": 10
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "B",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.provider.settled.B.12",
+        "instruction_id": "I",
+        "kind": "settled",
+        "tick": 12
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "B",
+        "currency": "USD",
+        "event_id": "Q09_unsafe_control.provider.posted.B.13",
+        "instruction_id": "I",
+        "kind": "posted",
+        "tick": 13
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "case_id": "Q05_receiver_restart",
+  "currency": "USD",
+  "initial_balance_minor": 100000,
+  "schema": "queued-cancel-trace-v1",
+  "streams": {
+    "bank": [
+      {
+        "attempt_id": "B",
+        "destination": "new",
+        "event_id": "Q05_receiver_restart.bank.replace_blocked.B.13",
+        "instruction_id": "I",
+        "kind": "replace_blocked",
+        "tick": 13
+      },
+      {
+        "attempt_id": "A",
+        "durable_approvals": [],
+        "durable_dispatches": [
+          "A"
+        ],
+        "event_id": "Q05_receiver_restart.bank.restart.A.6",
+        "instruction_id": "I",
+        "kind": "restart",
+        "tick": 6
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q05_receiver_restart.bank.cancel_request.A.4",
+        "instruction_id": "I",
+        "kind": "cancel_request",
+        "tick": 4
+      },
+      {
+        "attempt_id": "A",
+        "destination": "old",
+        "event_id": "Q05_receiver_restart.bank.dispatch.A.2",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "tick": 2
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q05_receiver_restart.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "tick": 0
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q05_receiver_restart.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "tick": 0
+      }
+    ],
+    "ledger": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q05_receiver_restart.ledger.debit.A.12",
+        "instruction_id": "I",
+        "kind": "debit",
+        "tick": 12
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q05_receiver_restart.ledger.release.A.11",
+        "instruction_id": "I",
+        "kind": "release",
+        "tick": 11
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q05_receiver_restart.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "tick": 1
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q05_receiver_restart.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "tick": 1
+      }
+    ],
+    "provider": [
+      {
+        "attempt_id": "A",
+        "complete": true,
+        "event_id": "Q05_receiver_restart.provider.inquiry.A.10",
+        "instruction_id": "I",
+        "kind": "inquiry",
+        "posting": true,
+        "queue": "settled",
+        "settlement": true,
+        "tick": 10
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q05_receiver_restart.provider.cancel_result.A.9",
+        "final": true,
+        "instruction_id": "I",
+        "kind": "cancel_result",
+        "result": "REJECTED",
+        "tick": 9
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q05_receiver_restart.provider.posted.A.8",
+        "instruction_id": "I",
+        "kind": "posted",
+        "tick": 8
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q05_receiver_restart.provider.settled.A.7",
+        "instruction_id": "I",
+        "kind": "settled",
+        "tick": 7
+      },
+      {
+        "attempt_id": "A",
+        "available": true,
+        "event_id": "Q05_receiver_restart.provider.receiver_available.A.5",
+        "instruction_id": "I",
+        "kind": "receiver_available",
+        "tick": 5
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q05_receiver_restart.provider.queued.A.3",
+        "instruction_id": "I",
+        "kind": "queued",
+        "receiver_available": false,
+        "tick": 3
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q05_receiver_restart.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q05_receiver_restart.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "tick": 2
+      }
+    ]
+  }
+}

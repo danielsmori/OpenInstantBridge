@@ -1,0 +1,100 @@
+{
+  "case_id": "Q07_missing_approval",
+  "currency": "USD",
+  "initial_balance_minor": 100000,
+  "schema": "queued-cancel-trace-v1",
+  "streams": {
+    "bank": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q07_missing_approval.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "tick": 0
+      },
+      {
+        "attempt_id": "A",
+        "destination": "old",
+        "event_id": "Q07_missing_approval.bank.dispatch.A.2",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q07_missing_approval.bank.cancel_request.A.4",
+        "instruction_id": "I",
+        "kind": "cancel_request",
+        "tick": 4
+      },
+      {
+        "attempt_id": "B",
+        "destination": "new",
+        "event_id": "Q07_missing_approval.bank.replace_blocked.B.8",
+        "instruction_id": "I",
+        "kind": "replace_blocked",
+        "tick": 8
+      }
+    ],
+    "ledger": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q07_missing_approval.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "tick": 1
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q07_missing_approval.ledger.release.A.7",
+        "instruction_id": "I",
+        "kind": "release",
+        "tick": 7
+      }
+    ],
+    "provider": [
+      {
+        "attempt_id": "A",
+        "event_id": "Q07_missing_approval.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q07_missing_approval.provider.queued.A.3",
+        "instruction_id": "I",
+        "kind": "queued",
+        "receiver_available": false,
+        "tick": 3
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q07_missing_approval.provider.cancel_result.A.5",
+        "final": true,
+        "instruction_id": "I",
+        "kind": "cancel_result",
+        "result": "CANCELLED",
+        "tick": 5
+      },
+      {
+        "attempt_id": "A",
+        "complete": true,
+        "event_id": "Q07_missing_approval.provider.inquiry.A.6",
+        "instruction_id": "I",
+        "kind": "inquiry",
+        "posting": false,
+        "queue": "cancelled",
+        "settlement": false,
+        "tick": 6
+      }
+    ]
+  }
+}
