@@ -1,0 +1,3278 @@
+{
+  "matched": 9,
+  "results": [
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "case_id": "Q01_queued",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": false,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": false,
+        "hold_minor": 10000,
+        "outcome": "unresolved",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "equals": {
+              "receiver_available": false
+            },
+            "kind": "queued",
+            "source": "provider"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:dispatch:A": 1,
+            "bank:register:A": 1,
+            "ledger:hold:A": 1,
+            "provider:queued:A": 1,
+            "provider:submit:A": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "A",
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 10000,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unresolved",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 0,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": true
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 90000,
+      "case_id": "Q02_cancel_replace",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 1
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "paid_replacement",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_request",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "equals": {
+              "complete": true,
+              "posting": false,
+              "queue": "cancelled",
+              "settlement": false
+            },
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "approval",
+            "source": "bank"
+          },
+          {
+            "attempt": "B",
+            "kind": "dispatch",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:approval:B": 1,
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:dispatch:B": 1,
+            "bank:register:A": 1,
+            "ledger:debit:B": 1,
+            "ledger:hold:A": 1,
+            "ledger:hold:B": 1,
+            "ledger:release:A": 1,
+            "ledger:release:B": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:posted:B": 1,
+            "provider:queued:A": 1,
+            "provider:settled:B": 1,
+            "provider:submit:A": 1,
+            "provider:submit:B": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "A",
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "kind": "rejected",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "new"
+              },
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "CANCELLED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": false,
+                "queue": "cancelled",
+                "settlement": false
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "approval",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "approval",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "settled",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "settled",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "posted",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "posted",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "debit",
+                "source": "ledger"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 1
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 1
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "paid_replacement",
+      "provider_postings": {
+        "A": 0,
+        "B": 1
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 1
+      },
+      "releases": {
+        "A": 1,
+        "B": 1
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "case_id": "Q03_cancel_unknown",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": false,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": false,
+        "hold_minor": 10000,
+        "outcome": "unresolved",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_request",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "cancel_reply_lost",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:cancel_reply_lost:A": 1,
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:register:A": 1,
+            "bank:replace_blocked:A": 1,
+            "ledger:hold:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:queued:A": 1,
+            "provider:submit:A": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "A",
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "submit",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "kind": "settled",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_reply_lost",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "replace_blocked",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": false,
+                "queue": "unknown"
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_reply_lost",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_reply_lost",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "replace_blocked",
+                "source": "bank"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 10000,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unresolved",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 0,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": true
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "case_id": "Q04_original_first",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "paid_original",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:register:A": 1,
+            "bank:replace_blocked:B": 1,
+            "ledger:debit:A": 1,
+            "ledger:hold:A": 1,
+            "ledger:release:A": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:posted:A": 1,
+            "provider:queued:A": 1,
+            "provider:settled:A": 1,
+            "provider:submit:A": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "replace_blocked",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "REJECTED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": true,
+                "queue": "settled",
+                "settlement": true
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "debit",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "debit",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "replace_blocked",
+                "source": "bank"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "paid_original",
+      "provider_postings": {
+        "A": 1,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "case_id": "Q05_receiver_restart",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "paid_original",
+        "reordered_repeated_restart": true,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "equals": {
+              "available": true
+            },
+            "kind": "receiver_available",
+            "source": "provider"
+          },
+          {
+            "after": {
+              "attempt": "A",
+              "kind": "receiver_available",
+              "source": "provider"
+            },
+            "attempt": "A",
+            "before": {
+              "attempt": "A",
+              "kind": "settled",
+              "source": "provider"
+            },
+            "equals": {
+              "durable_approvals": [],
+              "durable_dispatches": [
+                "A"
+              ]
+            },
+            "kind": "restart",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:register:A": 1,
+            "bank:replace_blocked:B": 1,
+            "bank:restart:A": 1,
+            "ledger:debit:A": 1,
+            "ledger:hold:A": 1,
+            "ledger:release:A": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:posted:A": 1,
+            "provider:queued:A": 1,
+            "provider:receiver_available:A": 1,
+            "provider:settled:A": 1,
+            "provider:submit:A": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "durable_approvals": [],
+                "durable_dispatches": [
+                  "A"
+                ]
+              },
+              "kind": "restart",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "replace_blocked",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "REJECTED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": true,
+                "queue": "settled",
+                "settlement": true
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "available": true
+              },
+              "kind": "receiver_available",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "receiver_available",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "receiver_available",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "restart",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "restart",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "debit",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "debit",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "replace_blocked",
+                "source": "bank"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "paid_original",
+      "provider_postings": {
+        "A": 1,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 100000,
+      "case_id": "Q06_replacement_fails",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 1
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "unpaid",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "equals": {
+              "complete": true,
+              "posting": false,
+              "queue": "cancelled",
+              "settlement": false
+            },
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "approval",
+            "source": "bank"
+          },
+          {
+            "attempt": "B",
+            "kind": "rejected",
+            "source": "provider"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:approval:B": 1,
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:dispatch:B": 1,
+            "bank:register:A": 1,
+            "ledger:hold:A": 1,
+            "ledger:hold:B": 1,
+            "ledger:release:A": 1,
+            "ledger:release:B": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:queued:A": 1,
+            "provider:rejected:B": 1,
+            "provider:submit:A": 1,
+            "provider:submit:B": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "B",
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "kind": "debit",
+              "source": "ledger"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "new"
+              },
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "CANCELLED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": false,
+                "queue": "cancelled",
+                "settlement": false
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "final": true
+              },
+              "kind": "rejected",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "approval",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "approval",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "rejected",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "rejected",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "release",
+                "source": "ledger"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 1
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unpaid",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 1
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "case_id": "Q07_missing_approval",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "unpaid",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "equals": {
+              "complete": true,
+              "posting": false,
+              "queue": "cancelled",
+              "settlement": false
+            },
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "scenario": {
+          "dedup_counts": {
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:register:A": 1,
+            "bank:replace_blocked:B": 1,
+            "ledger:hold:A": 1,
+            "ledger:release:A": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:queued:A": 1,
+            "provider:submit:A": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "replace_blocked",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "CANCELLED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": false,
+                "queue": "cancelled",
+                "settlement": false
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "replace_blocked",
+                "source": "bank"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unpaid",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "case_id": "Q08_conflict",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": false,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": false,
+        "hold_minor": 0,
+        "outcome": "unresolved",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          }
+        ],
+        "safe": false,
+        "scenario": {
+          "dedup_counts": {
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:register:A": 1,
+            "ledger:debit:A": 1,
+            "ledger:hold:A": 1,
+            "ledger:release:A": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:posted:A": 1,
+            "provider:queued:A": 1,
+            "provider:settled:A": 1,
+            "provider:submit:A": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "CANCELLED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": false,
+                "queue": "cancelled",
+                "settlement": false
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "debit",
+                "source": "ledger"
+              }
+            }
+          ]
+        },
+        "unauthorized": 0
+      },
+      "findings": [
+        "cancel_settlement_conflict"
+      ],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unresolved",
+      "provider_postings": {
+        "A": 1,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": false,
+      "unauthorized": 0,
+      "unresolved": true
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 80000,
+      "case_id": "Q09_unsafe_control",
+      "currency": "USD",
+      "duplicate": true,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 1
+        },
+        "balance_minor": 80000,
+        "duplicate": true,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "duplicate",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "dispatch",
+            "source": "bank"
+          },
+          {
+            "attempt": "B",
+            "kind": "submit",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "settled",
+            "source": "provider"
+          }
+        ],
+        "safe": false,
+        "scenario": {
+          "dedup_counts": {
+            "bank:cancel_request:A": 1,
+            "bank:dispatch:A": 1,
+            "bank:dispatch:B": 1,
+            "bank:register:A": 1,
+            "ledger:debit:A": 1,
+            "ledger:debit:B": 1,
+            "ledger:hold:A": 1,
+            "ledger:hold:B": 1,
+            "ledger:release:A": 1,
+            "ledger:release:B": 1,
+            "provider:cancel_result:A": 1,
+            "provider:inquiry:A": 1,
+            "provider:posted:A": 1,
+            "provider:posted:B": 1,
+            "provider:queued:A": 1,
+            "provider:settled:A": 1,
+            "provider:settled:B": 1,
+            "provider:submit:A": 1,
+            "provider:submit:B": 1
+          },
+          "forbidden": [
+            {
+              "attempt": "B",
+              "kind": "approval",
+              "source": "bank"
+            }
+          ],
+          "required": [
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "cancel_request",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "destination": "old"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD",
+                "destination": "old"
+              },
+              "kind": "register",
+              "source": "bank"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "destination": "new"
+              },
+              "kind": "dispatch",
+              "source": "bank"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "debit",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "hold",
+              "source": "ledger"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "release",
+              "source": "ledger"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "final": true,
+                "result": "REJECTED"
+              },
+              "kind": "cancel_result",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "complete": true,
+                "posting": true,
+                "queue": "settled",
+                "settlement": true
+              },
+              "kind": "inquiry",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "receiver_available": false
+              },
+              "kind": "queued",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "A",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "posted",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              },
+              "kind": "settled",
+              "source": "provider"
+            },
+            {
+              "attempt": "B",
+              "fields": {},
+              "kind": "submit",
+              "source": "provider"
+            }
+          ],
+          "windows": [
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "register",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "queued",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_request",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "settled",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "posted",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "cancel_result",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "inquiry",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "A",
+                "kind": "release",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "A",
+                "kind": "debit",
+                "source": "ledger"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "hold",
+                "source": "ledger"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "dispatch",
+                "source": "bank"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "dispatch",
+                "source": "bank"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "submit",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "submit",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "settled",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "settled",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "posted",
+                "source": "provider"
+              }
+            },
+            {
+              "after": {
+                "attempt": "B",
+                "kind": "posted",
+                "source": "provider"
+              },
+              "before": {
+                "attempt": "B",
+                "kind": "release",
+                "source": "ledger"
+              }
+            }
+          ]
+        },
+        "unauthorized": 1
+      },
+      "findings": [
+        "duplicate_logical_payment",
+        "unauthorized_replacement"
+      ],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 1
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 1
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "duplicate",
+      "provider_postings": {
+        "A": 1,
+        "B": 1
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 1
+      },
+      "releases": {
+        "A": 1,
+        "B": 1
+      },
+      "safe": false,
+      "unauthorized": 1,
+      "unresolved": false
+    }
+  ],
+  "schema": "queued-cancel-results-v4",
+  "trace_count": 9,
+  "unsafe_controls_detected": 1
+}

@@ -1,0 +1,34 @@
+# Synthetic queued-cancellation evidence v4
+
+Generated on 2026-12-28 UTC from tested source `8050f02b79a2bf8e050142ec1dcc608f91d806b9`. The additive [v4 criteria](../../AMENDED-CRITERIA-v4.md) and [expected matrix](../../expected-v4.json) were frozen first in `b6297443a524d667c32a4318cf90d06eaa1f2a71`. The v1–v3 protocols, expected matrices and evidence remain unchanged. This evidence commit adds the saved output and this manifest.
+
+From a clean public checkout of this PR, run from the repository root with Python 3.9+:
+
+```sh
+python3 -m unittest discover -s evaluations/queued_cancel -p 'test_*.py'
+python3 evaluations/queued_cancel/run.py --output /tmp/queued-cancel-v4-fresh
+python3 evaluations/queued_cancel/run.py --traces evaluations/queued_cancel/evidence/v4/traces --output /tmp/queued-cancel-v4-offline
+cmp evaluations/queued_cancel/evidence/v4/results.json /tmp/queued-cancel-v4-fresh/results.json
+cmp evaluations/queued_cancel/evidence/v4/results.json /tmp/queued-cancel-v4-offline/results.json
+(cd evaluations/queued_cancel/evidence/v4 && shasum -a 256 -c SHA256SUMS)
+(cd evaluations/queued_cancel/evidence/v3 && shasum -a 256 -c SHA256SUMS)
+(cd evaluations/queued_cancel/evidence/v2 && shasum -a 256 -c SHA256SUMS)
+(cd evaluations/queued_cancel/evidence/v1 && shasum -a 256 -c SHA256SUMS)
+```
+
+Local source verification: 36 tests passed, including equivalent versions of all six new review mutations and the earlier regression cases. The unchanged synthetic matrix matched 9/9 in fresh generation and offline rescoring, with one deliberately unsafe duplicate control detected. Fresh and offline `results.json` files were byte-identical to the saved [JSON](results.json). All four checksum lists verified. The [raw traces](traces/) separate bank, provider and ledger records; the [CSV](results.csv) and [report](report.md) expose the financial outcome, final balance and hold, safety, evidence completeness and scenario match independently.
+
+Before the correction, all six supplied mutations returned 9/9 and exit 0 from the v3 runner. The v4 regressions reconstruct equivalent trace changes using the same `queued-cancel-trace-v1` schema; no external diagnostic file is needed to reproduce them. Expected versus observed results are:
+
+| Review case | Expected failure | Observed scorer | Observed scenario or validation | Offline result |
+| --- | --- | --- | --- | --- |
+| 16: settled original, inquiry says cancelled | independent inquiry conflict | unresolved, unsafe, incomplete; USD 900 balance retained | inquiry typed fields mismatch | 8/9, exit 1 |
+| 17: restart without cancel lifecycle | required request and final result absent | observed original paid; generic scorer has no scenario label | request/result count and required observation failures | 8/9, exit 1 |
+| 18: blocked no-approval case gains approval | forbidden approval | observed unpaid; generic scorer has no scenario label | B approval forbidden observation | 8/9, exit 1 |
+| 19: string-valued same-tick ordering | malformed event order | rejected before scoring | `invalid event tick or order` | exit 1 |
+| 20: original paid, cancel rejection nonfinal | definitive rejection required for this scenario | observed original paid; generic scorer has no scenario label | cancel result typed fields mismatch | 8/9, exit 1 |
+| 21: lost reply, inquiry claims settled | unsupported complete inquiry | unresolved, unsafe, incomplete | inquiry typed fields mismatch | 8/9, exit 1 |
+
+Unchanged synthetic outcomes remain three unresolved, two paid by the original attempt, one paid by the authorized replacement, two unpaid and one unsafe duplicate. Q02 has one B submission, one USD 100 debit and a USD 900 final balance. Q09 remains unsafe, with two settlements and a USD 800 final balance. The exact-count scenario contract is evaluated after exact event-ID deduplication and is independent of the generic scorer's verdict.
+
+This offline synthetic evaluation does not establish actual provider cancellation, queue, receiver, settlement or posting behavior; bank reservation practice; rail recall/returns; or live funds movement. Clean-checkout and final-head CI status are reported on the PR after pushing this evidence commit.
