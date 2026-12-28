@@ -1,0 +1,96 @@
+{
+  "case_id": "Q03_cancel_unknown",
+  "currency": "USD",
+  "initial_balance_minor": 100000,
+  "schema": "queued-cancel-trace-v1",
+  "streams": {
+    "bank": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q03_cancel_unknown.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "order": 0,
+        "tick": 0
+      },
+      {
+        "attempt_id": "A",
+        "destination": "old",
+        "event_id": "Q03_cancel_unknown.bank.dispatch.A.2",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "order": 1,
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q03_cancel_unknown.bank.cancel_request.A.4",
+        "instruction_id": "I",
+        "kind": "cancel_request",
+        "order": 0,
+        "tick": 4
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q03_cancel_unknown.bank.cancel_reply_lost.A.5",
+        "instruction_id": "I",
+        "kind": "cancel_reply_lost",
+        "order": 0,
+        "tick": 5
+      },
+      {
+        "attempt_id": "A",
+        "destination": "new",
+        "event_id": "Q03_cancel_unknown.bank.replace_blocked.A.7",
+        "instruction_id": "I",
+        "kind": "replace_blocked",
+        "order": 0,
+        "tick": 7
+      }
+    ],
+    "ledger": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q03_cancel_unknown.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "order": 0,
+        "tick": 1
+      }
+    ],
+    "provider": [
+      {
+        "attempt_id": "A",
+        "event_id": "Q03_cancel_unknown.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "order": 2,
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q03_cancel_unknown.provider.queued.A.3",
+        "instruction_id": "I",
+        "kind": "queued",
+        "order": 0,
+        "receiver_available": false,
+        "tick": 3
+      },
+      {
+        "attempt_id": "A",
+        "complete": false,
+        "event_id": "Q03_cancel_unknown.provider.inquiry.A.6",
+        "instruction_id": "I",
+        "kind": "inquiry",
+        "order": 0,
+        "queue": "unknown",
+        "tick": 6
+      }
+    ]
+  }
+}
