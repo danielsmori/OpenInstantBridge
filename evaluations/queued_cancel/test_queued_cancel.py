@@ -64,6 +64,12 @@ class QueuedCancellationTest(unittest.TestCase):
                 if e["kind"] not in ("hold", "release")]
         self.assert_offline_fails("Q02_cancel_replace", mutate, "reservation_missing_or_duplicate")
 
+    def test_release_before_terminal_result(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["ledger"] if e["kind"] == "release" and
+                 e["attempt_id"] == "B")["tick"] = 10
+        self.assert_offline_fails("Q02_cancel_replace", mutate, "release_before_terminal_result")
+
     def test_nonfinal_rejection_and_release(self):
         def mutate(trace):
             next(e for e in trace["streams"]["provider"] if e["kind"] == "rejected")["final"] = False

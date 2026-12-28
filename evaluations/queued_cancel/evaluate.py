@@ -129,6 +129,12 @@ def evaluate(trace):
         if r and not (debit or (attempt == "A" and cancelled) or
                       (attempt == "B" and len(rejection) == 1 and rejection[0].get("final") is True)):
             findings.add("release_without_final_outcome")
+        if r:
+            terminal = (final_cancel[0] if attempt == "A" and cancelled else
+                        posting[0] if posting else
+                        rejection[0] if len(rejection) == 1 and rejection[0].get("final") is True else None)
+            if terminal is None or not before(terminal, r[0]):
+                findings.add("release_before_terminal_result")
         if rejection and rejection[0].get("final") is not True:
             findings.add("nonfinal_rejection")
 
