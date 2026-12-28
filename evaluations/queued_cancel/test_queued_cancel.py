@@ -13,7 +13,7 @@ from simulate import CASES, simulate
 
 class QueuedCancellationTest(unittest.TestCase):
     def test_all_frozen_cases(self):
-        expected = json.loads((Path(__file__).parent / "expected-v2.json").read_text())["cases"]
+        expected = json.loads((Path(__file__).parent / "expected-v3.json").read_text())["cases"]
         for case in CASES:
             with self.subTest(case=case):
                 actual = evaluate(simulate(case))
@@ -69,6 +69,98 @@ class QueuedCancellationTest(unittest.TestCase):
             next(e for e in trace["streams"]["ledger"] if e["kind"] == "release" and
                  e["attempt_id"] == "B")["tick"] = 10
         self.assert_offline_fails("Q02_cancel_replace", mutate, "release_before_terminal_result")
+
+    def test_inquiry_after_replacement_dispatch_same_tick(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["bank"] if e["kind"] == "dispatch" and
+                 e["attempt_id"] == "B")["order"] = 10
+            inquiry = next(e for e in trace["streams"]["provider"] if e["kind"] == "inquiry")
+            inquiry.update(tick=9, order=15)
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "submit" and
+                 e["attempt_id"] == "B")["order"] = 20
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "inquiry_after_replacement_dispatch")
+        self.assertEqual(result["unauthorized"], 1)
+        self.assertFalse(result["evidence_complete"])
+
+    def test_ambiguous_same_tick_inquiry_and_dispatch(self):
+        def mutate(trace):
+            inquiry = next(e for e in trace["streams"]["provider"] if e["kind"] == "inquiry")
+            inquiry.update(tick=9, order=1)
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "ambiguous_same_tick_order")
+        self.assertEqual(result["unauthorized"], 1)
+
+    def test_rejection_before_provider_submit(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "rejected")["tick"] = 1
+        result = self.assert_offline_fails("Q06_replacement_fails", mutate, "rejection_before_submit")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertFalse(result["evidence_complete"])
+
+    def test_rejection_and_settlement_same_attempt(self):
+        def mutate(trace):
+            trace["streams"]["provider"].append({"event_id": "extra-final-rejection", "tick": 10,
+                "order": 2, "instruction_id": "I", "attempt_id": "B", "kind": "rejected", "final": True})
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "terminal_outcome_conflict")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertEqual(result["provider_settlements"]["B"], 1)
+        self.assertEqual(result["balance_minor"], 90000)
+        self.assertFalse(result["evidence_complete"])
+
+    def test_restart_after_original_completion(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["bank"] if e["kind"] == "restart")["tick"] = 30
+        result = self.assert_offline_fails("Q05_receiver_restart", mutate, "restart_after_terminal")
+        self.assertEqual(result["outcome"], "paid_original")
+
+    def test_receiver_transition_after_settlement(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "receiver_available")["tick"] = 30
+        result = self.assert_offline_fails("Q05_receiver_restart", mutate, "invalid_receiver_transition")
+        self.assertFalse(result["evidence_complete"])
+
+    def test_incomplete_inquiry_with_safe_block(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "inquiry")["complete"] = False
+        result = self.assert_offline_fails("Q07_missing_approval", mutate, "invalid_cancel_inquiry")
+        self.assertTrue(result["safe"])
+        self.assertFalse(result["evidence_complete"])
+
+    def test_missing_inquiry_with_safe_block(self):
+        def mutate(trace):
+            trace["streams"]["provider"] = [e for e in trace["streams"]["provider"]
+                if e["kind"] != "inquiry"]
+        result = self.assert_offline_fails("Q07_missing_approval", mutate, "invalid_cancel_inquiry")
+        self.assertTrue(result["safe"])
+        self.assertFalse(result["evidence_complete"])
+
+    def test_original_release_missing_after_cancellation(self):
+        def mutate(trace):
+            trace["streams"]["ledger"] = [e for e in trace["streams"]["ledger"]
+                if not (e["kind"] == "release" and e["attempt_id"] == "A")]
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "terminal_release_missing")
+        self.assertEqual(result["hold_minor"], 10000)
+        self.assertFalse(result["evidence_complete"])
+
+    def test_queued_receiver_must_be_unavailable(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "queued")["receiver_available"] = True
+        result = self.assert_offline_fails("Q01_queued", mutate, "invalid_initial_queue")
+        self.assertFalse(result["safe"])
+
+    def test_queue_observation_before_cancel_request(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "queued")["tick"] = 8
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "invalid_queue_chronology")
+        self.assertFalse(result["evidence_complete"])
+
+    def test_replacement_release_missing_after_rejection(self):
+        def mutate(trace):
+            trace["streams"]["ledger"] = [e for e in trace["streams"]["ledger"]
+                if not (e["kind"] == "release" and e["attempt_id"] == "B")]
+        result = self.assert_offline_fails("Q06_replacement_fails", mutate, "terminal_release_missing")
+        self.assertEqual(result["hold_minor"], 10000)
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertFalse(result["evidence_complete"])
 
     def test_nonfinal_rejection_and_release(self):
         def mutate(trace):

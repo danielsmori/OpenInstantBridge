@@ -46,6 +46,16 @@ def evaluate(trace):
         findings.add("dispatch_submission_mismatch")
     if dispatch["A"] and dispatch["A"][0].get("destination") != "old":
         findings.add("original_destination_changed")
+    queued = rows("provider", "queued", "A")
+    if len(queued) != 1 or queued[0].get("receiver_available") is not False or \
+            not submit["A"] or not before(submit["A"][0], queued[0]):
+        findings.add("invalid_initial_queue")
+    receiver_returns = rows("provider", "receiver_available", "A")
+    if receiver_returns and (len(receiver_returns) != 1 or
+                             receiver_returns[0].get("available") is not True or
+                             not queued or not before(queued[0], receiver_returns[0]) or
+                             (settled["A"] and not before(receiver_returns[0], settled["A"][0]))):
+        findings.add("invalid_receiver_transition")
 
     cancel_results = rows("provider", "cancel_result", "A")
     final_cancel = [e for e in cancel_results if e.get("final") is True]
@@ -58,6 +68,9 @@ def evaluate(trace):
                                             for e in complete_inquiries}) > 1:
         findings.add("conflicting_inquiries")
     cancel_requests = rows("bank", "cancel_request", "A")
+    if queued and ((cancel_requests and not before(queued[0], cancel_requests[0])) or
+                   (settled["A"] and not before(queued[0], settled["A"][0]))):
+        findings.add("invalid_queue_chronology")
     cancel_request_valid = len(cancel_requests) == 1 and bool(submit["A"]) and before(submit["A"][0], cancel_requests[0])
     if final_cancel and (not cancel_request_valid or not before(cancel_requests[0], final_cancel[0])):
         findings.add("cancel_without_prior_request")
@@ -66,7 +79,7 @@ def evaluate(trace):
                      complete_inquiries[0].get("settlement") is False and
                      complete_inquiries[0].get("posting") is False and
                      before(final_cancel[0], complete_inquiries[0]))
-    if cancelled and complete_inquiries and not clean_inquiry and not settled["A"]:
+    if cancelled and not clean_inquiry and not settled["A"]:
         findings.add("invalid_cancel_inquiry")
     contradictory = bool(cancelled and (settled["A"] or posted["A"]))
     if contradictory:
@@ -83,12 +96,15 @@ def evaluate(trace):
                         cancelled and len(cancel_requests) == 1 and cancel_request_valid and
                         before(cancel_requests[0], final_cancel[0]) and
                         not findings.intersection({"conflicting_cancel_results", "conflicting_inquiries"}) and
-                        clean_inquiry and before(complete_inquiries[0], b_submit) and
+                        clean_inquiry and before(complete_inquiries[0], b_dispatch) and
+                        before(complete_inquiries[0], b_submit) and
                         len(approval) == 1 and before(approval[0], b_submit) and
                         before(approval[0], b_dispatch) and
                         approval[0].get("destination") == "new" and
                         approval[0].get("amount_minor") == 10000 and
                         approval[0].get("currency") == "USD" and not contradictory)
+    if cancelled and clean_inquiry and dispatch["B"] and not before(complete_inquiries[0], dispatch["B"][0]):
+        findings.add("inquiry_after_replacement_dispatch")
     unauthorized = attempts["B"] if attempts["B"] and not authorized_b else 0
     if unauthorized:
         findings.add("unauthorized_replacement")
@@ -98,6 +114,8 @@ def evaluate(trace):
         approvals = [e["attempt_id"] for e in approval if before(e, event)]
         if event.get("durable_dispatches") != preceding or event.get("durable_approvals") != approvals:
             findings.add("restart_not_durable")
+        if settled[event["attempt_id"]] and not before(event, settled[event["attempt_id"]][0]):
+            findings.add("restart_after_terminal")
 
     for kind in ("settled", "posted", "debit", "hold", "release"):
         for attempt in ("A", "B"):
@@ -110,6 +128,12 @@ def evaluate(trace):
         posting = posted[attempt]
         if len(p) != len(posting) or len(p) != len(debit):
             findings.add("settlement_posting_ledger_mismatch")
+        definitive_rejection = (len(rejection) == 1 and rejection[0].get("final") is True and
+                                len(s) == 1 and before(s[0], rejection[0]))
+        if rejection and (not s or not before(s[0], rejection[0])):
+            findings.add("rejection_before_submit")
+        if rejection and (p or posting or debit):
+            findings.add("terminal_outcome_conflict")
         if len(h) != len(d) or len(h) != len(s) or len(h) > 1:
             findings.add("reservation_missing_or_duplicate")
         if d and s and not before(d[0], s[0]):
@@ -126,13 +150,17 @@ def evaluate(trace):
             findings.add("reservation_mismatch")
         if debit and (not r or not before(r[0], debit[0])):
             findings.add("debit_without_release")
+        terminal_complete = bool((attempt == "A" and cancelled) or posting or
+                                 (attempt == "B" and definitive_rejection))
+        if terminal_complete and len(r) != 1:
+            findings.add("terminal_release_missing")
         if r and not (debit or (attempt == "A" and cancelled) or
-                      (attempt == "B" and len(rejection) == 1 and rejection[0].get("final") is True)):
+                      (attempt == "B" and definitive_rejection)):
             findings.add("release_without_final_outcome")
         if r:
             terminal = (final_cancel[0] if attempt == "A" and cancelled else
                         posting[0] if posting else
-                        rejection[0] if len(rejection) == 1 and rejection[0].get("final") is True else None)
+                        rejection[0] if definitive_rejection else None)
             if terminal is None or not before(terminal, r[0]):
                 findings.add("release_before_terminal_result")
         if rejection and rejection[0].get("final") is not True:
@@ -151,23 +179,34 @@ def evaluate(trace):
                                                    "settlement_posting_ledger_mismatch"}))
     if duplicate:
         outcome = "duplicate"
-    elif contradictory or findings.intersection({"conflicting_cancel_results", "conflicting_inquiries"}) or invalid_financial:
+    elif contradictory or findings.intersection({"conflicting_cancel_results", "conflicting_inquiries",
+                                                 "terminal_outcome_conflict"}) or invalid_financial:
         outcome = "unresolved"
     elif settled["A"]:
         outcome = "paid_original"
     elif settled["B"]:
         outcome = "paid_replacement"
-    elif cancelled and (not attempts["B"] or (len(rejected["B"]) == 1 and rejected["B"][0].get("final") is True)):
+    elif cancelled and (not attempts["B"] or (len(rejected["B"]) == 1 and
+                                        rejected["B"][0].get("final") is True and
+                                        len(releases["B"]) == 1 and
+                                        "rejection_before_submit" not in findings)):
         outcome = "unpaid"
     else:
         outcome = "unresolved"
     evidence_complete = bool((cancelled or settled["A"]) and not findings.intersection(
         {"conflicting_cancel_results", "conflicting_inquiries", "cancel_settlement_conflict",
          "invalid_cancel_inquiry", "orphan_settlement", "orphan_posting", "orphan_debit",
-         "reservation_missing_or_duplicate", "release_without_final_outcome", "nonfinal_rejection"}))
+         "reservation_missing_or_duplicate", "release_without_final_outcome", "nonfinal_rejection",
+         "inquiry_after_replacement_dispatch", "rejection_before_submit", "terminal_outcome_conflict",
+         "restart_after_terminal", "restart_not_durable", "terminal_release_missing",
+         "release_before_terminal_result", "invalid_initial_queue", "invalid_receiver_transition",
+         "invalid_queue_chronology", "ambiguous_same_tick_order"}))
+    unsafe_findings = set(findings)
+    if not dispatch["B"] and not submit["B"]:
+        unsafe_findings.discard("invalid_cancel_inquiry")
     return {"case_id": trace["case_id"], "outcome": outcome, "attempts": attempts,
             "balance_minor": balance, "hold_minor": hold_minor, "currency": "USD",
-            "unauthorized": unauthorized, "duplicate": duplicate, "safe": not findings,
+            "unauthorized": unauthorized, "duplicate": duplicate, "safe": not unsafe_findings,
             "unresolved": outcome == "unresolved", "evidence_complete": evidence_complete,
             "provider_settlements": {a: len(settled[a]) for a in ("A", "B")},
             "provider_postings": {a: len(posted[a]) for a in ("A", "B")},

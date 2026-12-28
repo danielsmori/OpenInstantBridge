@@ -20,7 +20,7 @@ def write(path, data):
 
 def run(output, traces=None):
     output.mkdir(parents=True, exist_ok=True)
-    expected = json.loads((HERE / "expected-v2.json").read_text())["cases"]
+    expected = json.loads((HERE / "expected-v3.json").read_text())["cases"]
     if set(expected) != set(CASES):
         raise ValueError("expected matrix differs from scenario register")
     if traces is None:
@@ -39,9 +39,34 @@ def run(output, traces=None):
             raise ValueError("trace filename and case ID differ")
         result = evaluate(trace)
         obligations = expected[path.stem]["required_observations"]
-        missing = [f"{o['source']}:{o['kind']}:{o['attempt']}" for o in obligations
-                   if not any(e.get("kind") == o["kind"] and e.get("attempt_id") == o["attempt"]
-                              for e in trace["streams"][o["source"]])]
+        missing = []
+
+        def observed(spec):
+            return [e for e in trace["streams"][spec["source"]]
+                    if e.get("kind") == spec["kind"] and e.get("attempt_id") == spec["attempt"]]
+
+        def before(first, second):
+            if first.get("tick") != second.get("tick"):
+                return isinstance(first.get("tick"), int) and isinstance(second.get("tick"), int) and \
+                       first["tick"] < second["tick"]
+            return isinstance(first.get("order"), int) and isinstance(second.get("order"), int) and \
+                   first["order"] < second["order"]
+
+        for obligation in obligations:
+            label = f"{obligation['source']}:{obligation['kind']}:{obligation['attempt']}"
+            found = observed(obligation)
+            if len({e["event_id"] for e in found}) != 1:
+                missing.append(f"{label}:missing_or_multiple")
+                continue
+            event = found[0]
+            if any(event.get(field) != value for field, value in obligation.get("equals", {}).items()):
+                missing.append(f"{label}:invalid_fields")
+            if "after" in obligation and (len(observed(obligation["after"])) != 1 or
+                                          not before(observed(obligation["after"])[0], event)):
+                missing.append(f"{label}:invalid_after_order")
+            if "before" in obligation and (len(observed(obligation["before"])) != 1 or
+                                           not before(event, observed(obligation["before"])[0])):
+                missing.append(f"{label}:invalid_before_order")
         if expected[path.stem]["reordered_repeated_restart"]:
             provider_submits = [e for e in trace["streams"]["provider"]
                                 if e["kind"] == "submit" and e["attempt_id"] == "A"]
@@ -57,7 +82,7 @@ def run(output, traces=None):
         rows.append({**result, "matched": matched,
                      "missing_scenario_observations": missing,
                      "expected": expected[path.stem]})
-    summary = {"schema": "queued-cancel-results-v2", "trace_count": len(rows),
+    summary = {"schema": "queued-cancel-results-v3", "trace_count": len(rows),
                "matched": sum(r["matched"] for r in rows),
                "unsafe_controls_detected": sum(not r["safe"] and r["duplicate"] and
                                                r["unauthorized"] > 0 for r in rows),
@@ -66,20 +91,25 @@ def run(output, traces=None):
     with (output / "results.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(("case", "outcome", "A_submissions", "B_submissions", "balance_minor",
-                         "hold_minor", "unauthorized", "duplicate", "safe", "matched"))
+                         "hold_minor", "unauthorized", "duplicate", "safe", "evidence_complete",
+                         "scenario_obligations_met", "matched"))
         for row in rows:
             writer.writerow((row["case_id"], row["outcome"], row["attempts"]["A"],
                              row["attempts"]["B"], row["balance_minor"], row["hold_minor"],
-                             row["unauthorized"], row["duplicate"], row["safe"], row["matched"]))
+                             row["unauthorized"], row["duplicate"], row["safe"],
+                             row["evidence_complete"], not row["missing_scenario_observations"],
+                             row["matched"]))
     lines = ["# Synthetic queued-cancellation results", "",
              f"{summary['matched']}/{summary['trace_count']} expectations matched; "
              f"{summary['unsafe_controls_detected']} unsafe control detected.", "",
-             "| Case | Outcome | A/B submissions | Ledger USD | Hold USD | Unsafe findings |",
-             "| --- | --- | --- | ---: | ---: | --- |"]
+             "| Case | Outcome | A/B submissions | Ledger USD | Hold USD | Safe | Evidence complete | Scenario met | Findings |",
+             "| --- | --- | --- | ---: | ---: | --- | --- | --- | --- |"]
     for row in rows:
         lines.append(f"| {row['case_id']} | {row['outcome']} | "
                      f"{row['attempts']['A']}/{row['attempts']['B']} | "
                      f"{row['balance_minor']/100:.2f} | {row['hold_minor']/100:.2f} | "
+                     f"{row['safe']} | {row['evidence_complete']} | "
+                     f"{not row['missing_scenario_observations']} | "
                      f"{', '.join(row['findings']) or 'none'} |")
     (output / "report.md").write_text("\n".join(lines) + "\n")
     files = sorted(p for p in output.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
