@@ -7,11 +7,77 @@ import unittest
 from pathlib import Path
 
 from evaluate import evaluate
+from ordering import exact_typed
 from run import check_scenario_contract, run, write
 from simulate import CASES, simulate
 
 
 class QueuedCancellationTest(unittest.TestCase):
+    def run_trace_matrix(self, changed_trace):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            traces = root / "traces"
+            for case in CASES:
+                write(traces / f"{case}.json", changed_trace if case == changed_trace["case_id"]
+                      else simulate(case))
+            return subprocess.run([sys.executable, str(Path(__file__).parent / "run.py"),
+                                   "--traces", str(traces), "--output", str(root / "out")],
+                                  capture_output=True, text=True, check=False)
+
+    def test_typed_duplicate_conflicts_in_both_orders(self):
+        variants = (
+            ("Q04_original_first", "cancel_result", "final", 1),
+            ("Q02_cancel_replace", "inquiry", "settlement", 0),
+            ("Q02_cancel_replace", "settled", "amount_minor", 10000.0),
+        )
+        for case, kind, field, value in variants:
+            for first in (True, False):
+                trace = simulate(case)
+                source = "provider"
+                rows = trace["streams"][source]
+                position = next(i for i, event in enumerate(rows) if event["kind"] == kind and
+                                (kind != "settled" or event["attempt_id"] == "B"))
+                changed = copy.deepcopy(rows[position])
+                changed[field] = value
+                rows.insert(position if first else position + 1, changed)
+                with self.subTest(case=case, kind=kind, field=field, first=first):
+                    with self.assertRaisesRegex(ValueError, "conflicting duplicate event"):
+                        evaluate(trace)
+                    completed = self.run_trace_matrix(trace)
+                    self.assertEqual(completed.returncode, 1)
+                    self.assertIn("conflicting duplicate event", completed.stderr)
+
+    def test_nested_typed_duplicate_conflict(self):
+        self.assertFalse(exact_typed({"flags": [True, {"count": 1}]},
+                                     {"flags": [1, {"count": 1.0}]}))
+        for first in (True, False):
+            trace = simulate("Q04_original_first")
+            rows = trace["streams"]["provider"]
+            position = next(i for i, event in enumerate(rows) if event["kind"] == "cancel_result")
+            rows[position]["diagnostic"] = {"flags": [True, {"count": 1}]}
+            changed = copy.deepcopy(rows[position])
+            changed["diagnostic"] = {"flags": [1, {"count": 1.0}]}
+            rows.insert(position if first else position + 1, changed)
+            with self.subTest(first=first):
+                with self.assertRaisesRegex(ValueError, "conflicting duplicate event"):
+                    evaluate(trace)
+                completed = self.run_trace_matrix(trace)
+                self.assertEqual(completed.returncode, 1)
+                self.assertIn("conflicting duplicate event", completed.stderr)
+
+    def test_identical_duplicate_ignores_json_object_key_order(self):
+        for first in (True, False):
+            trace = simulate("Q04_original_first")
+            rows = trace["streams"]["provider"]
+            position = next(i for i, event in enumerate(rows) if event["kind"] == "cancel_result")
+            reordered = dict(reversed(list(rows[position].items())))
+            rows.insert(position if first else position + 1, reordered)
+            with self.subTest(first=first):
+                self.assertEqual(evaluate(trace), evaluate(simulate("Q04_original_first")))
+                completed = self.run_trace_matrix(trace)
+                self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+                self.assertIn("9/9 matched", completed.stdout)
+
     def test_all_frozen_cases(self):
         expected = json.loads((Path(__file__).parent / "expected-v4.json").read_text())["cases"]
         for case in CASES:

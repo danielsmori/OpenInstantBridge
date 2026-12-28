@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from evaluate import evaluate
-from ordering import deduplicated_streams, event_before
+from ordering import deduplicated_streams, event_before, exact_typed
 from simulate import CASES, simulate
 
 HERE = Path(__file__).resolve().parent
@@ -18,18 +18,6 @@ HERE = Path(__file__).resolve().parent
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
-
-
-def exact_typed(actual, expected):
-    if type(actual) is not type(expected):
-        return False
-    if isinstance(expected, dict):
-        return actual.keys() == expected.keys() and all(
-            exact_typed(actual[key], value) for key, value in expected.items())
-    if isinstance(expected, list):
-        return len(actual) == len(expected) and all(
-            exact_typed(left, right) for left, right in zip(actual, expected))
-    return actual == expected
 
 
 def check_scenario_contract(trace, contract, repeated_restart):
