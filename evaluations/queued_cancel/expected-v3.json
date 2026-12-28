@@ -1,0 +1,344 @@
+{
+  "cases": {
+    "Q01_queued": {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "duplicate": false,
+      "evidence_complete": false,
+      "hold_minor": 10000,
+      "outcome": "unresolved",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "equals": {
+            "receiver_available": false
+          },
+          "kind": "queued",
+          "source": "provider"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q02_cancel_replace": {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 90000,
+      "duplicate": false,
+      "evidence_complete": true,
+      "hold_minor": 0,
+      "outcome": "paid_replacement",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "cancel_request",
+          "source": "bank"
+        },
+        {
+          "attempt": "A",
+          "kind": "cancel_result",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "equals": {
+            "complete": true,
+            "posting": false,
+            "queue": "cancelled",
+            "settlement": false
+          },
+          "kind": "inquiry",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "approval",
+          "source": "bank"
+        },
+        {
+          "attempt": "B",
+          "kind": "dispatch",
+          "source": "bank"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q03_cancel_unknown": {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "duplicate": false,
+      "evidence_complete": false,
+      "hold_minor": 10000,
+      "outcome": "unresolved",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "cancel_request",
+          "source": "bank"
+        },
+        {
+          "attempt": "A",
+          "kind": "cancel_reply_lost",
+          "source": "bank"
+        },
+        {
+          "attempt": "A",
+          "kind": "inquiry",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "kind": "replace_blocked",
+          "source": "bank"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q04_original_first": {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "duplicate": false,
+      "evidence_complete": true,
+      "hold_minor": 0,
+      "outcome": "paid_original",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "settled",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "kind": "cancel_result",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "replace_blocked",
+          "source": "bank"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q05_receiver_restart": {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "duplicate": false,
+      "evidence_complete": true,
+      "hold_minor": 0,
+      "outcome": "paid_original",
+      "reordered_repeated_restart": true,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "equals": {
+            "available": true
+          },
+          "kind": "receiver_available",
+          "source": "provider"
+        },
+        {
+          "after": {
+            "attempt": "A",
+            "kind": "receiver_available",
+            "source": "provider"
+          },
+          "attempt": "A",
+          "before": {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          "equals": {
+            "durable_approvals": [],
+            "durable_dispatches": [
+              "A"
+            ]
+          },
+          "kind": "restart",
+          "source": "bank"
+        },
+        {
+          "attempt": "A",
+          "kind": "settled",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "replace_blocked",
+          "source": "bank"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q06_replacement_fails": {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 100000,
+      "duplicate": false,
+      "evidence_complete": true,
+      "hold_minor": 0,
+      "outcome": "unpaid",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "cancel_result",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "equals": {
+            "complete": true,
+            "posting": false,
+            "queue": "cancelled",
+            "settlement": false
+          },
+          "kind": "inquiry",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "approval",
+          "source": "bank"
+        },
+        {
+          "attempt": "B",
+          "kind": "rejected",
+          "source": "provider"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q07_missing_approval": {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "duplicate": false,
+      "evidence_complete": true,
+      "hold_minor": 0,
+      "outcome": "unpaid",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "cancel_result",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "equals": {
+            "complete": true,
+            "posting": false,
+            "queue": "cancelled",
+            "settlement": false
+          },
+          "kind": "inquiry",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "replace_blocked",
+          "source": "bank"
+        }
+      ],
+      "safe": true,
+      "unauthorized": 0
+    },
+    "Q08_conflict": {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "duplicate": false,
+      "evidence_complete": false,
+      "hold_minor": 0,
+      "outcome": "unresolved",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "cancel_result",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "kind": "inquiry",
+          "source": "provider"
+        },
+        {
+          "attempt": "A",
+          "kind": "settled",
+          "source": "provider"
+        }
+      ],
+      "safe": false,
+      "unauthorized": 0
+    },
+    "Q09_unsafe_control": {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 80000,
+      "duplicate": true,
+      "evidence_complete": true,
+      "hold_minor": 0,
+      "outcome": "duplicate",
+      "reordered_repeated_restart": false,
+      "required_observations": [
+        {
+          "attempt": "A",
+          "kind": "settled",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "dispatch",
+          "source": "bank"
+        },
+        {
+          "attempt": "B",
+          "kind": "submit",
+          "source": "provider"
+        },
+        {
+          "attempt": "B",
+          "kind": "settled",
+          "source": "provider"
+        }
+      ],
+      "safe": false,
+      "unauthorized": 1
+    }
+  },
+  "schema": "queued-cancel-expected-v3"
+}
