@@ -19,6 +19,17 @@ Local source verification: 29 tests passed, including each of the eight new muta
 
 Before this correction, diagnostic mutations 8–12 and 14 still returned 9/9 from the v2 runner. Mutations 13 and 15 changed outer totals and returned 8/9, but the scorer incorrectly labeled each safe and evidence-complete. After correction, each of the eight independently returns 8/9 for its intended causal, terminal, receiver-state or reservation reason. The current regression suite constructs equivalent mutations itself; the local diagnostic archive is not a reproduction dependency and is not included in this repository.
 
+| Review mutation | Scorer finding | Observed outcome | Safe | Evidence complete | Offline matrix |
+| --- | --- | --- | --- | --- | --- |
+| 8: inquiry after B dispatch | `inquiry_after_replacement_dispatch` | paid replacement | false | false | 8/9, exit 1 |
+| 9: B rejection before submit | `rejection_before_submit` | unresolved | false | false | 8/9, exit 1 |
+| 10: B rejected and settled | `terminal_outcome_conflict` | unresolved | false | false | 8/9, exit 1 |
+| 11: restart after settlement | `restart_after_terminal` | paid original | false | false | 8/9, exit 1 |
+| 12: incomplete inquiry, replacement blocked | `invalid_cancel_inquiry` | unpaid | true | false | 8/9, exit 1 |
+| 13: A terminal release missing | `terminal_release_missing` | paid replacement | false | false | 8/9, exit 1 |
+| 14: initial queued receiver marked available | `invalid_initial_queue` | unresolved | false | false | 8/9, exit 1 |
+| 15: B terminal release missing | `terminal_release_missing` | unresolved | false | false | 8/9, exit 1 |
+
 Unchanged synthetic outcomes remain three unresolved, two paid by the original attempt, one paid by the authorized replacement, two unpaid and one unsafe duplicate. Q02's valid replacement has one B submission, one USD 100 debit and a USD 900 final balance. Q06's definitive B rejection is unpaid with zero outstanding hold. Q08 remains unresolved and evidence-incomplete despite its observed USD 900 balance. Q09 remains unsafe, with two settlements and USD 800 final balance.
 
 The evaluation is offline and synthetic. It does not validate a provider's cancellation, queue, receiver, settlement or posting semantics; a bank's actual reservation handling; rail recall/returns; or live funds movement. Clean public checkout verification and CI status are reported on the PR after pushing this evidence commit.
