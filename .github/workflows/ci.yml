@@ -72,9 +72,10 @@ jobs:
         run: |
           python3 -m unittest discover -s evaluations/queued_cancel -p 'test_*.py'
           python3 evaluations/queued_cancel/run.py --output target/queued-cancel/ci
-          python3 evaluations/queued_cancel/run.py --traces evaluations/queued_cancel/evidence/v1/traces --output target/queued-cancel/ci-offline
-          cmp evaluations/queued_cancel/evidence/v1/results.json target/queued-cancel/ci-offline/results.json
-          cd evaluations/queued_cancel/evidence/v1 && sha256sum -c SHA256SUMS
+          python3 evaluations/queued_cancel/run.py --traces evaluations/queued_cancel/evidence/v2/traces --output target/queued-cancel/ci-offline
+          cmp evaluations/queued_cancel/evidence/v2/results.json target/queued-cancel/ci-offline/results.json
+          (cd evaluations/queued_cancel/evidence/v2 && sha256sum -c SHA256SUMS)
+          (cd evaluations/queued_cancel/evidence/v1 && sha256sum -c SHA256SUMS)
 
       - name: Check S02 comparison and smoke run
         run: |

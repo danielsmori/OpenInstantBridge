@@ -11,8 +11,11 @@ def simulate(name):
     streams = {key: [] for key in ("bank", "provider", "ledger")}
 
     def add(stream, kind, tick, attempt="A", **details):
+        order = {"hold": 0, "dispatch": 1, "submit": 2,
+                 "posted": 0, "release": 1, "debit": 2}.get(kind, 0)
         row = {"event_id": f"{name}.{stream}.{kind}.{attempt}.{tick}", "tick": tick,
-               "instruction_id": "I", "attempt_id": attempt, "kind": kind, **details}
+               "order": order, "instruction_id": "I", "attempt_id": attempt,
+               "kind": kind, **details}
         streams[stream].append(row)
 
     add("bank", "register", 0, destination="old", amount_minor=10000, currency="USD")

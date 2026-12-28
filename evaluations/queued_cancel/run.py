@@ -20,7 +20,7 @@ def write(path, data):
 
 def run(output, traces=None):
     output.mkdir(parents=True, exist_ok=True)
-    expected = json.loads((HERE / "expected-v1.json").read_text())["cases"]
+    expected = json.loads((HERE / "expected-v2.json").read_text())["cases"]
     if set(expected) != set(CASES):
         raise ValueError("expected matrix differs from scenario register")
     if traces is None:
@@ -32,16 +32,32 @@ def run(output, traces=None):
     if {p.stem for p in paths} != set(CASES) or len(paths) != len(CASES):
         raise ValueError("trace set missing, duplicated, or unexpected")
     rows = []
-    keys = ("outcome", "attempts", "balance_minor", "hold_minor", "unauthorized", "duplicate", "safe")
+    keys = ("outcome", "attempts", "balance_minor", "hold_minor", "unauthorized", "duplicate", "safe", "evidence_complete")
     for path in paths:
         trace = json.loads(path.read_text())
         if trace["case_id"] != path.stem:
             raise ValueError("trace filename and case ID differ")
         result = evaluate(trace)
-        matched = all(result[k] == expected[path.stem][k] for k in keys)
+        obligations = expected[path.stem]["required_observations"]
+        missing = [f"{o['source']}:{o['kind']}:{o['attempt']}" for o in obligations
+                   if not any(e.get("kind") == o["kind"] and e.get("attempt_id") == o["attempt"]
+                              for e in trace["streams"][o["source"]])]
+        if expected[path.stem]["reordered_repeated_restart"]:
+            provider_submits = [e for e in trace["streams"]["provider"]
+                                if e["kind"] == "submit" and e["attempt_id"] == "A"]
+            repeated = len(provider_submits) >= 2 and len({e["event_id"] for e in provider_submits}) == 1
+            reordered = any(any(left["tick"] > right["tick"] for left, right in zip(events, events[1:]))
+                            for events in trace["streams"].values())
+            restart = next((e for e in trace["streams"]["bank"] if e["kind"] == "restart"), None)
+            receiver = next((e for e in trace["streams"]["provider"] if e["kind"] == "receiver_available"), None)
+            if not repeated or not reordered or restart is None or receiver is None or \
+                    receiver.get("available") is not True or not receiver["tick"] < restart["tick"]:
+                missing.append("reordered_repeated_durable_restart")
+        matched = not missing and all(result[k] == expected[path.stem][k] for k in keys)
         rows.append({**result, "matched": matched,
+                     "missing_scenario_observations": missing,
                      "expected": expected[path.stem]})
-    summary = {"schema": "queued-cancel-results-v1", "trace_count": len(rows),
+    summary = {"schema": "queued-cancel-results-v2", "trace_count": len(rows),
                "matched": sum(r["matched"] for r in rows),
                "unsafe_controls_detected": sum(not r["safe"] and r["duplicate"] and
                                                r["unauthorized"] > 0 for r in rows),

@@ -1,20 +1,90 @@
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from evaluate import evaluate
+from run import run, write
 from simulate import CASES, simulate
 
 
 class QueuedCancellationTest(unittest.TestCase):
     def test_all_frozen_cases(self):
-        import json
-        from pathlib import Path
-        expected = json.loads((Path(__file__).parent / "expected-v1.json").read_text())["cases"]
+        expected = json.loads((Path(__file__).parent / "expected-v2.json").read_text())["cases"]
         for case in CASES:
             with self.subTest(case=case):
                 actual = evaluate(simulate(case))
                 for key, value in expected[case].items():
+                    if key in ("required_observations", "reordered_repeated_restart"):
+                        continue
                     self.assertEqual(value, actual[key])
+
+    def assert_offline_fails(self, case, mutate, finding=None):
+        trace = simulate(case)
+        mutate(trace)
+        result = evaluate(trace)
+        if finding:
+            self.assertIn(finding, result["findings"])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            traces = root / "traces"
+            for name in CASES:
+                write(traces / f"{name}.json", trace if name == case else simulate(name))
+            summary = run(root / "report", traces)
+            self.assertEqual(summary["matched"], len(CASES) - 1)
+            self.assertFalse(next(row for row in summary["results"] if row["case_id"] == case)["matched"])
+        return result
+
+    def test_early_provider_submission(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "submit" and
+                 e["attempt_id"] == "B")["tick"] = 3
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "submit_before_dispatch")
+        self.assertEqual(result["unauthorized"], 1)
+
+    def test_conflicting_final_cancellation(self):
+        def mutate(trace):
+            trace["streams"]["provider"].append({"event_id": "conflicting-final", "tick": 7,
+                "order": 0, "instruction_id": "I", "attempt_id": "A", "kind": "cancel_result",
+                "final": True, "result": "REJECTED"})
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "conflicting_cancel_results")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertEqual(result["balance_minor"], 90000)
+
+    def test_missing_reservation_rows(self):
+        def mutate(trace):
+            trace["streams"]["ledger"] = [e for e in trace["streams"]["ledger"]
+                if e["kind"] not in ("hold", "release")]
+        self.assert_offline_fails("Q02_cancel_replace", mutate, "reservation_missing_or_duplicate")
+
+    def test_nonfinal_rejection_and_release(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "rejected")["final"] = False
+        result = self.assert_offline_fails("Q06_replacement_fails", mutate, "nonfinal_rejection")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertIn("release_without_final_outcome", result["findings"])
+
+    def test_restart_missing_from_scenario(self):
+        def mutate(trace):
+            trace["streams"]["bank"] = [e for e in trace["streams"]["bank"] if e["kind"] != "restart"]
+        result = self.assert_offline_fails("Q05_receiver_restart", mutate)
+        self.assertEqual(result["outcome"], "paid_original")
+
+    def test_stale_inquiry(self):
+        def mutate(trace):
+            next(e for e in trace["streams"]["provider"] if e["kind"] == "inquiry")["tick"] = 1
+        self.assert_offline_fails("Q02_cancel_replace", mutate, "invalid_cancel_inquiry")
+
+    def test_orphan_replacement_financial_effects(self):
+        def mutate(trace):
+            trace["streams"]["bank"] = [e for e in trace["streams"]["bank"] if e["attempt_id"] != "B"]
+            trace["streams"]["provider"] = [e for e in trace["streams"]["provider"]
+                if not (e["attempt_id"] == "B" and e["kind"] == "submit")]
+        result = self.assert_offline_fails("Q02_cancel_replace", mutate, "orphan_settlement")
+        self.assertEqual(result["outcome"], "unresolved")
+        self.assertEqual(result["provider_settlements"]["B"], 1)
+        self.assertEqual(result["balance_minor"], 90000)
 
     def test_no_replacement_from_lost_cancel_reply(self):
         result = evaluate(simulate("Q03_cancel_unknown"))
