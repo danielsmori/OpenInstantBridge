@@ -1,5 +1,7 @@
 import copy
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,6 +36,10 @@ class QueuedCancellationTest(unittest.TestCase):
             summary = run(root / "report", traces)
             self.assertEqual(summary["matched"], len(CASES) - 1)
             self.assertFalse(next(row for row in summary["results"] if row["case_id"] == case)["matched"])
+            completed = subprocess.run([sys.executable, str(Path(__file__).parent / "run.py"),
+                                        "--traces", str(traces), "--output", str(root / "cli")],
+                                       capture_output=True, text=True, check=False)
+            self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
         return result
 
     def test_early_provider_submission(self):
