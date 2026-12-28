@@ -48,7 +48,7 @@ def run(output, traces=None):
                "results": rows}
     write(output / "results.json", summary)
     with (output / "results.csv").open("w", newline="") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(("case", "outcome", "A_submissions", "B_submissions", "balance_minor",
                          "hold_minor", "unauthorized", "duplicate", "safe", "matched"))
         for row in rows:
