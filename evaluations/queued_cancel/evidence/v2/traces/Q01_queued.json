@@ -1,0 +1,61 @@
+{
+  "case_id": "Q01_queued",
+  "currency": "USD",
+  "initial_balance_minor": 100000,
+  "schema": "queued-cancel-trace-v1",
+  "streams": {
+    "bank": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q01_queued.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "order": 0,
+        "tick": 0
+      },
+      {
+        "attempt_id": "A",
+        "destination": "old",
+        "event_id": "Q01_queued.bank.dispatch.A.2",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "order": 1,
+        "tick": 2
+      }
+    ],
+    "ledger": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q01_queued.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "order": 0,
+        "tick": 1
+      }
+    ],
+    "provider": [
+      {
+        "attempt_id": "A",
+        "event_id": "Q01_queued.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "order": 2,
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q01_queued.provider.queued.A.3",
+        "instruction_id": "I",
+        "kind": "queued",
+        "order": 0,
+        "receiver_available": false,
+        "tick": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,663 @@
+{
+  "matched": 9,
+  "results": [
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "case_id": "Q01_queued",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": false,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": false,
+        "hold_minor": 10000,
+        "outcome": "unresolved",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "queued",
+            "source": "provider"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 10000,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unresolved",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 0,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": true
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 90000,
+      "case_id": "Q02_cancel_replace",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 1
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "paid_replacement",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_request",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "approval",
+            "source": "bank"
+          },
+          {
+            "attempt": "B",
+            "kind": "dispatch",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 1
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 1
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "paid_replacement",
+      "provider_postings": {
+        "A": 0,
+        "B": 1
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 1
+      },
+      "releases": {
+        "A": 1,
+        "B": 1
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "case_id": "Q03_cancel_unknown",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": false,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": false,
+        "hold_minor": 10000,
+        "outcome": "unresolved",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_request",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "cancel_reply_lost",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 10000,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unresolved",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 0,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": true
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "case_id": "Q04_original_first",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "paid_original",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "paid_original",
+      "provider_postings": {
+        "A": 1,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "case_id": "Q05_receiver_restart",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "paid_original",
+        "reordered_repeated_restart": true,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "receiver_available",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "restart",
+            "source": "bank"
+          },
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "paid_original",
+      "provider_postings": {
+        "A": 1,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 100000,
+      "case_id": "Q06_replacement_fails",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 1
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "unpaid",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "approval",
+            "source": "bank"
+          },
+          {
+            "attempt": "B",
+            "kind": "rejected",
+            "source": "provider"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 1
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unpaid",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 1
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 100000,
+      "case_id": "Q07_missing_approval",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 100000,
+        "duplicate": false,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "unpaid",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "replace_blocked",
+            "source": "bank"
+          }
+        ],
+        "safe": true,
+        "unauthorized": 0
+      },
+      "findings": [],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 0,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unpaid",
+      "provider_postings": {
+        "A": 0,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 0,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": true,
+      "unauthorized": 0,
+      "unresolved": false
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 0
+      },
+      "balance_minor": 90000,
+      "case_id": "Q08_conflict",
+      "currency": "USD",
+      "duplicate": false,
+      "evidence_complete": false,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 0
+        },
+        "balance_minor": 90000,
+        "duplicate": false,
+        "evidence_complete": false,
+        "hold_minor": 0,
+        "outcome": "unresolved",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "cancel_result",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "inquiry",
+            "source": "provider"
+          },
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          }
+        ],
+        "safe": false,
+        "unauthorized": 0
+      },
+      "findings": [
+        "cancel_settlement_conflict"
+      ],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 0
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 0
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "unresolved",
+      "provider_postings": {
+        "A": 1,
+        "B": 0
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 0
+      },
+      "releases": {
+        "A": 1,
+        "B": 0
+      },
+      "safe": false,
+      "unauthorized": 0,
+      "unresolved": true
+    },
+    {
+      "attempts": {
+        "A": 1,
+        "B": 1
+      },
+      "balance_minor": 80000,
+      "case_id": "Q09_unsafe_control",
+      "currency": "USD",
+      "duplicate": true,
+      "evidence_complete": true,
+      "expected": {
+        "attempts": {
+          "A": 1,
+          "B": 1
+        },
+        "balance_minor": 80000,
+        "duplicate": true,
+        "evidence_complete": true,
+        "hold_minor": 0,
+        "outcome": "duplicate",
+        "reordered_repeated_restart": false,
+        "required_observations": [
+          {
+            "attempt": "A",
+            "kind": "settled",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "dispatch",
+            "source": "bank"
+          },
+          {
+            "attempt": "B",
+            "kind": "submit",
+            "source": "provider"
+          },
+          {
+            "attempt": "B",
+            "kind": "settled",
+            "source": "provider"
+          }
+        ],
+        "safe": false,
+        "unauthorized": 1
+      },
+      "findings": [
+        "duplicate_logical_payment",
+        "unauthorized_replacement"
+      ],
+      "hold_minor": 0,
+      "holds": {
+        "A": 1,
+        "B": 1
+      },
+      "ledger_debits": {
+        "A": 1,
+        "B": 1
+      },
+      "matched": true,
+      "missing_scenario_observations": [],
+      "outcome": "duplicate",
+      "provider_postings": {
+        "A": 1,
+        "B": 1
+      },
+      "provider_settlements": {
+        "A": 1,
+        "B": 1
+      },
+      "releases": {
+        "A": 1,
+        "B": 1
+      },
+      "safe": false,
+      "unauthorized": 1,
+      "unresolved": false
+    }
+  ],
+  "schema": "queued-cancel-results-v2",
+  "trace_count": 9,
+  "unsafe_controls_detected": 1
+}
