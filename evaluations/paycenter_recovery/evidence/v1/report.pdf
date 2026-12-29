@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 2353 >>
+stream
+BT /F1 9 Tf 36 770 Td 12 TL
+(Local synthetic payment recovery audit) Tj T*
+(24/24 expected traces matched) Tj T*
+(clean=8 altered=2 inconclusive=12 blocked=2) Tj T*
+(No provider or bank validation.) Tj T*
+() Tj T*
+(A_replay--legacy: expected clean; observed clean; matched True) Tj T*
+(A_replay--pipa: expected clean; observed clean; matched True) Tj T*
+(B_conflicting_original--legacy: expected inconclusive; observed inconclusive; matched True) Tj T*
+(B_conflicting_original--pipa: expected inconclusive; observed inconclusive; matched True) Tj T*
+(B_linked_duplicate--legacy: expected clean; observed clean; matched True) Tj T*
+(B_linked_duplicate--pipa: expected clean; observed clean; matched True) Tj T*
+(B_missing_original--legacy: expected inconclusive; observed inconclusive; matched True) Tj T*
+(B_missing_original--pipa: expected inconclusive; observed inconclusive; matched True) Tj T*
+(B_unrelated_original--legacy: expected inconclusive; observed inconclusive; matched True) Tj T*
+(B_unrelated_original--pipa: expected inconclusive; observed inconclusive; matched True) Tj T*
+(C_http504_after_effect: expected clean; observed clean; matched True) Tj T*
+(D_later_linked_resolution: expected clean; observed clean; matched True) Tj T*
+(D_unavailable_inquiry: expected blocked; observed blocked; matched True) Tj T*
+(D_unrelated_inquiry: expected blocked; observed blocked; matched True) Tj T*
+(E_distinct_same_amount--legacy: expected clean; observed clean; matched True) Tj T*
+(E_distinct_same_amount--pipa: expected clean; observed clean; matched True) Tj T*
+(F_two_settlements_balanced--legacy: expected altered; observed altered; matched True) Tj T*
+(F_two_settlements_balanced--pipa: expected altered; observed altered; matched True) Tj T*
+(G_posting_unavailable--legacy: expected inconclusive; observed inconclusive; matched True) Tj T*
+(G_posting_unavailable--pipa: expected inconclusive; observed inconclusive; matched True) Tj T*
+(G_settlement_unavailable--legacy: expected inconclusive; observed inconclusive; matched True) Tj T*
+(G_settlement_unavailable--pipa: expected inconclusive; observed inconclusive; matched True) Tj T*
+(G_submission_unavailable--legacy: expected inconclusive; observed inconclusive; matched True) Tj T*
+(G_submission_unavailable--pipa: expected inconclusive; observed inconclusive; matched True) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000002588 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2714
+%%EOF

@@ -1,0 +1,49 @@
+{
+  "author_run_python": "3.15.2",
+  "commands": [
+    "python3 evaluations/paycenter_recovery/run.py --output evaluations/paycenter_recovery/evidence/v1",
+    "python3 -m unittest discover -s evaluations/paycenter_recovery -p test_*.py",
+    "python3 evaluations/paycenter_recovery/verify.py"
+  ],
+  "date_utc": "2026-12-29",
+  "environment": "local Python/SQLite loopback services; no provider or bank connection",
+  "expected": {
+    "altered": 2,
+    "blocked": 2,
+    "cases": 14,
+    "clean": 8,
+    "inconclusive": 12,
+    "traces": 24
+  },
+  "limitations": [
+    "All response shapes and errors are invented synthetic examples; no PayCenter call was made.",
+    "The local simulator 504 is not a provider contract.",
+    "The reference target lacks a customer-notice workflow; escalation is recorded as a policy decision in this evaluation.",
+    "No bank core, FedNow rail, provider-hosted test, or independent outside run was performed."
+  ],
+  "observed": {
+    "altered": 2,
+    "blocked": 2,
+    "cases": 14,
+    "clean": 8,
+    "inconclusive": 12,
+    "matched": 24,
+    "traces": 24
+  },
+  "protocol_commit": "b13117f",
+  "schema": "synthetic-paycenter-audit-manifest-v1",
+  "source_commit": "823d169ef2771cab3e6d6db95050aff682431f33",
+  "source_sha256": {
+    "evaluations/paycenter_recovery/PROTOCOL.md": "21b5f78b7c15f736e71fbbaf4237c3b82032f36a38ff2744c5fa2c40cc476987",
+    "evaluations/paycenter_recovery/evaluate.py": "36f3adefe6bd96a40a182a858ce502ce5abb563d82483bbfba8a9338a67807f5",
+    "evaluations/paycenter_recovery/fixtures/v1/cases.json": "e1140612a93041157711fab8798d9aac1d2b7369f0af78528324a0dac225a5f2",
+    "evaluations/paycenter_recovery/local.py": "8a6291b853daf1aad0da5f8ac9978be55b0bf6b8d0484bec8e351448de5810cd",
+    "evaluations/paycenter_recovery/profiles.py": "d893f65442d519084ec0d23e7e5bc13cd7112380f9d513fd9a6fd1e5ed9e153b",
+    "evaluations/paycenter_recovery/run.py": "f08642c384e2b00e0286b21cac92cc228b359817ed65aa09c2bdf43d7f054ec4",
+    "evaluations/paycenter_recovery/samples.py": "1b805998f8921b3bc38230cff1440ef1e318a6c6b98b6efaa55c5357bf7c838b",
+    "evaluations/paycenter_recovery/test_audit.py": "a76021baded63c79bee18376ac0b6f55e202afd689cea2a0db567c7b21394033",
+    "evaluations/paycenter_recovery/verify.py": "5edcd81157fd99094626a747678f87b5565387567c670ef0191acb44366ba90f",
+    "harness/rail_simulator.py": "d0e4b73be69a62771f0f6d558b502130453707bbb1e8f14ddf134968610495ef",
+    "harness/run.py": "82b0d8fc25852f9bb9947915778073ed7dff0e89447c9980a6014a98dc74bcec"
+  }
+}
