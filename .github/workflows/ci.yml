@@ -79,6 +79,9 @@ jobs:
           (cd evaluations/queued_cancel/evidence/v2 && sha256sum -c SHA256SUMS)
           (cd evaluations/queued_cancel/evidence/v1 && sha256sum -c SHA256SUMS)
 
+      - name: Verify synthetic payment recovery audit
+        run: python3 evaluations/paycenter_recovery/verify.py
+
       - name: Check S02 comparison and smoke run
         run: |
           python3 -m unittest discover -s harness -p 'test_s02_comparison.py'

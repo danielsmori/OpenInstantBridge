@@ -115,6 +115,12 @@ def main():
                 return self.raw(200, b"{broken")
             if fault.get("submit_reply") == "failed":
                 return self.json(503, {"error": "synthetic submission response unavailable"})
+            if fault.get("submit_reply") == "gateway_timeout":
+                with lock:
+                    db.execute("INSERT INTO events (message_id,kind,status) VALUES (?,?,?)",
+                               (key, "HTTP_RESPONSE", "504"))
+                    db.commit()
+                return self.json(504, {"error": "synthetic gateway timeout after processing"})
             if fault.get("submit_reply") == "uncorrelated":
                 return self.json(200, observation(dict(payment, transactionId="OTHER-TRANSACTION"),
                                                   status, "SIM-" + key))
