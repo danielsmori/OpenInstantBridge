@@ -1,6 +1,8 @@
-# UK Faster Payments resilience lab · v1.4
+# UK Faster Payments resilience lab · v1.4.0
 
 An opt-in offline exercise for a PSP reconciling sponsor records with its customer ledger. No network, credentials, service startup, routing, real payments or customer data. Use fictional data only. Python 3.10+ standard library, run inside this checkout. The comparison imports the existing cross-channel evaluator read-only.
+
+[Five-minute review](REVIEWER_GUIDE.md) · [Offline demo](demo.html) · [Architecture](ARCHITECTURE.md) · [Recovery comparison](STUDY.md) · [Release build](RELEASE.md)
 
 ## Reproduce
 
