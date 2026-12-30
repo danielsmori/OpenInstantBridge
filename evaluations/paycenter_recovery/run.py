@@ -90,7 +90,7 @@ def pdf(path, lines):
     for line in lines:
         line = line.encode("ascii", "replace").decode().replace("\\", "\\\\")
         safe.append(line.replace("(", "\\(").replace(")", "\\)"))
-    pages = [safe[i:i + 48] for i in range(0, len(safe), 48)]
+    pages = [safe[i:i + 45] for i in range(0, len(safe), 45)]
     objects = [b""]  # PDF objects are 1-indexed
 
     def add(value):
