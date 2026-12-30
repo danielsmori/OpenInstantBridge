@@ -27,3 +27,4 @@ jobs:
       - run: python -B -m unittest
       - run: python -B -m unittest test_formats
       - run: python -B fps.py benchmark | diff -u report.json -
+      - run: python -B trials.py | diff -u trials.json -

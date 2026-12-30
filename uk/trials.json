@@ -1,0 +1,111 @@
+{
+  "cases": 480,
+  "failures": {
+    "amounts": 0,
+    "existing": 360,
+    "permutation": 0,
+    "provider": 440,
+    "totals_only": 120,
+    "uk": 40
+  },
+  "passes": {
+    "ambiguous": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 0,
+      "uk": 40
+    },
+    "concurrent": {
+      "amounts": 40,
+      "existing": 40,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "duplicate": {
+      "amounts": 40,
+      "existing": 40,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "hidden_swap": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 0,
+      "uk": 0
+    },
+    "misallocated": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 0,
+      "uk": 40
+    },
+    "missing": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "over": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "partial": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "repeat": {
+      "amounts": 40,
+      "existing": 40,
+      "permutation": 40,
+      "provider": 40,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "replay": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "short": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    },
+    "split": {
+      "amounts": 40,
+      "existing": 0,
+      "permutation": 40,
+      "provider": 0,
+      "totals_only": 40,
+      "uk": 40
+    }
+  },
+  "per_family": 40,
+  "seed": 186
+}
