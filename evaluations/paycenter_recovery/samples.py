@@ -27,7 +27,8 @@ def make_case(case_id, profile):
         },
         "pending": False, "policy": {},
         "balance": {"starting_minor": 100000, "ending_minor": 90000,
-                    "currency": "USD", "source": "synthetic-ledger-snapshot"},
+                    "held_minor": 0, "currency": "USD",
+                    "source": "synthetic-ledger-snapshot"},
     }
 
     def response(instruction, attempt, client, kind, provider=None, status=None,
@@ -65,6 +66,7 @@ def make_case(case_id, profile):
             trace["feeds"]["posting"]["records"] = []
             trace["feeds"]["ledger"]["records"] = [_event("HOLD", "I-1", "A-1")]
             trace["balance"]["ending_minor"] = 100000
+            trace["balance"]["held_minor"] = 10000
     if case_id == "E_distinct_same_amount":
         trace["instructions"].append({"id": "I-2", "amount_minor": 10000, "currency": "USD"})
         trace["attempts"].append({"id": "A-2", "instruction_id": "I-2",

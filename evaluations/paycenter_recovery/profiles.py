@@ -16,6 +16,8 @@ def _identifier(value, field):
 def normalize(observation):
     profile = observation["profile"]
     raw = observation["raw"]
+    if not isinstance(raw, dict):
+        raise ValueError("response_body_not_an_object")
     if profile == "legacy":
         transfer = raw.get("CreditTransfer", {})
         provider = transfer.get("Id")
@@ -31,6 +33,18 @@ def normalize(observation):
         raise ValueError(f"unsupported response profile: {profile}")
     if any(type(code) is not str or not code for code in errors):
         raise ValueError("error details must contain nonempty Code strings")
+    if observation["response_kind"] not in ("accepted", "duplicate_error"):
+        raise ValueError("response_kind_invalid")
+    if (observation["response_kind"] == "accepted"
+            and (type(provider) is not str or not provider)):
+        raise ValueError("accepted_provider_tracking_id_missing")
+    if (observation["response_kind"] == "accepted"
+            and (type(status) is not str or not status)):
+        raise ValueError("accepted_status_missing")
+    if type(observation["http_status"]) is not int:
+        raise ValueError("http_status_invalid")
+    if type(observation["observed_at"]) is not str or not observation["observed_at"]:
+        raise ValueError("observation_time_missing")
     return {
         "source_profile": profile,
         "instruction_id": _identifier(observation["instruction_id"], "instruction_id"),

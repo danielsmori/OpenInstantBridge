@@ -8,16 +8,17 @@ The command checks pinned source hashes, runs the regression tests, starts the
 existing local reference target and separate SQLite rail simulator, regenerates
 all 24 traces, rescores the archived traces offline, compares the reports and
 checks SHA-256 hashes. The output is
-[evidence/v1](evidence/v1). A direct run can write to a chosen directory:
+[corrected evidence/v2](evidence/v2); [v1](evidence/v1) remains the original
+historical result. A direct run can write to a chosen directory:
 
     python3 evaluations/paycenter_recovery/run.py --output target/paycenter-audit
 
 An offline-only rescore does not start services:
 
-    python3 evaluations/paycenter_recovery/run.py --traces evaluations/paycenter_recovery/evidence/v1/traces --output target/paycenter-audit-offline
+    python3 evaluations/paycenter_recovery/run.py --traces evaluations/paycenter_recovery/evidence/v2/traces --output target/paycenter-audit-offline
 
-The [frozen protocol](PROTOCOL.md) and [case matrix](fixtures/v1/cases.json)
-define the expected outcomes. The results distinguish clean, altered,
+The [original frozen protocol](PROTOCOL.md), [case matrix](fixtures/v1/cases.json)
+and [additive v2 criteria](CRITERIA-v2.md) define the expected outcomes. The results distinguish clean, altered,
 inconclusive and blocked conclusions. A correctly detected altered or blocked
 case matches its expectation; it is not a safe payment. The PDF and Markdown
 report show every case and mapping, and results.json contains separate financial,
@@ -39,5 +40,7 @@ effect, then returns a literal HTTP 504. The reference target holds funds,
 looks up the original request, blocks a changed-destination retry, and either
 resolves the original or retains an unknown/investigation state. The escalation
 decision in the trace is an evaluation policy observation; the reference
-target itself has no customer-notice workflow. This audit makes no PayCenter
+target itself has no customer-notice workflow. Local posting and debit are two
+views of one reference-target POST effect; no independent bank statement
+posting is observed in this audit. This audit makes no PayCenter
 compatibility, provider validation, bank validation or production safety claim.

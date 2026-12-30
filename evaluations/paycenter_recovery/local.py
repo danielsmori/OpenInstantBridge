@@ -1,9 +1,9 @@
 """Drive the real local reference target and separate SQLite rail simulator."""
 import hashlib
-import json
 import subprocess
 import sys
 import tempfile
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,42 +12,64 @@ from harness.run import Client, OpenFedNowDriver, free_ports, payment  # noqa: E
 from harness.smoke_profile import ready, stop  # noqa: E402
 
 
-def _event(kind, index, ledger=False):
+def _event(kind, index, amount, source, ledger=False):
     return {"event_id": f"{kind}-{index}", "instruction_id": "I-1",
-            "attempt_id": "A-1", "amount_minor": 10000, "currency": "USD",
+            "attempt_id": "A-1", "amount_minor": amount, "currency": "USD",
+            "source_observation": source,
+            "account_id": "ACCOUNT-1", "operation_id": "OP-1",
             **({"kind": kind} if ledger else {})}
 
 
-def _as_trace(case_id, steps, account, effects, rail_events, pending, policy):
+def _as_trace(case_id, steps, account, effects, rail_events, pending,
+              message, operation, initial_balance):
+    minor = Decimal(message["interbankSettlementAmount"]) * 100
+    if minor != minor.to_integral_value():
+        raise AssertionError("synthetic request amount is not exact cents")
+    amount = int(minor)
+    if (message["interbankSettlementCurrency"] != "USD"
+            or account["accountId"] != message["debtorAccountNumber"]
+            or any(e["operationId"] != operation
+                   or e["accountId"] != account["accountId"] for e in effects)
+            or any(row["messageId"] != message["messageId"] for row in rail_events)):
+        raise AssertionError("local account, operation, currency or message link differs")
     matching = [row for row in rail_events if row["kind"] == "REMOTE_EFFECT"]
     posts = [row for row in effects if row["effectType"] == "POST"]
     holds = [row for row in effects if row["effectType"] == "HOLD"]
     releases = [row for row in effects if row["effectType"] == "RELEASE"]
     trace = {
         "case_id": case_id, "source": "running-local-synthetic-services",
-        "instructions": [{"id": "I-1", "amount_minor": 10000, "currency": "USD"}],
+        "instructions": [{"id": "I-1", "amount_minor": amount, "currency": "USD",
+                          "account_id": "ACCOUNT-1", "operation_id": "OP-1"}],
         "attempts": [{"id": "A-1", "instruction_id": "I-1",
                       "client_request_id": "REQ-1"}],
         "responses": [],
         "feeds": {
             "submission": {"available": True, "records": [
-                _event("submission", i) for i, row in enumerate(matching, 1)]},
+                _event("submission", i, amount, "request_plus_remote_effect")
+                for i, row in enumerate(matching, 1)]},
             "settlement": {"available": True, "records": [
-                _event("settlement", i) for i, row in enumerate(matching, 1)
+                _event("settlement", i, amount, "request_plus_remote_effect")
+                for i, row in enumerate(matching, 1)
                 if row["status"] == "SETTLED"]},
             "posting": {"available": True, "records": [
-                _event("posting", i) for i, _ in enumerate(posts, 1)]},
+                _event("posting", i, row["amountMinor"], "local_post_effect")
+                for i, row in enumerate(posts, 1)]},
             "ledger": {"available": True, "records":
-                [_event("HOLD", i, True) for i, _ in enumerate(holds, 1)]
-                + [_event("DEBIT", i, True) for i, _ in enumerate(posts, 1)]
-                + [_event("RELEASE", i, True) for i, _ in enumerate(releases, 1)]},
+                [_event("HOLD", i, row["amountMinor"], "local_hold_effect", True)
+                 for i, row in enumerate(holds, 1)]
+                + [_event("DEBIT", i, row["amountMinor"], "local_post_effect", True)
+                   for i, row in enumerate(posts, 1)]
+                + [_event("RELEASE", i, row["amountMinor"], "local_release_effect", True)
+                   for i, row in enumerate(releases, 1)]},
         },
-        "pending": pending, "policy": policy,
-        "balance": {"starting_minor": 100000, "ending_minor": account["ledgerMinor"],
+        "pending": pending,
+        "balance": {"starting_minor": initial_balance, "ending_minor": account["ledgerMinor"],
                     "held_minor": account["heldMinor"], "currency": "USD",
+                    "account_id": "ACCOUNT-1", "operation_id": "OP-1",
                     "source": "local-reference-target"},
         "observations": steps,
-        "rail_events": [{"kind": row["kind"], "status": row["status"]}
+        "rail_events": [{"event_id": row["id"], "message_id": "MSG-1",
+                         "kind": row["kind"], "status": row["status"]}
                         for row in rail_events],
     }
     return trace
@@ -100,9 +122,10 @@ def exercise():
                     ("D_unrelated_inquiry", "uncorrelated"),
                     ("D_later_linked_resolution", "failed")):
                 account_id = "A-" + hashlib.sha256(name.encode()).hexdigest()[:12]
-                code, _ = driver.seed(account_id, 100000)
+                code, seeded = driver.seed(account_id, 100000)
                 if code != 200:
                     raise AssertionError("synthetic account seed failed")
+                initial_balance = seeded["ledgerMinor"]
                 message = payment(name, account_id)
                 rail.call("POST", "/control/" + message["messageId"],
                           {"status": "SETTLED", "submit_reply": "gateway_timeout",
@@ -118,23 +141,27 @@ def exercise():
                     raise AssertionError("hold was not preserved before inquiry")
                 steps.append({"action": "read_hold_before_inquiry",
                               "ledger_minor": held["ledgerMinor"],
-                              "held_minor": held["heldMinor"]})
+                              "held_minor": held["heldMinor"],
+                              "account_id": "ACCOUNT-1", "operation_id": "OP-1"})
                 code, repeat = driver.submit(message)
                 if code != 200 or repeat["operationId"] != operation:
                     raise AssertionError("same request did not retrieve original operation")
                 steps.append({"action": "repeat_same_request", "http": code,
-                              "same_operation": True, "state": repeat["state"]})
+                              "same_operation": repeat["operationId"] == operation,
+                              "operation_id": "OP-1", "state": repeat["state"]})
                 changed = dict(message, creditorAccountNumber="OTHER-RECEIVER")
                 code, _ = driver.submit(changed)
                 if code != 409:
                     raise AssertionError("changed destination was not blocked")
                 steps.append({"action": "changed_destination_retry", "http": code,
-                              "replacement_blocked": True})
+                              "replacement_blocked": code == 409,
+                              "operation_id": "OP-1"})
                 code, inquiry = driver.inquiry_due(operation)
                 if code != 200:
                     raise AssertionError("original-request inquiry failed to run")
                 steps.append({"action": "inquire_original", "http": code,
                               "state": inquiry["state"],
+                              "operation_id": "OP-1",
                               "linked_to_original": inquiry["operationId"] == operation})
                 if name == "C_http504_after_effect" and inquiry["state"] != "SETTLED":
                     raise AssertionError("linked inquiry did not resolve original")
@@ -153,6 +180,7 @@ def exercise():
                         raise AssertionError("later linked inquiry failed to resolve")
                     steps.append({"action": "later_linked_inquiry", "http": code,
                                   "state": inquiry["state"],
+                                  "operation_id": "OP-1",
                                   "linked_to_original": inquiry["operationId"] == operation})
                 elif inquiry_fault:
                     # Clear only the simulator's read fault for independent audit
@@ -166,15 +194,17 @@ def exercise():
                 _, remote = rail.call("GET", "/payments/" + message["messageId"])
                 if remote["submitCount"] != 1:
                     raise AssertionError("local recovery resubmitted to rail")
-                if [row["kind"] for row in events].count("HTTP_RESPONSE") != 1:
-                    raise AssertionError("literal 504 response not recorded after effect")
+                if (len(events) != 2 or events[0]["kind"] != "REMOTE_EFFECT"
+                        or events[1]["kind"] != "HTTP_RESPONSE"
+                        or events[1]["status"] != "504"
+                        or events[0]["id"] >= events[1]["id"]):
+                    raise AssertionError("ordered post-effect 504 not recorded")
                 steps.append({"action": "read_independent_rail",
                               "submission_count": remote["submitCount"],
                               "status": remote["status"], "http_504_after_effect": True})
                 pending = name in ("D_unavailable_inquiry", "D_unrelated_inquiry")
                 traces.append(_as_trace(name, steps, account, effects, events, pending,
-                                        {"replacement_blocked": True, "escalated": True}
-                                        if pending else {}))
+                                        message, operation, initial_balance))
         finally:
             for process in reversed(processes):
                 stop(process)

@@ -9,7 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-ARCHIVE = HERE / "evidence/v1"
+ARCHIVE = HERE / "evidence/v2"
+HISTORICAL = HERE / "evidence/v1"
 
 
 def compare_tree(expected, observed):
@@ -30,10 +31,11 @@ def main():
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         if actual != digest:
             raise AssertionError("source differs from pinned evidence: " + name)
-    for line in (ARCHIVE / "SHA256SUMS").read_text().splitlines():
-        digest, relative = line.split("  ", 1)
-        if hashlib.sha256((ARCHIVE / relative).read_bytes()).hexdigest() != digest:
-            raise AssertionError("archived checksum mismatch: " + relative)
+    for archive in (HISTORICAL, ARCHIVE):
+        for line in (archive / "SHA256SUMS").read_text().splitlines():
+            digest, relative = line.split("  ", 1)
+            if hashlib.sha256((archive / relative).read_bytes()).hexdigest() != digest:
+                raise AssertionError("archived checksum mismatch: " + relative)
     subprocess.run([sys.executable, "-m", "unittest", "discover", "-s",
                     str(HERE), "-p", "test_*.py"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="payment-audit-verify-") as temp:
@@ -47,7 +49,8 @@ def main():
         for name in ("results.json", "results.csv", "report.md", "report.pdf"):
             if (ARCHIVE / name).read_bytes() != (offline / name).read_bytes():
                 raise AssertionError("offline rescoring differs: " + name)
-    print("Verified pinned source, 24 traces, fresh generation, offline rescoring, PDF and hashes")
+    print("Verified pinned source, 24 v2 traces, fresh generation, offline rescoring, "
+          "PDF and v1/v2 hashes")
 
 
 if __name__ == "__main__":

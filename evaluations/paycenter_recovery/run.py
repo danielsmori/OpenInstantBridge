@@ -13,6 +13,7 @@ from samples import make_case
 
 HERE = Path(__file__).resolve().parent
 MATRIX = HERE / "fixtures/v1/cases.json"
+EXPECTED = HERE / "expected-v2.json"
 
 
 def write_json(path, value):
@@ -59,6 +60,20 @@ def obligations(trace, result):
               or steps[-1]["submission_count"] != 1
               or not steps[-1]["http_504_after_effect"]):
             failures.append("local_recovery_observation_mismatch")
+        if any(row.get("action") == "repeat_same_request"
+               and row.get("same_operation") is not True for row in steps):
+            failures.append("repeat_operation_mismatch")
+        if any(row.get("action") in ("inquire_original", "later_linked_inquiry")
+               and row.get("linked_to_original") is not True for row in steps):
+            failures.append("inquiry_operation_mismatch")
+        rail = trace.get("rail_events", [])
+        if (len(rail) != 2 or rail[0].get("kind") != "REMOTE_EFFECT"
+                or rail[1].get("kind") != "HTTP_RESPONSE"
+                or rail[1].get("status") != "504"
+                or type(rail[0].get("event_id")) is not int
+                or type(rail[1].get("event_id")) is not int
+                or rail[0]["event_id"] >= rail[1]["event_id"]):
+            failures.append("post_effect_504_missing")
         if case.startswith("D_") and "escalate" not in actions:
             failures.append("escalation_decision_missing")
         if case == "D_later_linked_resolution" and "later_linked_inquiry" not in actions:
@@ -117,6 +132,9 @@ def run(output, traces=None):
     output.mkdir(parents=True, exist_ok=True)
     matrix = json.loads(MATRIX.read_text())
     expected = {case["id"]: case for case in matrix["cases"]}
+    expected_v2 = json.loads(EXPECTED.read_text())["cases"]
+    if set(expected_v2) != set(expected):
+        raise ValueError("v2 expected matrix differs from frozen case register")
     if traces is None:
         from local import exercise
         traces = output / "traces"
@@ -145,16 +163,32 @@ def run(output, traces=None):
             raise ValueError("trace filename does not match case/profile")
         result = evaluate(trace)
         failures = obligations(trace, result)
-        expected_verdict = expected[trace["case_id"]]["expected"]
+        expected_verdict = expected_v2[trace["case_id"]]["verdict"]
+        finding = expected_v2[trace["case_id"]]["finding"]
+        observed_findings = [item for items in result["findings"].values()
+                             for item in items]
+        if finding and finding not in observed_findings:
+            failures.append("expected_finding_missing:" + finding)
         matched = result["verdict"] == expected_verdict and not failures
         row = {"case": path.stem, "expected": expected_verdict,
                "observed": result["verdict"], "matched": matched,
+               "expected_finding": finding,
                "obligation_failures": failures, "findings": result["findings"],
                "counts": result["counts"]}
         rows.append(row)
+        write_json(output / "normalized" / path.name, {
+            "case_id": trace["case_id"], "source": trace["source"],
+            "responses": [{key: value for key, value in response.items()
+                           if key != "raw"} for response in result["normalized_responses"]],
+            "feeds": trace["feeds"], "balance": trace["balance"],
+            "observations": trace.get("observations", []),
+            "rail_events": trace.get("rail_events", [])})
         if trace["responses"]:
+            semantic = [{key: value for key, value in response.items()
+                         if key not in ("raw", "source_profile", "error_codes")}
+                        for response in result["normalized_responses"]]
             profile_findings.setdefault(trace["case_id"], []).append(
-                (result["verdict"], result["findings"], result["counts"]))
+                (result["verdict"], result["findings"], result["counts"], semantic))
     for case, findings in profile_findings.items():
         if len(findings) != 2 or findings[0] != findings[1]:
             for row in rows:
@@ -162,7 +196,7 @@ def run(output, traces=None):
                     row["matched"] = False
                     row["obligation_failures"].append("profile_findings_diverged")
     verdicts = Counter(row["observed"] for row in rows)
-    summary = {"schema": "synthetic-paycenter-audit-results-v1",
+    summary = {"schema": "synthetic-paycenter-audit-results-v2",
                "case_count": len(expected), "trace_count": len(rows),
                "matched": sum(row["matched"] for row in rows),
                "verdict_counts": {key: verdicts.get(key, 0)
@@ -171,32 +205,43 @@ def run(output, traces=None):
     write_json(output / "results.json", summary)
     with (output / "results.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(("case", "expected", "observed", "matched", "financial_findings",
-                         "linkage_findings", "evidence_findings", "policy_findings",
-                         "obligation_failures"))
+        writer.writerow(("case", "expected", "observed", "matched", "expected_finding",
+                         "financial_findings", "linkage_findings", "evidence_findings",
+                         "mapping_findings", "policy_findings", "obligation_failures"))
         for row in rows:
-            writer.writerow((row["case"], row["expected"], row["observed"], row["matched"],
+            writer.writerow((row["case"], row["expected"], row["observed"],
+                             row["matched"], row["expected_finding"] or "",
                              *[";".join(row["findings"][key]) for key in
-                               ("financial", "linkage", "evidence", "policy")],
+                               ("financial", "linkage", "evidence", "mapping", "policy")],
                              ";".join(row["obligation_failures"])))
-    report = ["# Local synthetic payment recovery audit", "",
+    report = ["# Local synthetic payment recovery audit v2", "",
               f"{summary['matched']}/{summary['trace_count']} expected traces matched.",
               "Verdicts: " + ", ".join(f"{key}={value}"
                                       for key, value in summary["verdict_counts"].items()),
               "", "These invented fixtures and local services do not validate PayCenter or a bank.",
-              "", "| Case/profile | Expected | Observed | Matched |",
-              "| --- | --- | --- | --- |"]
+              "Local posting and ledger debit are two views of one POST effect,",
+              "not separate bank-statement corroboration.",
+              "", "| Case/profile | Expected | Observed | Reason | Matched |",
+              "| --- | --- | --- | --- | --- |"]
     for row in rows:
+        reasons = [item for items in row["findings"].values() for item in items]
+        reasons += row["obligation_failures"]
         report.append(f"| {row['case']} | {row['expected']} | "
-                      f"{row['observed']} | {row['matched']} |")
+                      f"{row['observed']} | {', '.join(reasons) or 'none'} | "
+                      f"{row['matched']} |")
     (output / "report.md").write_text("\n".join(report) + "\n")
     pdf(output / "report.pdf", [
         "Local synthetic payment recovery audit",
         f"{summary['matched']}/{summary['trace_count']} expected traces matched",
         " ".join(f"{key}={value}" for key, value in summary["verdict_counts"].items()),
         "No provider or bank validation.", "",
-        *[f"{r['case']}: expected {r['expected']}; observed {r['observed']}; "
-          f"matched {r['matched']}" for r in rows]])
+        *[line for row in rows for line in (
+            f"{row['case']}: {row['expected']} / {row['observed']}; matched {row['matched']}",
+            "  reason: " + (", ".join(
+                [item for items in row["findings"].values() for item in items]
+                + row["obligation_failures"]) or "none"))],
+        "",
+        "Local posting/debit share one POST; no separate statement proof."])
     files = sorted(p for p in output.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     (output / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(output)}\n"
