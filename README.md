@@ -211,6 +211,12 @@ Please also read the [Code of Conduct](CODE_OF_CONDUCT.md), the [governance note
 
 **The paper.** The architecture preprint, *Bridging Legacy Core Banking to Both U.S. Instant Payment Rails: FedNow and RTP*, has its own DOI: [10.5281/zenodo.21114113](https://doi.org/10.5281/zenodo.21114113). That DOI identifies the preprint dated May 13, 2026, not this repository. The revised version of November 9, 2026 is in [docs/whitepaper.pdf](docs/whitepaper.pdf). See the [December 7 clarification of the preprint and public comment](docs/publication-clarification-2026-12-07.md) for the scope of the vendor tests, the earlier Pix work and the limits of the estimates.
 
+## Synthetic statement evaluation
+
+The [local asynchronous reconciliation evaluation](evaluations/async_statement/README.md)
+separates settlement, statement postings, account closing balances, ledger
+effects and queued RTP retry decisions across configurable as-of windows.
+
 ## License
 
 This project is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for the full text.
