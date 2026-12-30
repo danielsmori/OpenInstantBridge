@@ -28,6 +28,10 @@ From uk/ run `python3 -B trials.py --seed 186 --rounds 40 | diff -u trials.json 
 
 Each case requires the correct primary label for every instruction. A label miss can mean a missing capability. The UK aggregate debit and credit errors and unmatched pence matched all 480 authored expectations. Reversing input order changed none of the checked UK verdicts, findings, availability or signed errors. These checks do not compare wall time or the order of evidence lists. UK22 separately checks simultaneous faults and account-level counting.
 
-**Failure worth reproducing.** In hidden_swap, the author assigns each posting to the opposite leg and withholds those links. The observed amounts admit one exact fit. The UK fallback selects that fit and misses all 40 hidden misallocations. Aggregate monetary checks still pass. Treat inferred entries as an accounting hypothesis and obtain independent posting references before asserting historical attribution. The explicit misallocated family exposes links and the UK model detects all 40. Ambiguous splits stay unresolved.
+**Paired evidence test.** The hidden_swap family assigns postings to the opposite legs and withholds those links. UK 1.4.0 accepted an amount fit as a restoration in all 40 cases. In 1.4.1 all 40 are allocation_unknown with zero false restorations. The table retains those 40 exact-label misses against hidden truth. The other 440 outcomes still match. A unique numerical solution cannot prove historical allocation.
+
+For the paired replay, the synthetic author retains the original posting links before stripping them from the export. The runner supplies these links separately at cutoff via allocation_register. All 40 mismatches are detected and all signed leg differences match the source entries. These are the same cases with more evidence, counted once. This test assumes a trustworthy journal. It does not show that a provider supplies one.
+
+The explicit misallocated family also detects all 40 linked discrepancies. Ambiguous splits stay unresolved.
 
 The sample is designed to stress these checks. Frequencies say nothing about incident prevalence, savings, regulatory compliance or provider performance. The oracle and scenarios are authored in this repository. Independent review is still needed.

@@ -13,7 +13,7 @@ FAMILIES = ("repeat", "partial", "split", "misallocated", "missing", "duplicate"
             "concurrent", "short", "over", "replay", "ambiguous", "hidden_swap")
 
 
-def author(rng, family):
+def author(rng, family, withheld=None):
     # Pick permitted principal and fault before materializing observations.
     amount = rng.randint(500, 900000) * 2
     delta = rng.randint(1, amount // 10)
@@ -49,7 +49,9 @@ def author(rng, family):
     for e in d["events"]:
         e["pence"] = next(values, amount) if e["state"] == "credit" else amount
         if family == "hidden_swap":
-            e.pop("refund_leg", None)
+            ref = e.pop("refund_leg", None)
+            if ref is not None and withheld is not None:
+                withheld.append(dict(entry=e["entry"], cash_entry=ref, observed=d["cutoff"]))
         e["observed"] += rng.randint(0, 5)
     rng.shuffle(d["events"])
     return d, expected
@@ -85,10 +87,13 @@ def totals_only(data):
 def run(seed=186, rounds=40):
     rng = Random(seed)
     counts, failures = {}, Counter()
+    paired = dict(cases=rounds, unresolved_without_links=0, false_restorations=0,
+                  detected_with_register=0, signed_errors_verified=0)
     for family in FAMILIES:
         scores = dict(provider=0, existing=0, totals_only=0, uk=0, amounts=0, permutation=0)
         for _ in range(rounds):
-            raw, truth = author(rng, family)
+            withheld = []
+            raw, truth = author(rng, family, withheld)
             data = normalize(raw)
             end = data["cutoff"]
             detail, account = snapshot(data, end)
@@ -99,6 +104,17 @@ def run(seed=186, rounds=40):
             scores["amounts"] += (account["unmatched_pence"] == truth["unmapped"] and
                                   all((r["debit_error"], r["credit_error"]) ==
                                       (truth["debit"], truth["credit"]) for r in detail.values()))
+            if withheld:
+                row = detail["i1"]
+                paired["unresolved_without_links"] += row["verdict"] == "allocation_unknown"
+                paired["false_restorations"] += row["verdict"] in ("restored", "partially_restored")
+                enriched = normalize(dict(raw, allocation_register=withheld))
+                verified = snapshot(enriched, end)[0]["i1"]
+                paired["detected_with_register"] += verified["verdict"] == truth["label"]
+                amounts = {e["entry"]: e["pence"] for e in raw["events"] if e["state"] == "credit"}
+                paired["signed_errors_verified"] += all(
+                    verified["legs"][r["cash_entry"]]["error"] ==
+                    amounts[r["entry"]] - amounts[r["cash_entry"]] for r in withheld)
             raw["events"].reverse()
             reversed_rows, other = snapshot(normalize(raw), end)
             keys = ("verdict", "debit_error", "credit_error", "findings", "availability")
@@ -106,8 +122,12 @@ def run(seed=186, rounds=40):
                 row[k] == reversed_rows[i][k] for i, row in detail.items() for k in keys))
         counts[family] = scores
         failures.update({k: rounds-v for k,v in scores.items()})
+    strict_misses = failures["uk"]
     return dict(seed=seed, per_family=rounds, cases=rounds*len(FAMILIES),
-                passes=counts, failures=dict(failures))
+                uk_outcomes=dict(exact_labels=rounds*len(FAMILIES)-strict_misses,
+                                 withheld_unresolved=paired["unresolved_without_links"],
+                                 other_misses=strict_misses-paired["unresolved_without_links"]),
+                passes=counts, failures=dict(failures), hidden_swap_replay=paired)
 
 
 if __name__ == "__main__":

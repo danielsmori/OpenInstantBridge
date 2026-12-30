@@ -8,6 +8,13 @@
     "totals_only": 120,
     "uk": 40
   },
+  "hidden_swap_replay": {
+    "cases": 40,
+    "detected_with_register": 40,
+    "false_restorations": 0,
+    "signed_errors_verified": 40,
+    "unresolved_without_links": 40
+  },
   "passes": {
     "ambiguous": {
       "amounts": 40,
@@ -107,5 +114,10 @@
     }
   },
   "per_family": 40,
-  "seed": 186
+  "seed": 186,
+  "uk_outcomes": {
+    "exact_labels": 440,
+    "other_misses": 0,
+    "withheld_unresolved": 40
+  }
 }

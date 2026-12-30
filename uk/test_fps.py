@@ -185,12 +185,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(reconcile(d, 19)["i1"]["verdict"], "pending")
         r = reconcile(d, 20)["i1"]
         self.assertEqual(r["inferred_entries"], {"x7":"x6"})
-        self.assertEqual(r["verdict"], "restored")
+        self.assertEqual(r["verdict"], "allocation_unknown")
+        self.assertEqual(r["legs"]["x6"]["ledger"], 0)
 
     def test_unique_split_reordered_replay(self):
         d = simulate(20)
         d["events"].append(dict(d["events"][-1], event="again", observed=14))
         d["events"].reverse()
+        self.assertEqual(final(d)["verdict"], "allocation_unknown")
         self.assertEqual(final(d)["inferred_entries"], {"x6":"x5", "x7":"x4", "x8":"x5"})
 
     def test_multiple_assignments(self):

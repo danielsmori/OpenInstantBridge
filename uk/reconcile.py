@@ -46,7 +46,7 @@ def unique_assignment(legs, missing, budget=10000):
     return None
 
 
-def allocations(returns, postings, verified):
+def allocations(returns, postings, verified, register):
     """Use only cash entry IDs belonging to this instruction."""
     legs = {r["entry"]: dict(cash=r["pence"], ledger=0, entries=[], error=None)
             for r in returns}
@@ -54,6 +54,12 @@ def allocations(returns, postings, verified):
 
     for posting in postings:
         ref = posting.get("refund_leg")
+        linked = register.get(posting["entry"], set())
+        if linked:
+            if len(linked) != 1 or (ref is not None and ref not in linked):
+                unknown.append(posting["entry"])
+                continue
+            ref = next(iter(linked))
         if ref is None:
             if len(legs) != 1:
                 missing.append(posting)
@@ -68,13 +74,9 @@ def allocations(returns, postings, verified):
     if missing:
         if verified and not unknown and legs:
             inferred = unique_assignment(legs, missing) or {}
-        for posting in missing:
-            ref = inferred.get(posting["entry"])
-            if ref is None:
-                unknown.append(posting["entry"])
-            else:
-                legs[ref]["ledger"] += posting["pence"]
-                legs[ref]["entries"].append(posting["entry"])
+        # A unique arithmetic fit cannot establish the historical assignment.
+        # Retain the candidate for review without posting it into verified totals.
+        unknown.extend(posting["entry"] for posting in missing)
     if verified and not unknown:
         for leg in legs.values():
             leg["error"] = leg["ledger"] - leg["cash"]
@@ -98,6 +100,10 @@ def reconcile(data, now):
 
 def snapshot(data, now):
     rows = list(unique(e for e in data["events"] if e["observed"] <= now))
+    register = defaultdict(set)
+    for link in data.get("allocation_register", []):
+        if link["observed"] <= now:
+            register[link["entry"]].add(link["cash_entry"])
     refs = defaultdict(list)
     for d in movements(rows, "cash", "debit"):
         if d["scheme"]:
@@ -134,7 +140,7 @@ def snapshot(data, now):
         credit_error = lc - min(cc, amount)
         legs, unassigned, inferred = allocations(
             credits[i], restorations, complete and final and not unclear and cc <= amount
-            and len(cash) == 1 and cd == amount and not debit_error)
+            and len(cash) == 1 and cd == amount and not debit_error, register)
         findings = []
         if len(cash) > 1 or len(debits) > 1:
             findings.append("duplicate_debit")
@@ -175,7 +181,9 @@ def snapshot(data, now):
             verdict = "pending"
         if not findings:
             findings.append(verdict)
-        result[i] = dict(findings=findings, legs=legs, inferred_entries=inferred, unassigned_entries=unassigned,
+        evidence = {r["entry"]: sorted(register[r["entry"]]) for r in restorations
+                    if r["entry"] in register}
+        result[i] = dict(register_links=evidence, findings=findings, legs=legs, inferred_entries=inferred, unassigned_entries=unassigned,
                          verdict=verdict, submission=statuses, scheme="qualified" if qualified else "unknown",
                          availability="posted" if posted else "unknown",
                          cash_debit=cd, cash_credit=cc, ledger_debit=ld, ledger_credit=lc,

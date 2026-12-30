@@ -1,4 +1,4 @@
-# Five-minute offline review · UK lab 1.4.0
+# Five-minute offline review · UK lab 1.4.1
 
 Use a local copy of this branch or the extracted versioned package. Keep the parent directories intact. Use Python 3.10–3.15. No installation, accounts, environment secrets or payment services are required. Use only fictional records. Commands below use a POSIX shell.
 
@@ -21,7 +21,7 @@ No diff means both reports reproduced. Browser automation skips unless UK_CHROME
 python3 -B fps.py simulate 16 --starling | python3 -B fps.py check /dev/stdin
 ```
 
-Inspect the last timeline frame under detail → i1 → legs. The £100 debit is restored in aggregate. A £40 cash leg receives £30 and a £60 leg receives £70. Expect allocation_mismatch, x4 error −1000p, x6 error +1000p and customer_delta 0. Compare UK17 (valid split), UK18 (inferred link) and UK21 (ambiguous). Try UK22 for a duplicate debit alongside unidentified cash. [Event diagrams](ARCHITECTURE.md) show the joins. The [study](STUDY.md) includes a failure where inference conceals an error.
+Inspect the last timeline frame under detail → i1 → legs. The £100 debit is restored in aggregate. A £40 cash leg receives £30 and a £60 leg receives £70. Expect allocation_mismatch, x4 error −1000p, x6 error +1000p and customer_delta 0. Compare UK17 (valid split), UK18 (unverified candidate) and UK21 (ambiguous). Try UK22 for a duplicate debit alongside unidentified cash. [Event diagrams](ARCHITECTURE.md) show the joins. The [study](STUDY.md) compares 40 unresolved swaps with the same cases replayed using independently recorded links. See [posting register](README.md#optional-posting-register) to try adding evidence.
 
 ## 3 · Run a blind case
 

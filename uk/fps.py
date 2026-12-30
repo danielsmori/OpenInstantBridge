@@ -10,7 +10,9 @@ from simulate import CASES, simulate, griffin_export, starling_export
 
 
 def timeline(data):
-    times = sorted({e["observed"] for e in data["events"]} | {data["cutoff"]})
+    times = sorted({e["observed"] for e in data["events"]}
+                   | {r["observed"] for r in data.get("allocation_register", [])}
+                   | {data["cutoff"]})
     frames = []
     for t in times:
         detail, account = snapshot(data, t)

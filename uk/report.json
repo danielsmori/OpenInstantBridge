@@ -58,6 +58,7 @@
               "ledger": 10000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "returned"
@@ -148,6 +149,7 @@
               "ledger": 10000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "returned"
@@ -241,6 +243,7 @@
               "ledger": 20000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "returned"
@@ -325,6 +328,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -351,6 +355,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p2": "delivered"
@@ -429,6 +434,7 @@
           "ledger_credit": 0,
           "ledger_debit": 0,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "accepted"
@@ -508,6 +514,7 @@
           "ledger_credit": 0,
           "ledger_debit": 20000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered",
@@ -591,6 +598,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -617,6 +625,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p2": "delivered"
@@ -696,6 +705,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "qualified",
           "submission": {
             "p1": "delivered"
@@ -774,6 +784,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "qualified",
           "submission": {
             "p1": "delivered"
@@ -851,6 +862,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -935,6 +947,7 @@
               "ledger": 0
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "returned"
@@ -1020,6 +1033,7 @@
               "ledger": 0
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "returned"
@@ -1109,6 +1123,7 @@
               "ledger": 3750
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -1202,6 +1217,7 @@
               "ledger": 10000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "returned"
@@ -1299,6 +1315,7 @@
               "ledger": 6000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -1400,6 +1417,7 @@
               "ledger": 7000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -1503,6 +1521,7 @@
               "ledger": 6000
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -1553,12 +1572,12 @@
       },
       "expected": {
         "i1": [
-          "restored",
+          "allocation_unknown",
           0,
           0,
           {
-            "x4": 0,
-            "x6": 0
+            "x4": null,
+            "x6": null
           }
         ]
       },
@@ -1581,7 +1600,7 @@
             "e6"
           ],
           "findings": [
-            "restored"
+            "allocation_unknown"
           ],
           "inferred_entries": {
             "x7": "x6"
@@ -1594,24 +1613,25 @@
               "entries": [
                 "x5"
               ],
-              "error": 0,
+              "error": null,
               "ledger": 4000
             },
             "x6": {
               "cash": 6000,
-              "entries": [
-                "x7"
-              ],
-              "error": 0,
-              "ledger": 6000
+              "entries": [],
+              "error": null,
+              "ledger": 0
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
           },
-          "unassigned_entries": [],
-          "verdict": "restored"
+          "unassigned_entries": [
+            "x7"
+          ],
+          "verdict": "allocation_unknown"
         }
       },
       "provider": {
@@ -1632,9 +1652,9 @@
         "match": true,
         "missed_duplicates": 0,
         "seconds": 15,
-        "unresolved": 0,
+        "unresolved": 1,
         "verdict": {
-          "i1": "restored"
+          "i1": "allocation_unknown"
         }
       }
     },
@@ -1703,6 +1723,7 @@
               "ledger": 0
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -1756,12 +1777,12 @@
       },
       "expected": {
         "i1": [
-          "restored",
+          "allocation_unknown",
           0,
           0,
           {
-            "x4": 0,
-            "x5": 0
+            "x4": null,
+            "x5": null
           }
         ]
       },
@@ -1785,7 +1806,7 @@
             "e5"
           ],
           "findings": [
-            "restored"
+            "allocation_unknown"
           ],
           "inferred_entries": {
             "x6": "x5",
@@ -1797,28 +1818,28 @@
           "legs": {
             "x4": {
               "cash": 4000,
-              "entries": [
-                "x7"
-              ],
-              "error": 0,
-              "ledger": 4000
+              "entries": [],
+              "error": null,
+              "ledger": 0
             },
             "x5": {
               "cash": 6000,
-              "entries": [
-                "x6",
-                "x8"
-              ],
-              "error": 0,
-              "ledger": 6000
+              "entries": [],
+              "error": null,
+              "ledger": 0
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
           },
-          "unassigned_entries": [],
-          "verdict": "restored"
+          "unassigned_entries": [
+            "x6",
+            "x7",
+            "x8"
+          ],
+          "verdict": "allocation_unknown"
         }
       },
       "provider": {
@@ -1839,9 +1860,9 @@
         "match": true,
         "missed_duplicates": 0,
         "seconds": 15,
-        "unresolved": 0,
+        "unresolved": 1,
         "verdict": {
-          "i1": "restored"
+          "i1": "allocation_unknown"
         }
       }
     },
@@ -1912,6 +1933,7 @@
               "ledger": 0
             }
           },
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered"
@@ -1999,6 +2021,7 @@
           "ledger_credit": 0,
           "ledger_debit": 20000,
           "legs": {},
+          "register_links": {},
           "scheme": "unknown",
           "submission": {
             "p1": "delivered",
@@ -2078,6 +2101,7 @@
           "ledger_credit": 0,
           "ledger_debit": 10000,
           "legs": {},
+          "register_links": {},
           "scheme": "qualified",
           "submission": {
             "p1": "delivered"
@@ -2127,7 +2151,7 @@
       "unresolved": 18
     },
     "uk": {
-      "affected": 12,
+      "affected": 14,
       "excess_credit": 10000,
       "excess_debit": 20000,
       "false_certainty": 0,
@@ -2140,7 +2164,7 @@
       "missing_credit": 10000,
       "unattributed_cash": 20000,
       "unknown_credit_instructions": 4,
-      "unresolved": 10
+      "unresolved": 12
     }
   }
 }

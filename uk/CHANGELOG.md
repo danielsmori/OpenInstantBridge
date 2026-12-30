@@ -1,5 +1,10 @@
 # UK lab changes
 
+## 1.4.1 · local release candidate
+
+- Keep multi-leg amount fits provisional. UK18 and UK20 now remain unresolved without evidence. The optional allocation register preserves independently observed posting links.
+- Replay the same 40 hidden swaps with and without the withheld links. Preserve original exact-label scores separately from abstentions and corroborated detections.
+
 ## 1.4.0 · local release candidate
 
 - Require linked, full receiver evidence and reject blank identifiers without trimming valid padding.

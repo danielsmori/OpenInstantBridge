@@ -4,7 +4,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "uk-fps-1.4.0"
+NAME = "uk-fps-1.4.1"
 FILES = ["LICENSE", "NOTICE", ".github/ISSUE_TEMPLATE/independent-evaluation.yml",
          "evaluations/cross_channel_recovery/evaluate.py",
          "evaluations/cross_channel_recovery/recovery_rules.py"]

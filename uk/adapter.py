@@ -74,7 +74,16 @@ def normalize(data):
             effect = tuple(e[k] for k in ("instruction", "payment", "state", "pence", "scheme", "original")) + (leg,)
             require(entries.setdefault((src, e["entry"]), effect) == effect, "entry conflict")
         rows.append(dict(e, raw=raw))
-    return dict(instructions=register, complete=data["complete"], cutoff=data["cutoff"],
+    evidence = data.get("allocation_register", [])
+    require(isinstance(evidence, list), "allocation register")
+    for link in evidence:
+        require(isinstance(link, dict) and identifier(link.get("entry"))
+                and identifier(link.get("cash_entry")), "allocation identity")
+        require(type(link.get("observed")) is int and 0 <= link["observed"] <= data["cutoff"],
+                "allocation clock")
+        effect = entries.get(("ledger", link["entry"]))
+        require(effect is not None and effect[2] == "credit", "unknown ledger credit")
+    return dict(instructions=register, allocation_register=evidence, complete=data["complete"], cutoff=data["cutoff"],
                 events=sorted(rows, key=lambda e: e["observed"]))
 
 
