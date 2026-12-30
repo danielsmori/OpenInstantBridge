@@ -81,6 +81,7 @@ For a command-line check of both flows while the stack is running, use `python3 
 | Independent ledger | The unchanged competing-payments test runs against [TigerBeetle](docs/reliability/tigerbeetle-s16.md). |
 | Check comparison | A [reproducible comparison](docs/reliability/s02-ledger-rail-comparison.md) runs the lost-confirmation test against two synthetic targets and scores a status-only check, an independent ledger-and-rail checklist and the test kit's evaluator. |
 | Payment recovery audit | A [local synthetic response and recovery evaluation](evaluations/paycenter_recovery/README.md) compares two read-only response mappings and tests a post-processing HTTP 504 with independent ledger and rail observations. No provider connection is used. |
+| Statement reconciliation | A [local synthetic as-of evaluation](evaluations/async_statement/README.md) separates settlement, statement postings, account closing balances, ledger effects and queued RTP retry decisions. |
 | Provider interface | A [read-only adapter](docs/integrations/fiserv-banking-hub.md) for Fiserv's Banking Hub trial environment. |
 
 The full list of components is in [docs/status.md](docs/status.md). Development history and open work are in [docs/roadmap.md](docs/roadmap.md) and [CHANGELOG.md](CHANGELOG.md).
