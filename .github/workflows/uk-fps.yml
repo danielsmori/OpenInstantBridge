@@ -1,0 +1,29 @@
+name: UK Faster Payments offline lab
+on:
+  pull_request:
+    paths:
+      - 'uk/**'
+      - '.github/workflows/uk-fps.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
+    defaults:
+      run:
+        working-directory: uk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -m unittest
+      - run: python -B -m unittest test_formats
+      - run: python -B fps.py benchmark | diff -u report.json -

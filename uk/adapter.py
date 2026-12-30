@@ -30,6 +30,15 @@ def normalize(data):
     for raw in data["events"]:
         e = raw.copy()
         src = e["source"]
+        if "feedItemUid" in e:
+            require(src == "cash" and e.pop("status") == "SETTLED", "cleared feed only")
+            require(not set(e).intersection({"payment-url", "pence", "entry", "currency", "state"}),
+                    "mixed feed formats")
+            amount = e.pop("amount")
+            direction = e.pop("direction")
+            require(direction in ("IN", "OUT"), "feed direction")
+            e.update(entry=e.pop("feedItemUid"), pence=amount["minorUnits"],
+                     currency=amount["currency"], state="credit" if direction == "IN" else "debit")
         if "payment-url" in e:
             url = e.pop("payment-url")
             require(re.fullmatch(r"/v0/payments/[^/]+", url), "payment-url")

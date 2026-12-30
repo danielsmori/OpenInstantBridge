@@ -6,7 +6,7 @@ from pathlib import Path
 from adapter import normalize
 from compare import existing, provider
 from reconcile import reconcile, snapshot
-from simulate import CASES, simulate, griffin_export
+from simulate import CASES, simulate, griffin_export, starling_export
 
 
 def timeline(data):
@@ -85,7 +85,9 @@ def main():
     sub = parser.add_subparsers(required=True, dest="action")
     sim = sub.add_parser("simulate")
     sim.add_argument("number", type=int, choices=CASES)
-    sim.add_argument("--griffin", action="store_true")
+    formats = sim.add_mutually_exclusive_group()
+    formats.add_argument("--griffin", action="store_true")
+    formats.add_argument("--starling", action="store_true")
     check = sub.add_parser("check")
     check.add_argument("export", type=Path)
     check.add_argument("--truth", type=Path)
@@ -96,6 +98,8 @@ def main():
             result = simulate(args.number)
             if args.griffin:
                 result = griffin_export(result)
+            if args.starling:
+                result = starling_export(result)
         elif args.action == "check":
             data = normalize(json.loads(args.export.read_text()))
             result = (score(data, json.loads(args.truth.read_text())) if args.truth

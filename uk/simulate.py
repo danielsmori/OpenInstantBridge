@@ -106,3 +106,14 @@ def griffin_export(data):
             state = e.pop("state")
             e[key] = "delivered" if state == "accepted" else state
     return out
+
+
+def starling_export(data):
+    """Joined settled account feed. All return linkage is local evidence."""
+    out = deepcopy(data)
+    for row in out["events"]:
+        if row["source"] == "cash":
+            row.update(feedItemUid=row.pop("entry"), status="SETTLED",
+                       direction={"credit": "IN", "debit": "OUT"}[row.pop("state")],
+                       amount=dict(currency=row.pop("currency"), minorUnits=row.pop("pence")))
+    return out
