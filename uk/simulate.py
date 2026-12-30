@@ -2,12 +2,12 @@
 from copy import deepcopy
 
 
-CASES = range(1, 22)
+CASES = range(1, 24)
 
 
 def simulate(n):
     if n not in CASES:
-        raise ValueError("case must be 1..21")
+        raise ValueError("case must be 1..23")
     instructions = {"i1": 10000}
     if n in (4, 7):
         instructions["i2"] = 10000
@@ -25,6 +25,14 @@ def simulate(n):
                    pence=pence, state=state, entry=f"x{k}" if source in ("cash", "ledger") else None)
         events.append(row)
 
+    if n == 22:
+        data = simulate(6)
+        data["events"].append(dict(simulate(4)["events"][-1], event="unmatched", entry="return"))
+        return data
+    if n == 23:
+        data = simulate(9)
+        data["events"][-1]["pence"] = 1
+        return data
     if n == 5:
         emit(1, "client", "timeout")
         emit(3, "client", "410")

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from adapter import normalize
 from compare import existing, provider
-from reconcile import reconcile
+from reconcile import reconcile, snapshot
 from simulate import CASES, simulate, griffin_export
 
 
@@ -13,8 +13,8 @@ def timeline(data):
     times = sorted({e["observed"] for e in data["events"]} | {data["cutoff"]})
     frames = []
     for t in times:
-        detail = reconcile(data, t)
-        frames.append(dict(second=t, provider=provider(data, t), existing=existing(data, t),
+        detail, account = snapshot(data, t)
+        frames.append(dict(second=t, account=account, provider=provider(data, t), existing=existing(data, t),
                            uk={i: r["verdict"] for i, r in detail.items()}, detail=detail))
     return frames
 
@@ -25,7 +25,7 @@ def score(data, truth):
         raise ValueError("truth register or start")
     frames = timeline(data)
     final = frames[-1]
-    report = dict(first_signal=start, expected=expected, observed=final["detail"])
+    report = dict(first_signal=start, account=final["account"], expected=expected, observed=final["detail"])
     if any(len(values) not in (3, 4) for values in expected.values()):
         raise ValueError("expected verdict, debit and credit errors, optional leg errors")
     target = {i: values[0] for i, values in expected.items()}
@@ -47,6 +47,10 @@ def score(data, truth):
                                                  for i, v in target.items()),
                              unresolved=sum(v in ("pending", "unlinked", "incomplete", "availability_unknown",
                                                   "missing_credit", "return_observed", "allocation_unknown", "allocation_mismatch") for v in actual.values()))
+    unresolved = {"pending", "unlinked", "incomplete", "availability_unknown",
+                  "missing_credit", "allocation_unknown", "allocation_mismatch"}
+    report["uk"]["unresolved"] = sum(bool(unresolved.intersection(r["findings"]))
+                                     for r in final["detail"].values())
     report["uk"]["amounts_match"] = all(
         [final["detail"][i][k] for k in ("debit_error", "credit_error")] == values[1:3]
         and (len(values) == 3 or values[3] == {
@@ -72,7 +76,7 @@ def benchmark():
         excess_credit=sum(max(0, r["credit_error"] or 0) for r in rows),
         missing_credit=sum(max(0, -(r["credit_error"] or 0)) for r in rows),
         unknown_credit_instructions=sum(r["credit_error"] is None for r in rows),
-        unattributed_cash=sum(next(iter(c["observed"].values()))["unmatched_pence"] for c in cases.values()))
+        unattributed_cash=sum(c["account"]["unmatched_pence"] for c in cases.values()))
     return dict(cases=cases, totals=totals)
 
 

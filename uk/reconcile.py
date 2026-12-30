@@ -81,7 +81,22 @@ def allocations(returns, postings, verified):
     return legs, unknown, inferred
 
 
+def receiver_confirmed(cash, receipts, amount):
+    # A receiver record is a full-posting assertion, never an additive fragment.
+    if len(cash) != 1 or not receipts:
+        return False
+    outbound = cash[0]
+    keys = ("scheme", "attempt", "channel", "payment", "pence")
+    return bool(outbound["scheme"] and outbound["pence"] == amount
+                and len({r["entry"] or r["event"] for r in receipts}) == 1
+                and all(all(r[k] == outbound[k] for k in keys) for r in receipts))
+
+
 def reconcile(data, now):
+    return snapshot(data, now)[0]
+
+
+def snapshot(data, now):
     rows = list(unique(e for e in data["events"] if e["observed"] <= now))
     refs = defaultdict(list)
     for d in movements(rows, "cash", "debit"):
@@ -107,7 +122,8 @@ def reconcile(data, now):
             elif r["source"] == "client":
                 statuses.setdefault(r["payment"], "unknown")
         qualified = any(r["source"] == "scheme" for r in own)
-        posted = any(r["source"] == "receiver" for r in own)
+        receipts = [r for r in own if r["source"] == "receiver"]
+        posted = receiver_confirmed(cash, receipts, amount) and data["complete"]["cash"]
         returned = "returned" in statuses.values()
         cd, cc, ld, lc = map(total, (cash, credits[i], debits, restorations))
         complete = all(data["complete"].values())
@@ -119,18 +135,28 @@ def reconcile(data, now):
         legs, unassigned, inferred = allocations(
             credits[i], restorations, complete and final and not unclear and cc <= amount
             and len(cash) == 1 and cd == amount and not debit_error)
+        findings = []
+        if len(cash) > 1 or len(debits) > 1:
+            findings.append("duplicate_debit")
+        if any(d["pence"] != amount for d in cash) or cc > amount:
+            findings.append("cash_mismatch")
+        if lc > amount or (complete and not unclear and credit_error > 0):
+            findings.append("excess_credit")
+        if complete and final:
+            if debit_error and "duplicate_debit" not in findings:
+                findings.append("ledger_mismatch")
+            if not unclear and credit_error < 0:
+                findings.append("missing_credit")
         if not complete:
-            verdict = "incomplete"
-        elif unclear:
-            verdict = "unlinked"
-        elif len(cash) > 1 or len(debits) > 1:
-            verdict = "duplicate_debit"
-        elif (cd and cd != amount) or cc > amount:
-            verdict = "cash_mismatch"
-        elif credit_error > 0:
-            verdict = "excess_credit"
+            findings.append("incomplete")
+        if unclear:
+            findings.append("unlinked")
+        if receipts and not posted:
+            findings.append("availability_unknown")
+        if findings:
+            verdict = findings[0]
         elif debit_error or credit_error:
-            verdict = ("missing_credit" if credit_error < 0 and not debit_error else "ledger_mismatch") if final else "pending"
+            verdict = "pending"
         elif unassigned:
             verdict = "allocation_unknown" if final else "pending"
         elif any(leg["cash"] != leg["ledger"] for leg in legs.values()):
@@ -139,7 +165,7 @@ def reconcile(data, now):
             verdict = "restored" if cc == amount else "partially_restored"
         elif posted:
             verdict = "available"
-        elif qualified:
+        elif qualified or receipts:
             verdict = "availability_unknown"
         elif "accepted" in statuses.values():
             verdict = "accepted"
@@ -147,12 +173,15 @@ def reconcile(data, now):
             verdict = "paid_once"
         else:
             verdict = "pending"
-        result[i] = dict(legs=legs, inferred_entries=inferred, unassigned_entries=unassigned,
+        if not findings:
+            findings.append(verdict)
+        result[i] = dict(findings=findings, legs=legs, inferred_entries=inferred, unassigned_entries=unassigned,
                          verdict=verdict, submission=statuses, scheme="qualified" if qualified else "unknown",
                          availability="posted" if posted else "unknown",
                          cash_debit=cd, cash_credit=cc, ledger_debit=ld, ledger_credit=lc,
                          customer_delta=lc-ld if data["complete"]["ledger"] else None,
                          debit_error=debit_error if complete and final else None,
                          credit_error=credit_error if complete and final and not unclear else None,
-                         unmatched_pence=total(unmatched), evidence=[e["event"] for e in own + credits[i]])
-    return result
+                         evidence=[e["event"] for e in own + credits[i]])
+    return result, dict(unmatched_pence=total(unmatched),
+                        unmatched_entries=[e["entry"] for e in unmatched])

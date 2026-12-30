@@ -46,6 +46,8 @@ def normalize(data):
         require(all(type(e[k]) is int for k in ("occurred", "observed")) and
                 0 <= e["occurred"] <= e["observed"] <= data["cutoff"], "clock")
         require(identifier(e["event"]) and identifier(e["payment"]), "identity")
+        for field in ("scheme", "original", "entry", "attempt", "instruction"):
+            require(e.get(field) is None or identifier(e[field]), field)
         require(e["channel"] in ("app", "support"), "channel")
         inbound = src == "cash" and e["state"] == "credit"
         if not inbound:

@@ -19,5 +19,7 @@
   "UK18": [5, {"i1":["restored",0,0,{"x4":0,"x6":0}]}],
   "UK19": [5, {"i1":["allocation_unknown",0,0,{"x4":null,"x5":null}]}],
   "UK20": [5, {"i1":["restored",0,0,{"x4":0,"x5":0}]}],
-  "UK21": [5, {"i1":["allocation_unknown",0,0,{"x4":null,"x5":null}]}]
+  "UK21": [5, {"i1":["allocation_unknown",0,0,{"x4":null,"x5":null}]}],
+  "UK22": [2, {"i1":["duplicate_debit",10000,null]}],
+  "UK23": [18, {"i1":["availability_unknown",0,0]}]
 }
