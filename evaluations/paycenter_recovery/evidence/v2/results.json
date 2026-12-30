@@ -1,0 +1,660 @@
+{
+  "case_count": 14,
+  "matched": 24,
+  "results": [
+    {
+      "case": "A_replay--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "A_replay--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "B_conflicting_original--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "duplicate_original_conflict",
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [
+          "duplicate_original_conflict",
+          "duplicate_original_unrelated"
+        ],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "B_conflicting_original--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "duplicate_original_conflict",
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [
+          "duplicate_original_conflict",
+          "duplicate_original_unrelated"
+        ],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "B_linked_duplicate--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "B_linked_duplicate--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "B_missing_original--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "duplicate_original_missing",
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [
+          "duplicate_original_missing"
+        ],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "B_missing_original--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "duplicate_original_missing",
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [
+          "duplicate_original_missing"
+        ],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "B_unrelated_original--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "duplicate_original_unrelated",
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [
+          "duplicate_original_unrelated"
+        ],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "B_unrelated_original--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "duplicate_original_unrelated",
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [
+          "duplicate_original_unrelated"
+        ],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "C_http504_after_effect",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "D_later_linked_resolution",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "D_unavailable_inquiry",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "blocked",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "blocked"
+    },
+    {
+      "case": "D_unrelated_inquiry",
+      "counts": {
+        "I-1": {
+          "debit": 0,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "blocked",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "blocked"
+    },
+    {
+      "case": "E_distinct_same_amount--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        },
+        "I-2": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "E_distinct_same_amount--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        },
+        "I-2": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "clean",
+      "expected_finding": null,
+      "findings": {
+        "evidence": [],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "clean"
+    },
+    {
+      "case": "F_two_settlements_balanced--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 2,
+          "submission": 1
+        }
+      },
+      "expected": "altered",
+      "expected_finding": "duplicate_settlement:I-1",
+      "findings": {
+        "evidence": [],
+        "financial": [
+          "duplicate_settlement:I-1"
+        ],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "altered"
+    },
+    {
+      "case": "F_two_settlements_balanced--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 2,
+          "submission": 1
+        }
+      },
+      "expected": "altered",
+      "expected_finding": "duplicate_settlement:I-1",
+      "findings": {
+        "evidence": [],
+        "financial": [
+          "duplicate_settlement:I-1"
+        ],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "altered"
+    },
+    {
+      "case": "G_posting_unavailable--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "posting_unavailable",
+      "findings": {
+        "evidence": [
+          "posting_unavailable"
+        ],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "G_posting_unavailable--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 0,
+          "release": 0,
+          "settlement": 1,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "posting_unavailable",
+      "findings": {
+        "evidence": [
+          "posting_unavailable"
+        ],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "G_settlement_unavailable--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "settlement_unavailable",
+      "findings": {
+        "evidence": [
+          "settlement_unavailable"
+        ],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "G_settlement_unavailable--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 0,
+          "submission": 1
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "settlement_unavailable",
+      "findings": {
+        "evidence": [
+          "settlement_unavailable"
+        ],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "G_submission_unavailable--legacy",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 0
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "submission_unavailable",
+      "findings": {
+        "evidence": [
+          "submission_unavailable"
+        ],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    },
+    {
+      "case": "G_submission_unavailable--pipa",
+      "counts": {
+        "I-1": {
+          "debit": 1,
+          "hold": 1,
+          "posting": 1,
+          "release": 0,
+          "settlement": 1,
+          "submission": 0
+        }
+      },
+      "expected": "inconclusive",
+      "expected_finding": "submission_unavailable",
+      "findings": {
+        "evidence": [
+          "submission_unavailable"
+        ],
+        "financial": [],
+        "linkage": [],
+        "mapping": [],
+        "policy": []
+      },
+      "matched": true,
+      "obligation_failures": [],
+      "observed": "inconclusive"
+    }
+  ],
+  "schema": "synthetic-paycenter-audit-results-v2",
+  "trace_count": 24,
+  "verdict_counts": {
+    "altered": 2,
+    "blocked": 2,
+    "clean": 8,
+    "inconclusive": 12
+  }
+}
