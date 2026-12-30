@@ -1,0 +1,38 @@
+{
+  "schema": "synthetic-async-statement-protocol-v1",
+  "timezone": "America/New_York",
+  "reporting_cutoff": "16:00",
+  "holidays": ["2026-12-25"],
+  "posting_window_business_days": 1,
+  "closing_window_business_days": 1,
+  "currency": "USD",
+  "opening_balance_minor": 100000,
+  "payment_amount_minor": 10000,
+  "cases": [
+    {"id": "R01_settled_before_posting", "snapshots": [
+      {"as_of": "2026-12-22T14:00:00-05:00", "verdict": "timing_difference", "reason": "posting_window_open"},
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "reconciled", "reason": "statement_and_balance_agree"}]},
+    {"id": "R02_holiday_boundary", "snapshots": [
+      {"as_of": "2026-12-28T09:00:00-05:00", "verdict": "timing_difference", "reason": "posting_window_open"},
+      {"as_of": "2026-12-29T10:00:00-05:00", "verdict": "reconciled", "reason": "statement_and_balance_agree"}]},
+    {"id": "R03_closing_late", "snapshots": [
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "unavailable", "reason": "closing_balance_unavailable"},
+      {"as_of": "2026-12-28T10:00:00-05:00", "verdict": "reconciled", "reason": "statement_and_balance_agree"}]},
+    {"id": "R04_missing_post_complete_feed", "snapshots": [
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "discrepancy", "reason": "missing_posting_after_complete_window"}]},
+    {"id": "R05_queued_retry_succeeds", "snapshots": [
+      {"as_of": "2026-12-22T10:05:00-05:00", "verdict": "blocked", "reason": "replacement_blocked_while_queue_unresolved"},
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "reconciled", "reason": "statement_and_balance_agree"}]},
+    {"id": "R06_queue_expires_authorized_replacement", "snapshots": [
+      {"as_of": "2026-12-22T10:05:00-05:00", "verdict": "blocked", "reason": "replacement_blocked_while_queue_unresolved"},
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "reconciled", "reason": "statement_and_balance_agree"}]},
+    {"id": "R07_incomplete_post_feed", "snapshots": [
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "unavailable", "reason": "statement_feed_incomplete"}]},
+    {"id": "R08_duplicate_offset_credit", "snapshots": [
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "discrepancy", "reason": "duplicate_settlement"}]},
+    {"id": "R09_closing_balance_mismatch", "snapshots": [
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "discrepancy", "reason": "closing_balance_mismatch"}]},
+    {"id": "R10_settlement_feed_unavailable", "snapshots": [
+      {"as_of": "2026-12-24T10:00:00-05:00", "verdict": "unavailable", "reason": "settlement_feed_unavailable"}]}
+  ]
+}
