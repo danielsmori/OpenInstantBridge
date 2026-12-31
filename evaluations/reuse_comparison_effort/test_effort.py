@@ -1,13 +1,16 @@
 """Mutation, order and deterministic reproduction checks for synthetic comparison."""
 import copy
+import hashlib
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
 from ingest import normalize
 from run import FIX, digest, run
 from score_shared import supplement
+from verify_saved import check
 
 
 class IngressTests(unittest.TestCase):
@@ -65,6 +68,24 @@ class IngressTests(unittest.TestCase):
             for line in (first / "SHA256SUMS").read_text().splitlines():
                 _, name = line.split()
                 self.assertEqual(digest(first / name), digest(second / name), name)
+
+    def test_offline_recheck_rejects_altered_report_even_with_new_hash(self):
+        original = FIX.parent / "evidence/v1"
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "saved"
+            shutil.copytree(original, folder)
+            self.assertEqual(check(folder), 36)
+            path = folder / "alpha-A-raw.json"
+            report = json.loads(path.read_text())
+            report["cases"][0]["observed_checks"]["extra_submission"] = "issue"
+            path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+            manifest = folder / "SHA256SUMS"
+            lines = manifest.read_text().splitlines()
+            lines = [(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.name)
+                     if line.endswith("  " + path.name) else line for line in lines]
+            manifest.write_text("\n".join(lines) + "\n")
+            with self.assertRaisesRegex(ValueError, "saved report mismatch"):
+                check(folder)
 
 
 if __name__ == "__main__":
