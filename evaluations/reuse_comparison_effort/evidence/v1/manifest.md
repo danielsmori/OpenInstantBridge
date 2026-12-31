@@ -47,6 +47,8 @@ Execution median process wall time from [volatile samples](timings-volatile.json
 
 ## Source-to-test map and limitations
 
+Local repository-wide `scripts/preflight.py` returned nonzero because this Mac has no discoverable JDK 17. Maven and the other preflight checks passed. The Python-only comparison and clean-checkout verification ran; the repository-wide build is left to CI, which provisions JDK 17.
+
 - `ingest.py`: `test_semantic_parity_and_order_independence`, `test_negative_controls`, `test_broken_split_feed_and_money_precision`, `test_missing_observations_stay_undetermined`.
 - `score_shared.py`: `test_balanced_duplicate_and_ambiguous_reference`, `test_missing_observations_stay_undetermined`.
 - `run.py`: `test_deterministic_artifacts`; saved and clean-checkout comparison; CI job. Negative controls verify shared boundary only, because invalid input never reaches either arm.
