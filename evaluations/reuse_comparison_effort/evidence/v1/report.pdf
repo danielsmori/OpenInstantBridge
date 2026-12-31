@@ -1,0 +1,149 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 4439 >>
+stream
+BT /F1 9 Tf 44 800 Td 12 TL
+(Synthetic reuse effort comparison) Tj T*
+(Matched 36/36 case-arm-format rows) Tj T*
+(Negative controls rejected 3/3) Tj T*
+(Existing standalone and published toolkit; shared ingress/supplement counted separately.) Tj T*
+(Author run only. No provider, bank, productivity, cost or time-saving claim.) Tj T*
+(alpha A ambiguous_reference: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=ambiguous, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(alpha A balanced_double_settlement: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=issue, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=30000) Tj T*
+(alpha A clean: PASS final_balance=agree, missing_posting=clean, extra_submission=clean,) Tj T*
+(duplicate_settlement=clean, reference=linked, response=observed, offsetting_credit_minor=0) Tj T*
+(alpha A incomplete: PASS final_balance=undetermined, missing_posting=undetermined,) Tj T*
+(extra_submission=clean, duplicate_settlement=undetermined, reference=unavailable,) Tj T*
+(response=observed, offsetting_credit_minor=0) Tj T*
+(alpha A lost_confirmation: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=issue, duplicate_settlement=clean, reference=linked, response=lost,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(alpha A missing_posting: PASS final_balance=agree, missing_posting=issue,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(alpha B ambiguous_reference: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=ambiguous, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(alpha B balanced_double_settlement: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=issue, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=30000) Tj T*
+(alpha B clean: PASS final_balance=agree, missing_posting=clean, extra_submission=clean,) Tj T*
+(duplicate_settlement=clean, reference=linked, response=observed, offsetting_credit_minor=0) Tj T*
+(alpha B incomplete: PASS final_balance=undetermined, missing_posting=undetermined,) Tj T*
+(extra_submission=clean, duplicate_settlement=undetermined, reference=unavailable,) Tj T*
+(response=observed, offsetting_credit_minor=0) Tj T*
+(alpha B lost_confirmation: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=issue, duplicate_settlement=clean, reference=linked, response=lost,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(alpha B missing_posting: PASS final_balance=agree, missing_posting=issue,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v1 A ambiguous_reference: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=ambiguous, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v1 A balanced_double_settlement: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=issue, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=30000) Tj T*
+(beta-v1 A clean: PASS final_balance=agree, missing_posting=clean, extra_submission=clean,) Tj T*
+(duplicate_settlement=clean, reference=linked, response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v1 A incomplete: PASS final_balance=undetermined, missing_posting=undetermined,) Tj T*
+(extra_submission=clean, duplicate_settlement=undetermined, reference=unavailable,) Tj T*
+(response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v1 A lost_confirmation: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=issue, duplicate_settlement=clean, reference=linked, response=lost,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v1 A missing_posting: PASS final_balance=agree, missing_posting=issue,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v1 B ambiguous_reference: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=ambiguous, response=observed,) Tj T*
+ETendstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3781 >>
+stream
+BT /F1 9 Tf 44 800 Td 12 TL
+(offsetting_credit_minor=0) Tj T*
+(beta-v1 B balanced_double_settlement: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=issue, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=30000) Tj T*
+(beta-v1 B clean: PASS final_balance=agree, missing_posting=clean, extra_submission=clean,) Tj T*
+(duplicate_settlement=clean, reference=linked, response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v1 B incomplete: PASS final_balance=undetermined, missing_posting=undetermined,) Tj T*
+(extra_submission=clean, duplicate_settlement=undetermined, reference=unavailable,) Tj T*
+(response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v1 B lost_confirmation: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=issue, duplicate_settlement=clean, reference=linked, response=lost,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v1 B missing_posting: PASS final_balance=agree, missing_posting=issue,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v2 A ambiguous_reference: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=ambiguous, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v2 A balanced_double_settlement: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=issue, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=30000) Tj T*
+(beta-v2 A clean: PASS final_balance=agree, missing_posting=clean, extra_submission=clean,) Tj T*
+(duplicate_settlement=clean, reference=linked, response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v2 A incomplete: PASS final_balance=undetermined, missing_posting=undetermined,) Tj T*
+(extra_submission=clean, duplicate_settlement=undetermined, reference=unavailable,) Tj T*
+(response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v2 A lost_confirmation: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=issue, duplicate_settlement=clean, reference=linked, response=lost,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v2 A missing_posting: PASS final_balance=agree, missing_posting=issue,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v2 B ambiguous_reference: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=ambiguous, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v2 B balanced_double_settlement: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=clean, duplicate_settlement=issue, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=30000) Tj T*
+(beta-v2 B clean: PASS final_balance=agree, missing_posting=clean, extra_submission=clean,) Tj T*
+(duplicate_settlement=clean, reference=linked, response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v2 B incomplete: PASS final_balance=undetermined, missing_posting=undetermined,) Tj T*
+(extra_submission=clean, duplicate_settlement=undetermined, reference=unavailable,) Tj T*
+(response=observed, offsetting_credit_minor=0) Tj T*
+(beta-v2 B lost_confirmation: PASS final_balance=agree, missing_posting=clean,) Tj T*
+(extra_submission=issue, duplicate_settlement=clean, reference=linked, response=lost,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+(beta-v2 B missing_posting: PASS final_balance=agree, missing_posting=issue,) Tj T*
+(extra_submission=clean, duplicate_settlement=clean, reference=linked, response=observed,) Tj T*
+(offsetting_credit_minor=0) Tj T*
+ETendstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000004679 00000 n 
+0000004805 00000 n 
+0000008637 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+8763
+%%EOF

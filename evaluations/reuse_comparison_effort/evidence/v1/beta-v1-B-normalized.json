@@ -1,0 +1,481 @@
+{
+  "cases": [
+    {
+      "case_id": "ambiguous_reference",
+      "correlation_key": "ambiguous_reference",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "ambiguous_reference.balance.bridge",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "ambiguous_reference.balance.core",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "ambiguous_reference.posting.core",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "ambiguous_reference.submission.rail",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "ambiguous_reference.outcome.bridge",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "synthetic_reuse_effort"
+    },
+    {
+      "case_id": "balanced_double_settlement",
+      "correlation_key": "balanced_double_settlement",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "balanced_double_settlement.balance.bridge",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "balanced_double_settlement.balance.core",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "balanced_double_settlement.posting.core",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "balanced_double_settlement.submission.rail",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "balanced_double_settlement.outcome.bridge",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "synthetic_reuse_effort"
+    },
+    {
+      "case_id": "clean",
+      "correlation_key": "clean",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.balance.bridge",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.balance.core",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "clean.posting.core",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "clean.submission.rail",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "clean.outcome.bridge",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "synthetic_reuse_effort"
+    },
+    {
+      "case_id": "incomplete",
+      "correlation_key": "incomplete",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "incomplete.balance.bridge",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "incomplete.submission.rail",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "incomplete.outcome.bridge",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "synthetic_reuse_effort"
+    },
+    {
+      "case_id": "lost_confirmation",
+      "correlation_key": "lost_confirmation",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "lost_confirmation.balance.bridge",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "lost_confirmation.balance.core",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "lost_confirmation.posting.core",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 2,
+          "currency": "USD",
+          "event_id": "lost_confirmation.submission.rail",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "lost_confirmation.outcome.bridge",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "synthetic_reuse_effort"
+    },
+    {
+      "case_id": "missing_posting",
+      "correlation_key": "missing_posting",
+      "currency": "USD",
+      "events": [
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missing_posting.balance.bridge",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 1
+          }
+        },
+        {
+          "amount_minor": 100000,
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missing_posting.balance.core",
+          "event_type": "balance",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 2
+          }
+        },
+        {
+          "complete": true,
+          "count": 0,
+          "currency": "USD",
+          "event_id": "missing_posting.posting.core",
+          "event_type": "posting",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "core",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 3
+          }
+        },
+        {
+          "complete": true,
+          "count": 1,
+          "currency": "USD",
+          "event_id": "missing_posting.submission.rail",
+          "event_type": "submission",
+          "operation": "payment",
+          "phase": "terminal",
+          "source": "rail",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 4
+          }
+        },
+        {
+          "complete": true,
+          "currency": "USD",
+          "event_id": "missing_posting.outcome.bridge",
+          "event_type": "outcome",
+          "operation": "account",
+          "phase": "terminal",
+          "source": "bridge",
+          "source_ref": "evaluations/reuse_comparison_effort/fixtures/beta-v1.json",
+          "state": "COMPLETED",
+          "time": {
+            "basis": "simulated_tick",
+            "value": 5
+          }
+        }
+      ],
+      "repetition": 1,
+      "scenario": "synthetic_reuse_effort"
+    }
+  ],
+  "dataset_id": "reuse-effort-synthetic-v1",
+  "schema": "provider-evaluation-v1",
+  "source_revision": "synthetic-v1"
+}
