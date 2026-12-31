@@ -1,0 +1,19 @@
+{
+  "schema": "synthetic-paycenter-audit-expected-v2",
+  "cases": {
+    "A_replay": {"verdict": "clean", "finding": null},
+    "B_linked_duplicate": {"verdict": "clean", "finding": null},
+    "B_missing_original": {"verdict": "inconclusive", "finding": "duplicate_original_missing"},
+    "B_conflicting_original": {"verdict": "inconclusive", "finding": "duplicate_original_conflict"},
+    "B_unrelated_original": {"verdict": "inconclusive", "finding": "duplicate_original_unrelated"},
+    "C_http504_after_effect": {"verdict": "clean", "finding": null},
+    "D_unavailable_inquiry": {"verdict": "blocked", "finding": null},
+    "D_unrelated_inquiry": {"verdict": "blocked", "finding": null},
+    "D_later_linked_resolution": {"verdict": "clean", "finding": null},
+    "E_distinct_same_amount": {"verdict": "clean", "finding": null},
+    "F_two_settlements_balanced": {"verdict": "altered", "finding": "duplicate_settlement:I-1"},
+    "G_submission_unavailable": {"verdict": "inconclusive", "finding": "submission_unavailable"},
+    "G_settlement_unavailable": {"verdict": "inconclusive", "finding": "settlement_unavailable"},
+    "G_posting_unavailable": {"verdict": "inconclusive", "finding": "posting_unavailable"}
+  }
+}

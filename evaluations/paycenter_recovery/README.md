@@ -8,17 +8,18 @@ The command checks pinned source hashes, runs the regression tests, starts the
 existing local reference target and separate SQLite rail simulator, regenerates
 all 24 traces, rescores the archived traces offline, compares the reports and
 checks SHA-256 hashes. The output is
-[corrected evidence/v2](evidence/v2); [v1](evidence/v1) remains the original
-historical result. A direct run can write to a chosen directory:
+[consistency evidence/v3](evidence/v3); [v1](evidence/v1) and
+[v2](evidence/v2) remain historical. A direct run can write to a chosen directory:
 
     python3 evaluations/paycenter_recovery/run.py --output target/paycenter-audit
 
 An offline-only rescore does not start services:
 
-    python3 evaluations/paycenter_recovery/run.py --traces evaluations/paycenter_recovery/evidence/v2/traces --output target/paycenter-audit-offline
+    python3 evaluations/paycenter_recovery/run.py --traces evaluations/paycenter_recovery/evidence/v3/traces --output target/paycenter-audit-offline
 
 The [original frozen protocol](PROTOCOL.md), [case matrix](fixtures/v1/cases.json)
-and [additive v2 criteria](CRITERIA-v2.md) define the expected outcomes. The results distinguish clean, altered,
+and [additive v2 criteria](CRITERIA-v2.md) plus
+[v3 consistency criteria](CRITERIA-v3.md) define the expected outcomes. The results distinguish clean, altered,
 inconclusive and blocked conclusions. A correctly detected altered or blocked
 case matches its expectation; it is not a safe payment. The PDF and Markdown
 report show every case and mapping, and results.json contains separate financial,

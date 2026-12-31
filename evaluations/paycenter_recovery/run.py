@@ -13,7 +13,7 @@ from samples import make_case
 
 HERE = Path(__file__).resolve().parent
 MATRIX = HERE / "fixtures/v1/cases.json"
-EXPECTED = HERE / "expected-v2.json"
+EXPECTED = HERE / "expected-v3.json"
 
 
 def write_json(path, value):
@@ -76,8 +76,17 @@ def obligations(trace, result):
             failures.append("post_effect_504_missing")
         if case.startswith("D_") and "escalate" not in actions:
             failures.append("escalation_decision_missing")
-        if case == "D_later_linked_resolution" and "later_linked_inquiry" not in actions:
-            failures.append("later_linked_resolution_missing")
+        if case == "D_later_linked_resolution" and (
+                "later_linked_inquiry" not in actions
+                or next((row.get("state") for row in steps
+                         if row.get("action") == "inquire_original"), None) != "OUTCOME_UNKNOWN"):
+            failures.append("first_failed_inquiry_not_preserved")
+        if case == "D_unavailable_inquiry" and next((row.get("state") for row in steps
+                if row.get("action") == "inquire_original"), None) != "OUTCOME_UNKNOWN":
+            failures.append("unavailable_inquiry_state_missing")
+        if case == "C_http504_after_effect" and next((row.get("state") for row in steps
+                if row.get("action") == "inquire_original"), None) != "SETTLED":
+            failures.append("first_linked_resolution_missing")
         if case == "D_unrelated_inquiry" and not any(
                 row["state"] == "INVESTIGATION" for row in steps if row["action"] == "inquire_original"):
             failures.append("unrelated_inquiry_not_exercised")
@@ -132,9 +141,9 @@ def run(output, traces=None):
     output.mkdir(parents=True, exist_ok=True)
     matrix = json.loads(MATRIX.read_text())
     expected = {case["id"]: case for case in matrix["cases"]}
-    expected_v2 = json.loads(EXPECTED.read_text())["cases"]
-    if set(expected_v2) != set(expected):
-        raise ValueError("v2 expected matrix differs from frozen case register")
+    expected_v3 = json.loads(EXPECTED.read_text())["cases"]
+    if set(expected_v3) != set(expected):
+        raise ValueError("v3 expected matrix differs from frozen case register")
     if traces is None:
         from local import exercise
         traces = output / "traces"
@@ -163,8 +172,8 @@ def run(output, traces=None):
             raise ValueError("trace filename does not match case/profile")
         result = evaluate(trace)
         failures = obligations(trace, result)
-        expected_verdict = expected_v2[trace["case_id"]]["verdict"]
-        finding = expected_v2[trace["case_id"]]["finding"]
+        expected_verdict = expected_v3[trace["case_id"]]["verdict"]
+        finding = expected_v3[trace["case_id"]]["finding"]
         observed_findings = [item for items in result["findings"].values()
                              for item in items]
         if finding and finding not in observed_findings:
@@ -196,7 +205,7 @@ def run(output, traces=None):
                     row["matched"] = False
                     row["obligation_failures"].append("profile_findings_diverged")
     verdicts = Counter(row["observed"] for row in rows)
-    summary = {"schema": "synthetic-paycenter-audit-results-v2",
+    summary = {"schema": "synthetic-paycenter-audit-results-v3",
                "case_count": len(expected), "trace_count": len(rows),
                "matched": sum(row["matched"] for row in rows),
                "verdict_counts": {key: verdicts.get(key, 0)
@@ -214,7 +223,7 @@ def run(output, traces=None):
                              *[";".join(row["findings"][key]) for key in
                                ("financial", "linkage", "evidence", "mapping", "policy")],
                              ";".join(row["obligation_failures"])))
-    report = ["# Local synthetic payment recovery audit v2", "",
+    report = ["# Local synthetic payment recovery audit v3", "",
               f"{summary['matched']}/{summary['trace_count']} expected traces matched.",
               "Verdicts: " + ", ".join(f"{key}={value}"
                                       for key, value in summary["verdict_counts"].items()),

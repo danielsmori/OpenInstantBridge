@@ -181,6 +181,7 @@ def evaluate(trace):
     if trace.get("source") == "running-local-synthetic-services":
         steps = trace.get("observations", [])
         actions = {row.get("action"): row for row in steps if isinstance(row, dict)}
+        local_instruction = instructions.get("I-1", {})
         required = ("submit", "read_hold_before_inquiry", "repeat_same_request",
                     "changed_destination_retry", "inquire_original",
                     "read_independent_rail")
@@ -190,6 +191,8 @@ def evaluate(trace):
             findings["evidence"].append("local_recovery_sequence_incomplete")
         if actions.get("repeat_same_request", {}).get("same_operation") is not True:
             findings["linkage"].append("repeat_operation_mismatch")
+        if actions.get("repeat_same_request", {}).get("state") != "OUTCOME_UNKNOWN":
+            findings["evidence"].append("pre_inquiry_state_inconsistent")
         for name in ("inquire_original", "later_linked_inquiry"):
             if name in actions and actions[name].get("linked_to_original") is not True:
                 findings["linkage"].append("inquiry_operation_mismatch")
@@ -206,6 +209,14 @@ def evaluate(trace):
                        or r.get("operation_id") != "OP-1"
                        for rows in records.values() for r in rows)):
             findings["linkage"].append("financial_reference_mismatch")
+        if (local_instruction.get("account_id") != balance.get("account_id")
+                or local_instruction.get("operation_id") != balance.get("operation_id")
+                or any(r.get("account_id") != local_instruction.get("account_id")
+                       or r.get("operation_id") != local_instruction.get("operation_id")
+                       for rows in records.values() for r in rows)
+                or any(row.get("account_id") != local_instruction.get("account_id")
+                       for row in steps if isinstance(row, dict) and "account_id" in row)):
+            findings["linkage"].append("instruction_reference_mismatch")
         rail_events = trace.get("rail_events", [])
         if (not isinstance(rail_events, list) or len(rail_events) != 2
                 or not all(isinstance(row, dict) for row in rail_events)
@@ -217,8 +228,25 @@ def evaluate(trace):
                 or rail_events[0]["event_id"] >= rail_events[1]["event_id"]
                 or any(row.get("message_id") != "MSG-1" for row in rail_events)):
             findings["evidence"].append("post_effect_504_missing")
+        if (isinstance(rail_events, list) and rail_events
+                and isinstance(rail_events[0], dict)):
+            remote_status = rail_events[0].get("status")
+            independent_status = actions.get("read_independent_rail", {}).get("status")
+            if remote_status != independent_status or remote_status not in ("SETTLED", "REJECTED"):
+                findings["evidence"].append("rail_status_conflict")
+            if available["settlement"] and records["settlement"] and remote_status != "SETTLED":
+                findings["evidence"].append("settlement_rail_status_conflict")
+            if (available["settlement"] and records["settlement"]
+                    and independent_status != "SETTLED"):
+                findings["evidence"].append("independent_rail_status_conflict")
         if actions.get("changed_destination_retry", {}).get("http") != 409:
             findings["policy"].append("replacement_not_blocked")
+        if (actions.get("changed_destination_retry", {}).get("http") == 409
+                and actions.get("changed_destination_retry", {}).get("replacement_blocked") is not True):
+            findings["policy"].append("replacement_decision_conflict")
+        if ("later_linked_inquiry" in actions
+                and actions.get("inquire_original", {}).get("state") == "SETTLED"):
+            findings["evidence"].append("premature_first_inquiry_finality")
         if trace.get("pending"):
             if (actions.get("escalate", {}).get("decision") != "manual_review"
                     or actions.get("changed_destination_retry", {}).get("replacement_blocked")

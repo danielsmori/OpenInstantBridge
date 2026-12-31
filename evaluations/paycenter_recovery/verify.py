@@ -9,8 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-ARCHIVE = HERE / "evidence/v2"
-HISTORICAL = HERE / "evidence/v1"
+ARCHIVE = HERE / "evidence/v3"
+HISTORICAL = (HERE / "evidence/v1", HERE / "evidence/v2")
 
 
 def compare_tree(expected, observed):
@@ -31,7 +31,7 @@ def main():
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         if actual != digest:
             raise AssertionError("source differs from pinned evidence: " + name)
-    for archive in (HISTORICAL, ARCHIVE):
+    for archive in (*HISTORICAL, ARCHIVE):
         for line in (archive / "SHA256SUMS").read_text().splitlines():
             digest, relative = line.split("  ", 1)
             if hashlib.sha256((archive / relative).read_bytes()).hexdigest() != digest:
@@ -49,8 +49,8 @@ def main():
         for name in ("results.json", "results.csv", "report.md", "report.pdf"):
             if (ARCHIVE / name).read_bytes() != (offline / name).read_bytes():
                 raise AssertionError("offline rescoring differs: " + name)
-    print("Verified pinned source, 24 v2 traces, fresh generation, offline rescoring, "
-          "PDF and v1/v2 hashes")
+    print("Verified pinned source, 24 v3 traces, fresh generation, offline rescoring, "
+          "PDF and v1/v2/v3 hashes")
 
 
 if __name__ == "__main__":
