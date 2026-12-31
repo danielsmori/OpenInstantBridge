@@ -1,0 +1,44 @@
+{
+  "ambiguous_reference": {
+    "duplicate_settlement": "clean",
+    "extra_submission": "clean",
+    "final_balance": "agree",
+    "missing_posting": "clean",
+    "reference": "ambiguous"
+  },
+  "balanced_double_settlement": {
+    "duplicate_settlement": "issue",
+    "extra_submission": "clean",
+    "final_balance": "agree",
+    "missing_posting": "clean",
+    "reference": "linked"
+  },
+  "clean": {
+    "duplicate_settlement": "clean",
+    "extra_submission": "clean",
+    "final_balance": "agree",
+    "missing_posting": "clean",
+    "reference": "linked"
+  },
+  "incomplete": {
+    "duplicate_settlement": "undetermined",
+    "extra_submission": "clean",
+    "final_balance": "undetermined",
+    "missing_posting": "undetermined",
+    "reference": "unavailable"
+  },
+  "lost_confirmation": {
+    "duplicate_settlement": "clean",
+    "extra_submission": "issue",
+    "final_balance": "agree",
+    "missing_posting": "clean",
+    "reference": "linked"
+  },
+  "missing_posting": {
+    "duplicate_settlement": "clean",
+    "extra_submission": "clean",
+    "final_balance": "agree",
+    "missing_posting": "issue",
+    "reference": "linked"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "accounts": [
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "lost_confirmation"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "missing_posting"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "balanced_double_settlement"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": null,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "incomplete"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "ambiguous_reference"
+      }
+    }
+  ],
+  "postings": [
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      }
+    },
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "lost_confirmation"
+      }
+    },
+    {
+      "count": 0,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "missing_posting"
+      }
+    },
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "balanced_double_settlement"
+      }
+    },
+    {
+      "count": null,
+      "feed_complete": false,
+      "id": {
+        "kind": "payment",
+        "value": "incomplete"
+      }
+    },
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "ambiguous_reference"
+      }
+    }
+  ],
+  "rail": [
+    {
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      },
+      "original_ids": [
+        "o-clean"
+      ],
+      "settlement_count": 1,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "lost_confirmation"
+      },
+      "original_ids": [
+        "o-lost"
+      ],
+      "settlement_count": 1,
+      "submission_count": 2
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "missing_posting"
+      },
+      "original_ids": [
+        "o-post"
+      ],
+      "settlement_count": 1,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "balanced_double_settlement"
+      },
+      "original_ids": [
+        "o-double"
+      ],
+      "settlement_count": 2,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "incomplete"
+      },
+      "original_ids": [],
+      "settlement_count": null,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "ambiguous_reference"
+      },
+      "original_ids": [
+        "o-a",
+        "o-b"
+      ],
+      "settlement_count": 1,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      },
+      "original_ids": [
+        "o-clean"
+      ],
+      "settlement_count": 1,
+      "submission_count": 2
+    }
+  ],
+  "schema": "beta-v1"
+}
