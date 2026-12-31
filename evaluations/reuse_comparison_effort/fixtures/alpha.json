@@ -14,11 +14,13 @@
         "currency": "USD"
       },
       "observations": {
+        "offsetting_credit_minor": 0,
         "posting": 1,
         "posting_feed_complete": true,
         "references": [
           "o-clean"
         ],
+        "response_lost": false,
         "settlement": 1,
         "submission": 1
       }
@@ -37,11 +39,13 @@
         "currency": "USD"
       },
       "observations": {
+        "offsetting_credit_minor": 0,
         "posting": 1,
         "posting_feed_complete": true,
         "references": [
           "o-lost"
         ],
+        "response_lost": true,
         "settlement": 1,
         "submission": 2
       }
@@ -60,11 +64,13 @@
         "currency": "USD"
       },
       "observations": {
+        "offsetting_credit_minor": 0,
         "posting": 0,
         "posting_feed_complete": true,
         "references": [
           "o-post"
         ],
+        "response_lost": false,
         "settlement": 1,
         "submission": 1
       }
@@ -83,11 +89,13 @@
         "currency": "USD"
       },
       "observations": {
+        "offsetting_credit_minor": 30000,
         "posting": 1,
         "posting_feed_complete": true,
         "references": [
           "o-double"
         ],
+        "response_lost": false,
         "settlement": 2,
         "submission": 1
       }
@@ -106,9 +114,11 @@
         "currency": "USD"
       },
       "observations": {
+        "offsetting_credit_minor": 0,
         "posting": null,
         "posting_feed_complete": false,
         "references": [],
+        "response_lost": false,
         "settlement": null,
         "submission": 1
       }
@@ -127,12 +137,14 @@
         "currency": "USD"
       },
       "observations": {
+        "offsetting_credit_minor": 0,
         "posting": 1,
         "posting_feed_complete": true,
         "references": [
           "o-a",
           "o-b"
         ],
+        "response_lost": false,
         "settlement": 1,
         "submission": 1
       }

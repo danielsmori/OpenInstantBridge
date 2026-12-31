@@ -17,7 +17,7 @@ Integration Alpha uses nested event envelopes and decimal dollar strings. Integr
 | incomplete | undetermined | undetermined | clean | undetermined | unavailable |
 | ambiguous_reference | agree | clean | clean | clean | ambiguous |
 
-The balanced duplicate has two settlement records and an offsetting credit; the closing balance still agrees. `incomplete` has no terminal core balance or complete posting feed. `ambiguous_reference` has two candidate original IDs for one reply. Negative controls: unknown personal-data field, malformed money unit, and conflicting duplicate event ID. These must fail closed; neither arm may emit a clean successful report. Order permutations must leave labels unchanged.
+The balanced duplicate has two settlement records and an explicitly observed synthetic offsetting credit; the closing balance still agrees. `lost_confirmation` has an explicit lost-response flag and two submissions. `incomplete` has no terminal core balance or complete posting feed. `ambiguous_reference` has two candidate original IDs for one reply. Negative controls: unknown personal-data field, malformed money unit, and conflicting duplicate event ID. These must fail closed at shared ingress before either arm emits a report. Order permutations must leave labels unchanged.
 
 ## Arms and fairness
 

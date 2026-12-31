@@ -111,9 +111,11 @@
         "kind": "payment",
         "value": "clean"
       },
+      "offsetting_credit_minor": 0,
       "original_ids": [
         "o-clean"
       ],
+      "response_lost": false,
       "settlement_count": 1,
       "submission_count": 1
     },
@@ -122,9 +124,11 @@
         "kind": "payment",
         "value": "lost_confirmation"
       },
+      "offsetting_credit_minor": 0,
       "original_ids": [
         "o-lost"
       ],
+      "response_lost": true,
       "settlement_count": 1,
       "submission_count": 2
     },
@@ -133,9 +137,11 @@
         "kind": "payment",
         "value": "missing_posting"
       },
+      "offsetting_credit_minor": 0,
       "original_ids": [
         "o-post"
       ],
+      "response_lost": false,
       "settlement_count": 1,
       "submission_count": 1
     },
@@ -144,9 +150,11 @@
         "kind": "payment",
         "value": "balanced_double_settlement"
       },
+      "offsetting_credit_minor": 30000,
       "original_ids": [
         "o-double"
       ],
+      "response_lost": false,
       "settlement_count": 2,
       "submission_count": 1
     },
@@ -155,7 +163,9 @@
         "kind": "payment",
         "value": "incomplete"
       },
+      "offsetting_credit_minor": 0,
       "original_ids": [],
+      "response_lost": false,
       "settlement_count": null,
       "submission_count": 1
     },
@@ -164,10 +174,12 @@
         "kind": "payment",
         "value": "ambiguous_reference"
       },
+      "offsetting_credit_minor": 0,
       "original_ids": [
         "o-a",
         "o-b"
       ],
+      "response_lost": false,
       "settlement_count": 1,
       "submission_count": 1
     }

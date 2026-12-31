@@ -4,41 +4,53 @@
     "extra_submission": "clean",
     "final_balance": "agree",
     "missing_posting": "clean",
-    "reference": "ambiguous"
+    "offsetting_credit_minor": 0,
+    "reference": "ambiguous",
+    "response": "observed"
   },
   "balanced_double_settlement": {
     "duplicate_settlement": "issue",
     "extra_submission": "clean",
     "final_balance": "agree",
     "missing_posting": "clean",
-    "reference": "linked"
+    "offsetting_credit_minor": 30000,
+    "reference": "linked",
+    "response": "observed"
   },
   "clean": {
     "duplicate_settlement": "clean",
     "extra_submission": "clean",
     "final_balance": "agree",
     "missing_posting": "clean",
-    "reference": "linked"
+    "offsetting_credit_minor": 0,
+    "reference": "linked",
+    "response": "observed"
   },
   "incomplete": {
     "duplicate_settlement": "undetermined",
     "extra_submission": "clean",
     "final_balance": "undetermined",
     "missing_posting": "undetermined",
-    "reference": "unavailable"
+    "offsetting_credit_minor": 0,
+    "reference": "unavailable",
+    "response": "observed"
   },
   "lost_confirmation": {
     "duplicate_settlement": "clean",
     "extra_submission": "issue",
     "final_balance": "agree",
     "missing_posting": "clean",
-    "reference": "linked"
+    "offsetting_credit_minor": 0,
+    "reference": "linked",
+    "response": "lost"
   },
   "missing_posting": {
     "duplicate_settlement": "clean",
     "extra_submission": "clean",
     "final_balance": "agree",
     "missing_posting": "issue",
-    "reference": "linked"
+    "offsetting_credit_minor": 0,
+    "reference": "linked",
+    "response": "observed"
   }
 }

@@ -65,12 +65,15 @@ def beta_v1(raw):
         account, r, p = accounts[case], rail[case], postings[case]
         require(set(account) == {"id", "currency", "bridge_minor", "core_minor"} and
                 account["currency"] == "USD", "account fields")
-        require(set(r) == {"id", "submission_count", "settlement_count", "original_ids"} and
+        require(set(r) == {"id", "submission_count", "settlement_count", "original_ids",
+                           "response_lost", "offsetting_credit_minor"} and
                 set(p) == {"id", "count", "feed_complete"}, "feed fields")
         result.append((case, account["bridge_minor"], account["core_minor"],
                        {"posting": p["count"], "submission": r["submission_count"],
                         "settlement": r["settlement_count"], "references": r["original_ids"],
-                        "posting_feed_complete": p["feed_complete"]}))
+                        "posting_feed_complete": p["feed_complete"],
+                        "response_lost": r["response_lost"],
+                        "offsetting_credit_minor": r["offsetting_credit_minor"]}))
     return result
 
 
@@ -84,7 +87,8 @@ def beta_v2(raw):
                 tx["currency"] == "USD" and type(tx["time_ms"]) is int and
                 tx["time_ms"] == 1796083200000, "beta v2 transaction")
         require(set(tx["balances"]) == {"bridge_micro", "core_micro"} and
-                set(tx["rail"]) == {"submissions", "settlements", "original"} and
+                set(tx["rail"]) == {"submissions", "settlements", "original",
+                                    "response_lost", "offsetting_credit_micro"} and
                 set(tx["posting"]) == {"count", "complete"}, "beta v2 fields")
         def minor(micro):
             if micro is None:
@@ -102,7 +106,9 @@ def beta_v2(raw):
                         "posting_feed_complete": tx["posting"]["complete"],
                         "submission": tx["rail"]["submissions"],
                         "settlement": tx["rail"]["settlements"],
-                        "references": [ref["value"] for ref in originals]}))
+                        "references": [ref["value"] for ref in originals],
+                        "response_lost": tx["rail"]["response_lost"],
+                        "offsetting_credit_minor": minor(tx["rail"]["offsetting_credit_micro"])}))
     return result
 
 
@@ -119,23 +125,26 @@ def normalize(raw):
         integer(bridge, "bridge balance")
         if core is not None:
             integer(core, "core balance")
-        require(set(obs) == {"posting", "submission", "settlement", "references", "posting_feed_complete"},
+        require(set(obs) == {"posting", "submission", "settlement", "references",
+                             "posting_feed_complete", "response_lost", "offsetting_credit_minor"},
                 "observation fields")
         for key in ("posting", "submission", "settlement"):
             if obs[key] is not None:
                 integer(obs[key], key)
         require(type(obs["posting_feed_complete"]) is bool and
+                type(obs["response_lost"]) is bool and
                 type(obs["references"]) is list and
                 all(type(x) is str and x for x in obs["references"]), "reference/feed type")
         require(not obs["posting_feed_complete"] or obs["posting"] is not None,
                 "complete posting feed requires count")
         require(obs["posting_feed_complete"] or obs["posting"] is None,
                 "incomplete posting feed cannot assert count")
+        integer(obs["offsetting_credit_minor"], "offsetting credit")
         result.append({"case": case, "bridge": bridge, "core": core, **obs})
     return sorted(result, key=lambda row: row["case"])
 
 
-def artifacts(rows):
+def artifacts(rows, source_ref):
     records, units, feeds = [], [], []
     for row in rows:
         case = row["case"]
@@ -144,7 +153,7 @@ def artifacts(rows):
                             "correlation_key": case, "currency": "USD", "event_id": f"{case}.{kind}.{source}",
                             "event_type": kind, "source": source, "phase": "terminal", "operation": operation,
                             "complete": True, "time_basis": "simulated_tick", "time_value": tick,
-                            "source_ref": "synthetic/reuse-effort", **values})
+                            "source_ref": source_ref, **values})
         event("balance", "bridge", "account", 1, amount_minor=row["bridge"])
         if row["core"] is not None:
             event("balance", "core", "account", 2, amount_minor=row["core"])
@@ -160,13 +169,12 @@ def artifacts(rows):
         for check, label in labels.items():
             unit = {"case_id": case, "check": check, "expected": label,
                     "operation": "account" if check == "final_balance" else "payment",
-                    "reason": "predeclared_synthetic", "source_ref": "synthetic/reuse-effort",
+                    "reason": "predeclared_synthetic", "source_ref": source_ref,
                     "trigger_phase": "terminal", "window_end_phase": "terminal"}
             if check == "missing_posting":
                 unit["reference_count"] = 1
             units.append(unit)
-        feeds.append({"case_id": case, "status": "complete", "alerts": [],
-                      "source_ref": "synthetic/reuse-effort"})
+        feeds.append({"case_id": case, "status": "complete", "alerts": []})
     export = {"schema": "generic-export-v1", "dataset_id": "reuse-effort-synthetic-v1",
               "source_revision": "synthetic-v1", "records": records}
     mapping = {"schema": "generic-mapping-v1", "fields": {key: key for key in
@@ -185,7 +193,8 @@ def main():
     args = parser.parse_args()
     rows = normalize(json.loads(args.source.read_text()))
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, value in zip(("export", "mapping", "expectations", "alerts"), artifacts(rows)):
+    source_ref = "evaluations/reuse_comparison_effort/fixtures/" + args.source.name
+    for name, value in zip(("export", "mapping", "expectations", "alerts"), artifacts(rows, source_ref)):
         (args.output / f"{name}.json").write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
     (args.output / "supplement.json").write_text(json.dumps(rows, indent=2, sort_keys=True) + "\n")
 
