@@ -74,8 +74,42 @@ def beta_v1(raw):
     return result
 
 
+def beta_v2(raw):
+    require(set(raw) == {"schema", "records"} and raw["schema"] == "beta-v2", "beta v2 schema")
+    result = []
+    for row in raw["records"]:
+        require(set(row) == {"transaction"}, "beta v2 envelope")
+        tx = row["transaction"]
+        require(set(tx) == {"id", "currency", "time_ms", "balances", "rail", "posting"} and
+                tx["currency"] == "USD" and type(tx["time_ms"]) is int and
+                tx["time_ms"] == 1796083200000, "beta v2 transaction")
+        require(set(tx["balances"]) == {"bridge_micro", "core_micro"} and
+                set(tx["rail"]) == {"submissions", "settlements", "original"} and
+                set(tx["posting"]) == {"count", "complete"}, "beta v2 fields")
+        def minor(micro):
+            if micro is None:
+                return None
+            integer(micro, "micro unit")
+            require(micro % 10000 == 0, "micro unit precision")
+            return micro // 10000
+        originals = tx["rail"]["original"]
+        require(type(originals) is list and all(type(ref) is dict and
+                set(ref) == {"kind", "value"} and ref["kind"] == "provider" and
+                type(ref["value"]) is str for ref in originals), "original ID")
+        result.append((identity(tx["id"]), minor(tx["balances"]["bridge_micro"]),
+                       minor(tx["balances"]["core_micro"]),
+                       {"posting": tx["posting"]["count"],
+                        "posting_feed_complete": tx["posting"]["complete"],
+                        "submission": tx["rail"]["submissions"],
+                        "settlement": tx["rail"]["settlements"],
+                        "references": [ref["value"] for ref in originals]}))
+    return result
+
+
 def normalize(raw):
-    rows = alpha(raw) if raw.get("schema") == "alpha-v1" else beta_v1(raw)
+    schema = raw.get("schema")
+    rows = (alpha(raw) if schema == "alpha-v1" else
+            beta_v1(raw) if schema == "beta-v1" else beta_v2(raw))
     result = []
     seen = set()
     for case, bridge, core, obs in rows:
