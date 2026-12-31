@@ -72,9 +72,9 @@ def pdf(path, lines):
     pages = [wrapped[n:n + 58] for n in range(0, len(wrapped), 58)]
     objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"", b"<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>"]
     for page in pages:
+        escaped = [line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)") for line in page]
         stream = "BT /F1 9 Tf 44 800 Td 12 TL\n" + "\n".join(
-            f"({line.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)')}) Tj T*"
-            for line in page) + "\nET"
+            f"({line}) Tj T*" for line in escaped) + "\nET"
         data = stream.encode("latin-1", errors="replace")
         content_id = len(objects) + 1
         objects.append(f"<< /Length {len(data)} >>\nstream\n".encode() + data + b"endstream")
