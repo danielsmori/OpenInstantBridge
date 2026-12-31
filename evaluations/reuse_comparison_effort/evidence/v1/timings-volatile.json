@@ -1,144 +1,144 @@
 {
   "kit_extraction_samples_ns": [
-    37766250,
-    17519958,
-    42211417
+    14805584,
+    10486833,
+    10138458
   ],
   "measurements": [
     {
       "arm": "A",
-      "execution_ns": 27265334,
+      "execution_ns": 22115833,
       "repetition": 1,
-      "setup_ingest_ns": 36079917,
+      "setup_ingest_ns": 24207250,
       "source": "alpha"
     },
     {
       "arm": "B",
-      "execution_ns": 54976834,
+      "execution_ns": 50158291,
       "repetition": 1,
-      "setup_ingest_ns": 36079917,
+      "setup_ingest_ns": 24207250,
       "source": "alpha"
     },
     {
       "arm": "A",
-      "execution_ns": 27525667,
+      "execution_ns": 21870417,
       "repetition": 2,
-      "setup_ingest_ns": 29611959,
+      "setup_ingest_ns": 24245834,
       "source": "alpha"
     },
     {
       "arm": "B",
-      "execution_ns": 53522375,
+      "execution_ns": 43837834,
       "repetition": 2,
-      "setup_ingest_ns": 29611959,
+      "setup_ingest_ns": 24245834,
       "source": "alpha"
     },
     {
       "arm": "A",
-      "execution_ns": 25732542,
+      "execution_ns": 21479375,
       "repetition": 3,
-      "setup_ingest_ns": 27697583,
+      "setup_ingest_ns": 26621583,
       "source": "alpha"
     },
     {
       "arm": "B",
-      "execution_ns": 53005375,
+      "execution_ns": 42782125,
       "repetition": 3,
-      "setup_ingest_ns": 27697583,
+      "setup_ingest_ns": 26621583,
       "source": "alpha"
     },
     {
       "arm": "A",
-      "execution_ns": 27118458,
+      "execution_ns": 22094541,
       "repetition": 1,
-      "setup_ingest_ns": 26779875,
+      "setup_ingest_ns": 23489666,
       "source": "beta-v1"
     },
     {
       "arm": "B",
-      "execution_ns": 57145834,
+      "execution_ns": 49696917,
       "repetition": 1,
-      "setup_ingest_ns": 26779875,
+      "setup_ingest_ns": 23489666,
       "source": "beta-v1"
     },
     {
       "arm": "A",
-      "execution_ns": 26434875,
+      "execution_ns": 21848750,
       "repetition": 2,
-      "setup_ingest_ns": 28012458,
+      "setup_ingest_ns": 25006208,
       "source": "beta-v1"
     },
     {
       "arm": "B",
-      "execution_ns": 49969500,
+      "execution_ns": 45779375,
       "repetition": 2,
-      "setup_ingest_ns": 28012458,
+      "setup_ingest_ns": 25006208,
       "source": "beta-v1"
     },
     {
       "arm": "A",
-      "execution_ns": 24552875,
+      "execution_ns": 22817833,
       "repetition": 3,
-      "setup_ingest_ns": 27539292,
+      "setup_ingest_ns": 28729584,
       "source": "beta-v1"
     },
     {
       "arm": "B",
-      "execution_ns": 48097708,
+      "execution_ns": 46819375,
       "repetition": 3,
-      "setup_ingest_ns": 27539292,
+      "setup_ingest_ns": 28729584,
       "source": "beta-v1"
     },
     {
       "arm": "A",
-      "execution_ns": 23430042,
+      "execution_ns": 22341625,
       "repetition": 1,
-      "setup_ingest_ns": 25680916,
+      "setup_ingest_ns": 28453500,
       "source": "beta-v2"
     },
     {
       "arm": "B",
-      "execution_ns": 46711708,
+      "execution_ns": 46032292,
       "repetition": 1,
-      "setup_ingest_ns": 25680916,
+      "setup_ingest_ns": 28453500,
       "source": "beta-v2"
     },
     {
       "arm": "A",
-      "execution_ns": 26439791,
+      "execution_ns": 23311792,
       "repetition": 2,
-      "setup_ingest_ns": 26162875,
+      "setup_ingest_ns": 24463417,
       "source": "beta-v2"
     },
     {
       "arm": "B",
-      "execution_ns": 51177750,
+      "execution_ns": 46974792,
       "repetition": 2,
-      "setup_ingest_ns": 26162875,
+      "setup_ingest_ns": 24463417,
       "source": "beta-v2"
     },
     {
       "arm": "A",
-      "execution_ns": 26658875,
+      "execution_ns": 24127292,
       "repetition": 3,
-      "setup_ingest_ns": 28633083,
+      "setup_ingest_ns": 24592458,
       "source": "beta-v2"
     },
     {
       "arm": "B",
-      "execution_ns": 52255292,
+      "execution_ns": 48905125,
       "repetition": 3,
-      "setup_ingest_ns": 28633083,
+      "setup_ingest_ns": 24592458,
       "source": "beta-v2"
     }
   ],
   "median_execution_ns": {
-    "alpha-A": 27265334,
-    "alpha-B": 53522375,
-    "beta-v1-A": 26434875,
-    "beta-v1-B": 49969500,
-    "beta-v2-A": 26439791,
-    "beta-v2-B": 51177750
+    "alpha-A": 21870417,
+    "alpha-B": 43837834,
+    "beta-v1-A": 22094541,
+    "beta-v1-B": 46819375,
+    "beta-v2-A": 23311792,
+    "beta-v2-B": 46974792
   },
   "standalone_setup_samples_ns": [
     0,
