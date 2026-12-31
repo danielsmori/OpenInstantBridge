@@ -184,7 +184,7 @@ def run(output, repetitions=3):
     (output / "report.md").write_text("# Synthetic reuse effort comparison\n\n" + "\n\n".join(lines[1:]) + "\n")
     pdf(output / "report.pdf", lines)
     names = sorted(p.name for p in output.iterdir() if p.is_file() and p.name not in
-                   ("SHA256SUMS", "timings-volatile.json"))
+                   ("SHA256SUMS", "timings-volatile.json", "manifest.md"))
     (output / "SHA256SUMS").write_text("".join(f"{digest(output / name)}  {name}\n" for name in names))
     return result
 
