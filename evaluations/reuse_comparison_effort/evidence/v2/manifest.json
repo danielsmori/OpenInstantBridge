@@ -1,0 +1,54 @@
+{
+  "author_run_python": "3.15.2",
+  "base_commit": "e19f1f34d5093d7614f29365a754e5dcfc0ad3d0",
+  "clarification_commit": "e94743a8787b07b9ab193ee0b2300da1106af0ef",
+  "commands": [
+    "python3 evaluations/reuse_comparison_effort/run.py --output evaluations/reuse_comparison_effort/evidence/v2",
+    "python3 evaluations/reuse_comparison_effort/verify.py",
+    "python3 evaluations/reuse_comparison_effort/verify_saved.py evaluations/reuse_comparison_effort/evidence/v2"
+  ],
+  "date_utc": "2027-01-01",
+  "fixture_sha256sums": "3f6399c5fe54cb9712b5919b46033f26b7e1ed54a29ff8c621d8029b44697a79",
+  "historical_v1_sha256sums": "c50b8ae5cc1188ad08cce93e4e4169b30c6cec7276177b277a8011033cc8faae",
+  "limitations": [
+    "All inputs synthetic and author run; no bank or provider validation.",
+    "Both arms use shared ingress and supplemental duplicate/reference checks.",
+    "Input-derived native assessment labels are not independent ground truth; frozen external expected.json is comparison truth.",
+    "No human engineering time, labor savings, native alert effectiveness or adoption inference."
+  ],
+  "methodology": {
+    "arms": 2,
+    "cases_per_format": 6,
+    "formats": 3,
+    "repetitions": 3,
+    "shared_adaptation": "ingest.py",
+    "shared_supplement": "score_shared.py",
+    "timing": "volatile local process wall time only"
+  },
+  "results": {
+    "comparison_matched": 36,
+    "comparison_rows": 36,
+    "negative_controls": 3,
+    "negative_rejected": 3,
+    "repetition_matched": 108,
+    "repetition_rows": 108
+  },
+  "schema": "reuse-effort-manifest-v2",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "f67b7d0ded5afabc705ba8faf58b7cf691ba1f8f57480f668b37c0449c87ec8d",
+    "evaluations/reuse_comparison_effort/CLARIFICATION-v2.md": "c59a0dfdf538827a1dfe12f6cf5c9445ae63ffbd673d1de0ad0a3fd4d652344e",
+    "evaluations/reuse_comparison_effort/PROTOCOL.md": "490116c61bc6f63aa815dada7496529dc71848ae308df3d73236dbaaaa549a74",
+    "evaluations/reuse_comparison_effort/README.md": "3929dc93c989f706f39f408217a8876e1bdf3af6058c8575e42b1c3ed1b27b4a",
+    "evaluations/reuse_comparison_effort/fixtures/SHA256SUMS": "3f6399c5fe54cb9712b5919b46033f26b7e1ed54a29ff8c621d8029b44697a79",
+    "evaluations/reuse_comparison_effort/fixtures/expected.json": "43d80062148b508ff4173601963adb317a69579ee9db92e18fd4cd724d2b3713",
+    "evaluations/reuse_comparison_effort/ingest.py": "e0e1ed06cf8566764ae8e84f9e8d24b9cc730be6ea12296577b22cb83913a4b1",
+    "evaluations/reuse_comparison_effort/run.py": "28bf6b6547168edb9d33768e669c8eafaadcef6fe49a9be208e6bb1b922bf461",
+    "evaluations/reuse_comparison_effort/score_shared.py": "e9ec764a1943c275d2b3eeb885f54703f82493b0fc576e326099eb08359d3bbf",
+    "evaluations/reuse_comparison_effort/test_effort.py": "fe2ac70cd1982eb78e81f077db33e67cd588e385fa851eb80da0528533b72ff7",
+    "evaluations/reuse_comparison_effort/test_review_v2.py": "b2579db32cc771ab4d70333adc1eaf5a45bfefe9e15bb1157c5c9d4e76bc17d5",
+    "evaluations/reuse_comparison_effort/verify.py": "40c690850781678e5ef11e88f0503ff60b3c0f0a1cec9a92f2460d83110cb630",
+    "evaluations/reuse_comparison_effort/verify_saved.py": "4ab6f3e407f6f03e8e59fa31636c917121a451c83163a5750947587961c5c0a6"
+  },
+  "tested_source_commit": "6ab8645ce5b062ea4193a60633bb622bc6d9b105",
+  "toolkit_sha256": "a165a48dfd3c200c8984f15e24ae2379cac30f93a90dc676f24a07ddd0de1d9c"
+}
