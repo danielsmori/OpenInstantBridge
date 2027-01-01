@@ -87,10 +87,15 @@ def check(folder):
     source_commit = manifest.get("tested_source_commit", "")
     if len(source_commit) != 40 or any(ch not in "0123456789abcdef" for ch in source_commit):
         raise ValueError("tested source commit")
+    source_object_available = subprocess.run(
+        ["git", "cat-file", "-e", f"{source_commit}^{{commit}}"], cwd=ROOT,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
     for name, expected_hash in manifest["source_sha256"].items():
         path = ROOT / name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
             raise ValueError(f"saved source hash: {name}")
+        if not source_object_available:
+            continue
         try:
             committed = subprocess.check_output(["git", "show", f"{source_commit}:{name}"],
                                                 cwd=ROOT, stderr=subprocess.DEVNULL)

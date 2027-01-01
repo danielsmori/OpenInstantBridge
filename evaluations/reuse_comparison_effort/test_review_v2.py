@@ -111,6 +111,12 @@ class ReviewV2(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "checksum coverage"):
                 verify_saved.check(folder)
 
+    def test_shallow_checkout_uses_pinned_file_hashes(self):
+        archive = run.HERE / "evidence/v2"
+        with patch.object(verify_saved.subprocess, "run") as probe:
+            probe.return_value.returncode = 1
+            self.assertEqual(verify_saved.check(archive), 36)
+
     def test_blank_reference_and_missing_submission(self):
         for source in run.SOURCES:
             raw = fixture(source)
