@@ -74,6 +74,13 @@ def check(folder):
         raise ValueError("saved source hash coverage")
     if manifest.get("toolkit_sha256") != toolkit_hash:
         raise ValueError("saved manifest toolkit hash")
+    if manifest.get("fixture_sha256sums") != hashlib.sha256(
+            (FIX / "SHA256SUMS").read_bytes()).hexdigest():
+        raise ValueError("saved fixture hash")
+    if manifest.get("results") != {"comparison_rows": 36, "comparison_matched": 36,
+                                    "repetition_rows": 108, "repetition_matched": 108,
+                                    "negative_controls": 3, "negative_rejected": 3}:
+        raise ValueError("saved manifest totals")
     if manifest.get("historical_v1_sha256sums") != hashlib.sha256(
             (HERE / "evidence/v1/SHA256SUMS").read_bytes()).hexdigest():
         raise ValueError("historical archive hash")
@@ -105,12 +112,23 @@ def check(folder):
     for source in SOURCES:
         rows = sources[source]
         extra = supplement(rows)
+        normalized = json.loads((folder / f"{source}-B-normalized.json").read_text())
+        normalized_cases = unique(normalized["cases"], lambda row: row["case_id"],
+                                  "normalized case")
+        if set(normalized_cases) != set(expected):
+            raise ValueError(f"normalized case coverage: {source}")
         for arm in ("A", "B"):
             for repetition in (1, 2, 3):
                 name = (f"{source}-{arm}-raw.json" if repetition == 1 else
                         f"{source}-{arm}-r{repetition}-raw.json")
                 report = json.loads((folder / name).read_text())
                 native = labels(report, arm, rows)
+                if arm == "B" and repetition == 1:
+                    for reported in report["cases"]:
+                        events = normalized_cases[reported["case_id"]]["events"]
+                        if [{key: value for key, value in event.items() if key != "currency"}
+                                for event in events] != reported["timeline"]:
+                            raise ValueError(f"normalized/raw timeline mismatch: {source} {reported['case_id']}")
                 for case, truth in expected.items():
                     actual = {**native[case], **extra[case]}
                     saved = saved_repetitions[(source, arm, case, repetition)]
