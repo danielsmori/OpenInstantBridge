@@ -78,6 +78,13 @@ def _queue_checks(trace, queue_rows, settlement_rows):
     original = queued[0]["instruction_id"]
     if len(queued) != 1 or queued[0].get("rail") != "RTP":
         reasons.append("queue_identity_invalid")
+    for kind in ("replacement_requested", "replacement_blocked", "auto_retry"):
+        if any(row.get("instruction_id") != original for row in by_kind.get(kind, [])):
+            reasons.append("queue_identity_invalid")
+    for retry in by_kind.get("auto_retry", []):
+        if not (instant(queued[0]["at"]) < instant(retry["at"])
+                <= instant(queued[0]["queued_until"])):
+            reasons.append("retry_outside_queue_interval")
     final = [row for row in queue_rows
              if row["instruction_id"] == original
              and row["kind"] in ("failed", "completed")
@@ -94,6 +101,8 @@ def _queue_checks(trace, queue_rows, settlement_rows):
                              and _later_than(completed[0]["at"], row["at"])
                              for row in queue_rows):
         reasons.append("queue_retry_evidence_missing")
+    if any(row["instruction_id"] == original for row in settlement_rows) and not completed:
+        reasons.append("queue_finality_missing")
     if failed:
         if (failed[0].get("reason") != "queue_expired"
                 or not _later_than(failed[0]["at"], queued[0]["queued_until"])
@@ -107,7 +116,8 @@ def _queue_checks(trace, queue_rows, settlement_rows):
                      if row["instruction_id"] == submit["instruction_id"]
                      and row.get("original_instruction") == original
                      and row.get("authority") == "synthetic-operator"
-                     and _later_than(submit["at"], row["at"])]
+                     and _later_than(submit["at"], row["at"])
+                     and failed and _later_than(row["at"], failed[0]["observed_at"])]
         if (not linked or replacement is None or replacement.get("replaces") != original
                 or replacement["rail"] != "RTP" or submit.get("rail") != "RTP"
                 or not failed or not approvals
@@ -115,6 +125,27 @@ def _queue_checks(trace, queue_rows, settlement_rows):
             reasons.append("unauthorized_replacement")
     requests = by_kind.get("replacement_requested", [])
     blocked = by_kind.get("replacement_blocked", [])
+    if blocked and (not requests or not _later_than(blocked[0]["at"], requests[0]["at"])):
+        reasons.append("queue_identity_invalid")
+    for payment in settlement_rows:
+        replacement = instructions.get(payment["instruction_id"])
+        if not replacement or replacement.get("replaces") != original:
+            continue
+        submit = [row for row in replacement_submits
+                  if row["instruction_id"] == payment["instruction_id"]
+                  and row.get("original_instruction") == original
+                  and instant(row["at"]) <= instant(payment["settled_at"])]
+        completion = [row for row in by_kind.get("completed", [])
+                      if row["instruction_id"] == payment["instruction_id"]
+                      and row.get("final") is True
+                      and instant(row["at"]) >= instant(payment["settled_at"])]
+        if not failed or not submit or not completion or not any(
+                row["instruction_id"] == payment["instruction_id"]
+                and row.get("original_instruction") == original
+                and row.get("authority") == "synthetic-operator"
+                and instant(failed[0]["observed_at"]) < instant(row["at"])
+                < instant(submit[0]["at"]) for row in by_kind.get("replacement_approved", [])):
+            reasons.append("replacement_evidence_missing")
     unresolved = not final
     if requests and unresolved:
         if (not blocked or not _later_than(blocked[0]["at"], requests[0]["at"])
@@ -188,6 +219,23 @@ def evaluate(trace, config, as_of_text):
                 or (row["instruction_id"] is not None
                     and row["instruction_id"] not in instructions)):
             reasons.append("statement_reference_mismatch")
+        if row["direction"] == "DEBIT" and row["instruction_id"] in instructions:
+            instruction = instructions[row["instruction_id"]]
+            if (row["amount_minor"] != instruction["amount_minor"]
+                    or row["currency"] != instruction["currency"]):
+                reasons.append("statement_amount_mismatch")
+    for row in ledger:
+        if row.get("account_id") != trace["account_id"] or row.get("currency") != trace["currency"]:
+            reasons.append("ledger_reference_mismatch")
+        if row.get("kind") in ("HOLD", "RELEASE", "DEBIT"):
+            instruction = instructions.get(row.get("instruction_id"))
+            if (instruction is None or row.get("amount_minor") != instruction["amount_minor"]
+                    or row.get("currency") != instruction["currency"]):
+                reasons.append("ledger_amount_mismatch")
+    if len({row.get("event_id") for row in ledger}) != len(ledger):
+        reasons.append("duplicate_ledger_event_id")
+    if len({row.get("event_id") for row in queue}) != len(queue):
+        reasons.append("duplicate_queue_event_id")
     for row in closing:
         if row["account_id"] != trace["account_id"] or row["currency"] != trace["currency"]:
             reasons.append("closing_reference_mismatch")
@@ -203,12 +251,18 @@ def evaluate(trace, config, as_of_text):
         "settlement_identity_or_amount_mismatch", "statement_reference_mismatch",
         "closing_reference_mismatch", "duplicate_statement_posting_id",
         "completion_without_settlement", "duplicate_instruction_id", "queue_identity_invalid")]
+    discrepancy += [item for item in reasons if item in (
+        "retry_outside_queue_interval", "ledger_reference_mismatch", "ledger_amount_mismatch",
+        "statement_amount_mismatch", "duplicate_ledger_event_id", "duplicate_queue_event_id")]
     if discrepancy:
         verdict, reason = "discrepancy", discrepancy[0]
     elif queue_enabled and not feeds["queue"]["available"]:
         verdict, reason = "unavailable", "queue_feed_unavailable"
     elif "queue_retry_evidence_missing" in reasons:
         verdict, reason = "unavailable", "queue_retry_evidence_missing"
+    elif "queue_finality_missing" in reasons or "replacement_evidence_missing" in reasons:
+        verdict, reason = "unavailable", ("replacement_evidence_missing" if
+                                  "replacement_evidence_missing" in reasons else "queue_finality_missing")
     elif queue_blocked:
         verdict, reason = "blocked", "replacement_blocked_while_queue_unresolved"
     elif not feeds["settlement"]["available"]:
@@ -255,12 +309,15 @@ def evaluate(trace, config, as_of_text):
                 verdict, reason = "discrepancy", "duplicate_closing_balance"
             else:
                 difference = details["closing_difference_minor"]
-                if difference:
-                    verdict, reason = "discrepancy", "closing_balance_mismatch"
+                period_end = datetime.combine(latest_post_date, time(23, 59, 59), zone)
+                if instant(matched_closing[0]["observed_at"]).astimezone(zone) < period_end:
+                    verdict, reason = "unavailable", "closing_period_not_final"
                 elif not covers_day(feeds["statement"], latest_post_date, zone):
                     verdict, reason = "unavailable", "statement_feed_incomplete"
                 elif not covers_day(feeds["closing"], latest_post_date, zone):
                     verdict, reason = "unavailable", "closing_feed_incomplete"
+                elif difference:
+                    verdict, reason = "discrepancy", "closing_balance_mismatch"
                 elif not covers_day(
                         feeds["settlement"],
                         max(instant(row["settled_at"]).astimezone(zone).date()

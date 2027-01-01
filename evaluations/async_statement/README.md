@@ -4,15 +4,17 @@ Run from a clean checkout with Python 3:
 
     python3 evaluations/async_statement/verify.py
 
-This checks pinned source hashes and the [versioned evidence](evidence/v1),
+This checks pinned source hashes and the [v2 evidence](evidence/v2), while
+[v1](evidence/v1) remains historical. It
 runs regression tests, regenerates all 10 case traces and 15 as-of snapshots,
 rescores saved traces offline, and compares JSON, CSV, PDF, raw and normalized
 observations byte for byte. Direct generation and offline rescoring:
 
     python3 evaluations/async_statement/run.py --output target/async-statement
-    python3 evaluations/async_statement/run.py --traces evaluations/async_statement/evidence/v1/traces --output target/async-statement-offline
+    python3 evaluations/async_statement/run.py --traces evaluations/async_statement/evidence/v2/traces --output target/async-statement-offline
 
-The [frozen protocol](PROTOCOL.md) and [matrix/config](protocol-v1.json) set
+The [frozen protocol](PROTOCOL.md), [v2 criteria](CRITERIA-v2.md) and
+[matrix/config](protocol-v1.json) set
 the New York reporting cutoff, calendar holiday, posting and closing windows,
 as-of dates, expected verdicts and exact reasons. The runner accepts a
 different config with --config; a changed policy is evaluated against the
