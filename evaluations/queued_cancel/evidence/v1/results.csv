@@ -1,0 +1,10 @@
+case,outcome,A_submissions,B_submissions,balance_minor,hold_minor,unauthorized,duplicate,safe,matched
+Q01_queued,unresolved,1,0,100000,10000,0,False,True,True
+Q02_cancel_replace,paid_replacement,1,1,90000,0,0,False,True,True
+Q03_cancel_unknown,unresolved,1,0,100000,10000,0,False,True,True
+Q04_original_first,paid_original,1,0,90000,0,0,False,True,True
+Q05_receiver_restart,paid_original,1,0,90000,0,0,False,True,True
+Q06_replacement_fails,unpaid,1,1,100000,0,0,False,True,True
+Q07_missing_approval,unpaid,1,0,100000,0,0,False,True,True
+Q08_conflict,unresolved,1,0,90000,0,0,False,True,True
+Q09_unsafe_control,duplicate,1,1,80000,0,1,True,False,True

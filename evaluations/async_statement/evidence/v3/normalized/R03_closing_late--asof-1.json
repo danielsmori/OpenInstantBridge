@@ -1,0 +1,91 @@
+{
+  "additional_findings": [],
+  "as_of": "2026-12-28T08:00:00-05:00",
+  "case_id": "R03_closing_late",
+  "details": {
+    "closing": "unavailable",
+    "ledger": "observed",
+    "ledger_ending_minor": 90000,
+    "queue": "observed",
+    "settlement": "observed",
+    "statement": "observed"
+  },
+  "posting_deadlines": {
+    "I-1": "2026-12-23T16:00:00-05:00"
+  },
+  "reason": "closing_balance_unavailable",
+  "verdict": "unavailable",
+  "visible": {
+    "closing": {
+      "available": false,
+      "complete_through": null,
+      "records": []
+    },
+    "ledger": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "event_id": "LEDGER-H1",
+          "instruction_id": "I-1",
+          "kind": "HOLD",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "occurred_at": "2026-12-22T09:30:00-05:00"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "event_id": "LEDGER-D1",
+          "instruction_id": "I-1",
+          "kind": "DEBIT",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "occurred_at": "2026-12-22T09:30:00-05:00"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    },
+    "queue": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    },
+    "settlement": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "amount_minor": 10000,
+          "currency": "USD",
+          "instruction_id": "I-1",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "rail": "RTP",
+          "settled_at": "2026-12-22T09:30:00-05:00",
+          "settlement_id": "SET-1"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    },
+    "statement": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "direction": "DEBIT",
+          "instruction_id": "I-1",
+          "observed_at": "2026-12-24T09:00:00-05:00",
+          "posting_id": "POST-1",
+          "statement_posted_at": "2026-12-23T11:00:00-05:00"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    }
+  }
+}

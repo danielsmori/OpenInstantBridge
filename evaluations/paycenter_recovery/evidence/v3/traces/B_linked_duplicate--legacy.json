@@ -1,0 +1,128 @@
+{
+  "attempts": [
+    {
+      "client_request_id": "REQ-1",
+      "id": "A-1",
+      "instruction_id": "I-1"
+    },
+    {
+      "client_request_id": "REQ-2",
+      "id": "A-2",
+      "instruction_id": "I-1"
+    }
+  ],
+  "balance": {
+    "currency": "USD",
+    "ending_minor": 90000,
+    "held_minor": 0,
+    "source": "synthetic-ledger-snapshot",
+    "starting_minor": 100000
+  },
+  "case_id": "B_linked_duplicate",
+  "feeds": {
+    "ledger": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "HOLD-I-1-1",
+          "instruction_id": "I-1",
+          "kind": "HOLD"
+        },
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "DEBIT-I-1-1",
+          "instruction_id": "I-1",
+          "kind": "DEBIT"
+        }
+      ]
+    },
+    "posting": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "posting-I-1-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    },
+    "settlement": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "settlement-I-1-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    },
+    "submission": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "submission-I-1-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    }
+  },
+  "instructions": [
+    {
+      "amount_minor": 10000,
+      "currency": "USD",
+      "id": "I-1"
+    }
+  ],
+  "pending": false,
+  "policy": {},
+  "responses": [
+    {
+      "attempt_id": "A-1",
+      "client_request_id": "REQ-1",
+      "http_status": 202,
+      "instruction_id": "I-1",
+      "observed_at": "2026-12-29T00:00:00Z",
+      "profile": "legacy",
+      "raw": {
+        "CreditTransfer": {
+          "Id": "PROVIDER-1",
+          "Status": "Pending"
+        }
+      },
+      "response_kind": "accepted"
+    },
+    {
+      "attempt_id": "A-2",
+      "client_request_id": "REQ-2",
+      "http_status": 409,
+      "instruction_id": "I-1",
+      "observed_at": "2026-12-29T00:00:00Z",
+      "profile": "legacy",
+      "raw": {
+        "CreditTransfer": {
+          "Id": "NEW-ATTEMPT-ID",
+          "OriginalTransactionDetails": {
+            "Id": "PROVIDER-1"
+          }
+        },
+        "Error": {
+          "Code": "example-code-1"
+        }
+      },
+      "response_kind": "duplicate_error"
+    }
+  ],
+  "source": "invented-synthetic-example"
+}

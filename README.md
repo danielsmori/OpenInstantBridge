@@ -80,6 +80,8 @@ For a command-line check of both flows while the stack is running, use `python3 
 | Evaluations | [October 1, 2026 practical evaluation](docs/reliability/practical-evaluation-2026-10-01.md) and the dated bundles in [`docs/reliability/evidence/`](docs/reliability/evidence/). |
 | Independent ledger | The unchanged competing-payments test runs against [TigerBeetle](docs/reliability/tigerbeetle-s16.md). |
 | Check comparison | A [reproducible comparison](docs/reliability/s02-ledger-rail-comparison.md) runs the lost-confirmation test against two synthetic targets and scores a status-only check, an independent ledger-and-rail checklist and the test kit's evaluator. |
+| Payment recovery audit | A [local synthetic response and recovery evaluation](evaluations/paycenter_recovery/README.md) compares two read-only response mappings and tests a post-processing HTTP 504 with independent ledger and rail observations. No provider connection is used. |
+| Statement reconciliation | A [local synthetic as-of evaluation](evaluations/async_statement/README.md) separates settlement, statement postings, account closing balances, ledger effects and queued RTP retry decisions. |
 | Provider interface | A [read-only adapter](docs/integrations/fiserv-banking-hub.md) for Fiserv's Banking Hub trial environment. |
 
 The full list of components is in [docs/status.md](docs/status.md). Development history and open work are in [docs/roadmap.md](docs/roadmap.md) and [CHANGELOG.md](CHANGELOG.md).
@@ -208,6 +210,12 @@ Please also read the [Code of Conduct](CODE_OF_CONDUCT.md), the [governance note
 **The software.** Cite the repository, https://github.com/danielsmori/open-fednow, with the [release](https://github.com/danielsmori/open-fednow/releases) tag you used (for example `v0.1.0`), or the commit hash if you used an untagged checkout. Citation metadata is in [CITATION.cff](CITATION.cff), and GitHub's **Cite this repository** button reads it. The software does not have its own DOI. Use the commit-specific [evaluation report](docs/reliability/evaluation-report.md) to assess a particular checkout.
 
 **The paper.** The architecture preprint, *Bridging Legacy Core Banking to Both U.S. Instant Payment Rails: FedNow and RTP*, has its own DOI: [10.5281/zenodo.21114113](https://doi.org/10.5281/zenodo.21114113). That DOI identifies the preprint dated May 13, 2026, not this repository. The revised version of November 9, 2026 is in [docs/whitepaper.pdf](docs/whitepaper.pdf). See the [December 7 clarification of the preprint and public comment](docs/publication-clarification-2026-12-07.md) for the scope of the vendor tests, the earlier Pix work and the limits of the estimates.
+
+## Synthetic statement evaluation
+
+The [local asynchronous reconciliation evaluation](evaluations/async_statement/README.md)
+separates settlement, statement postings, account closing balances, ledger
+effects and queued RTP retry decisions across configurable as-of windows.
 
 ## License
 

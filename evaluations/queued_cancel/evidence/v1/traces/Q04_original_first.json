@@ -1,0 +1,127 @@
+{
+  "case_id": "Q04_original_first",
+  "currency": "USD",
+  "initial_balance_minor": 100000,
+  "schema": "queued-cancel-trace-v1",
+  "streams": {
+    "bank": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "destination": "old",
+        "event_id": "Q04_original_first.bank.register.A.0",
+        "instruction_id": "I",
+        "kind": "register",
+        "tick": 0
+      },
+      {
+        "attempt_id": "A",
+        "destination": "old",
+        "event_id": "Q04_original_first.bank.dispatch.A.2",
+        "instruction_id": "I",
+        "kind": "dispatch",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q04_original_first.bank.cancel_request.A.4",
+        "instruction_id": "I",
+        "kind": "cancel_request",
+        "tick": 4
+      },
+      {
+        "attempt_id": "B",
+        "destination": "new",
+        "event_id": "Q04_original_first.bank.replace_blocked.B.13",
+        "instruction_id": "I",
+        "kind": "replace_blocked",
+        "tick": 13
+      }
+    ],
+    "ledger": [
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q04_original_first.ledger.hold.A.1",
+        "instruction_id": "I",
+        "kind": "hold",
+        "tick": 1
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q04_original_first.ledger.release.A.10",
+        "instruction_id": "I",
+        "kind": "release",
+        "tick": 10
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q04_original_first.ledger.debit.A.11",
+        "instruction_id": "I",
+        "kind": "debit",
+        "tick": 11
+      }
+    ],
+    "provider": [
+      {
+        "attempt_id": "A",
+        "event_id": "Q04_original_first.provider.submit.A.2",
+        "instruction_id": "I",
+        "kind": "submit",
+        "tick": 2
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q04_original_first.provider.queued.A.3",
+        "instruction_id": "I",
+        "kind": "queued",
+        "receiver_available": false,
+        "tick": 3
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q04_original_first.provider.settled.A.6",
+        "instruction_id": "I",
+        "kind": "settled",
+        "tick": 6
+      },
+      {
+        "amount_minor": 10000,
+        "attempt_id": "A",
+        "currency": "USD",
+        "event_id": "Q04_original_first.provider.posted.A.7",
+        "instruction_id": "I",
+        "kind": "posted",
+        "tick": 7
+      },
+      {
+        "attempt_id": "A",
+        "event_id": "Q04_original_first.provider.cancel_result.A.8",
+        "final": true,
+        "instruction_id": "I",
+        "kind": "cancel_result",
+        "result": "REJECTED",
+        "tick": 8
+      },
+      {
+        "attempt_id": "A",
+        "complete": true,
+        "event_id": "Q04_original_first.provider.inquiry.A.9",
+        "instruction_id": "I",
+        "kind": "inquiry",
+        "posting": true,
+        "queue": "settled",
+        "settlement": true,
+        "tick": 9
+      }
+    ]
+  }
+}

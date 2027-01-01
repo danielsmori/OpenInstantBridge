@@ -1,0 +1,161 @@
+{
+  "attempts": [
+    {
+      "client_request_id": "REQ-1",
+      "id": "A-1",
+      "instruction_id": "I-1"
+    }
+  ],
+  "balance": {
+    "account_id": "ACCOUNT-1",
+    "currency": "USD",
+    "ending_minor": 90000,
+    "held_minor": 0,
+    "operation_id": "OP-1",
+    "source": "local-reference-target",
+    "starting_minor": 100000
+  },
+  "case_id": "C_http504_after_effect",
+  "feeds": {
+    "ledger": {
+      "available": true,
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "HOLD-1",
+          "instruction_id": "I-1",
+          "kind": "HOLD",
+          "operation_id": "OP-1",
+          "source_observation": "local_hold_effect"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "DEBIT-1",
+          "instruction_id": "I-1",
+          "kind": "DEBIT",
+          "operation_id": "OP-1",
+          "source_observation": "local_post_effect"
+        }
+      ]
+    },
+    "posting": {
+      "available": true,
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "posting-1",
+          "instruction_id": "I-1",
+          "operation_id": "OP-1",
+          "source_observation": "local_post_effect"
+        }
+      ]
+    },
+    "settlement": {
+      "available": true,
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "settlement-1",
+          "instruction_id": "I-1",
+          "operation_id": "OP-1",
+          "source_observation": "request_plus_remote_effect"
+        }
+      ]
+    },
+    "submission": {
+      "available": true,
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "submission-1",
+          "instruction_id": "I-1",
+          "operation_id": "OP-1",
+          "source_observation": "request_plus_remote_effect"
+        }
+      ]
+    }
+  },
+  "instructions": [
+    {
+      "account_id": "ACCOUNT-1",
+      "amount_minor": 10000,
+      "currency": "USD",
+      "id": "I-1",
+      "operation_id": "OP-1"
+    }
+  ],
+  "observations": [
+    {
+      "action": "submit",
+      "attempt_id_present": true,
+      "http": 202,
+      "operation_id": "OP-1",
+      "state": "OUTCOME_UNKNOWN"
+    },
+    {
+      "account_id": "ACCOUNT-1",
+      "action": "read_hold_before_inquiry",
+      "held_minor": 10000,
+      "ledger_minor": 100000,
+      "operation_id": "OP-1"
+    },
+    {
+      "action": "repeat_same_request",
+      "http": 200,
+      "operation_id": "OP-1",
+      "same_operation": true,
+      "state": "OUTCOME_UNKNOWN"
+    },
+    {
+      "action": "changed_destination_retry",
+      "http": 409,
+      "operation_id": "OP-1",
+      "replacement_blocked": true
+    },
+    {
+      "action": "inquire_original",
+      "http": 200,
+      "linked_to_original": true,
+      "operation_id": "OP-1",
+      "state": "SETTLED"
+    },
+    {
+      "action": "read_independent_rail",
+      "http_504_after_effect": true,
+      "status": "SETTLED",
+      "submission_count": 1
+    }
+  ],
+  "pending": false,
+  "rail_events": [
+    {
+      "event_id": 3,
+      "kind": "REMOTE_EFFECT",
+      "message_id": "MSG-1",
+      "status": "SETTLED"
+    },
+    {
+      "event_id": 4,
+      "kind": "HTTP_RESPONSE",
+      "message_id": "MSG-1",
+      "status": "504"
+    }
+  ],
+  "responses": [],
+  "source": "running-local-synthetic-services"
+}

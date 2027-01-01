@@ -1,0 +1,78 @@
+{
+  "balance": {
+    "currency": "USD",
+    "ending_minor": 100000,
+    "held_minor": 10000,
+    "source": "synthetic-ledger-snapshot",
+    "starting_minor": 100000
+  },
+  "case_id": "B_missing_original",
+  "feeds": {
+    "ledger": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "HOLD-I-1-1",
+          "instruction_id": "I-1",
+          "kind": "HOLD"
+        }
+      ]
+    },
+    "posting": {
+      "available": true,
+      "records": []
+    },
+    "settlement": {
+      "available": true,
+      "records": []
+    },
+    "submission": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "submission-I-1-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    }
+  },
+  "observations": [],
+  "rail_events": [],
+  "responses": [
+    {
+      "attempt_id": "A-1",
+      "client_request_id": "REQ-1",
+      "error_codes": [],
+      "http_status": 202,
+      "instruction_id": "I-1",
+      "observed_at": "2026-12-29T00:00:00Z",
+      "original_provider_tracking_id": null,
+      "provider_tracking_id": "PROVIDER-1",
+      "response_kind": "accepted",
+      "source_profile": "legacy",
+      "status": "Pending"
+    },
+    {
+      "attempt_id": "A-2",
+      "client_request_id": "REQ-2",
+      "error_codes": [
+        "example-code-1"
+      ],
+      "http_status": 409,
+      "instruction_id": "I-1",
+      "observed_at": "2026-12-29T00:00:00Z",
+      "original_provider_tracking_id": null,
+      "provider_tracking_id": "NEW-ATTEMPT-ID",
+      "response_kind": "duplicate_error",
+      "source_profile": "legacy",
+      "status": null
+    }
+  ],
+  "source": "invented-synthetic-example"
+}

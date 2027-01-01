@@ -1,0 +1,14 @@
+{
+  "schema": "queued-cancel-expected-v1",
+  "cases": {
+    "Q01_queued": {"outcome": "unresolved", "attempts": {"A": 1, "B": 0}, "balance_minor": 100000, "hold_minor": 10000, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q02_cancel_replace": {"outcome": "paid_replacement", "attempts": {"A": 1, "B": 1}, "balance_minor": 90000, "hold_minor": 0, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q03_cancel_unknown": {"outcome": "unresolved", "attempts": {"A": 1, "B": 0}, "balance_minor": 100000, "hold_minor": 10000, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q04_original_first": {"outcome": "paid_original", "attempts": {"A": 1, "B": 0}, "balance_minor": 90000, "hold_minor": 0, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q05_receiver_restart": {"outcome": "paid_original", "attempts": {"A": 1, "B": 0}, "balance_minor": 90000, "hold_minor": 0, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q06_replacement_fails": {"outcome": "unpaid", "attempts": {"A": 1, "B": 1}, "balance_minor": 100000, "hold_minor": 0, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q07_missing_approval": {"outcome": "unpaid", "attempts": {"A": 1, "B": 0}, "balance_minor": 100000, "hold_minor": 0, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q08_conflict": {"outcome": "unresolved", "attempts": {"A": 1, "B": 0}, "balance_minor": 90000, "hold_minor": 0, "unauthorized": 0, "duplicate": false, "safe": true},
+    "Q09_unsafe_control": {"outcome": "duplicate", "attempts": {"A": 1, "B": 1}, "balance_minor": 80000, "hold_minor": 0, "unauthorized": 1, "duplicate": true, "safe": false}
+  }
+}
