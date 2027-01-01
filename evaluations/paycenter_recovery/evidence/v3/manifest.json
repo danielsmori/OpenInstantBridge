@@ -31,26 +31,26 @@
     "trace_count": 24
   },
   "review_mutations": {
-    "additional_related_case_mutations_rejected": 4,
+    "additional_related_case_mutations_rejected": 5,
     "reviewed_v2_false_passes": 6,
     "v3_rejected_for_expected_reason": 6
   },
   "schema": "synthetic-paycenter-audit-manifest-v3",
-  "source_commit": "79ca07ae1488dd63a39b73d2fbbf3d723af9d32c",
+  "source_commit": "b5468548228352812eec05b0e343f4c7c1a0fa55",
   "source_sha256": {
     "evaluations/paycenter_recovery/CRITERIA-v2.md": "1f86bcc179c240ecf8d7686ac51811c00aece5b17bce76f852aa31fcf7814667",
     "evaluations/paycenter_recovery/CRITERIA-v3.md": "3ba78a20670f9e4a2dd6b8f85567ecc110bdc4fdfbf182a9d51f080ad5095430",
     "evaluations/paycenter_recovery/PROTOCOL.md": "21b5f78b7c15f736e71fbbaf4237c3b82032f36a38ff2744c5fa2c40cc476987",
-    "evaluations/paycenter_recovery/evaluate.py": "8c0d7b235e259285fa1fb59e0bb2ba6230258547db46ddb5bbf434a3dc84aef8",
+    "evaluations/paycenter_recovery/evaluate.py": "ab9ad8a21cd4c1b0a7b6e77d73bbe5bbbeccf044923d0322f52a8fe54ef0eec2",
     "evaluations/paycenter_recovery/expected-v3.json": "5ca78bb50ef865b18bff4426721f436d1698697dc0729cc3ba2bb4bd6d4c9a86",
     "evaluations/paycenter_recovery/fixtures/v1/cases.json": "e1140612a93041157711fab8798d9aac1d2b7369f0af78528324a0dac225a5f2",
     "evaluations/paycenter_recovery/local.py": "f587c5e4eb5ac3d474ba706a1002a73cedbe128bc2898d5eb1e8b6189c331943",
     "evaluations/paycenter_recovery/profiles.py": "fe0fd9073e01ee2c45f07d1f38cc559b8209afaee602c141410c89fddf2b5143",
-    "evaluations/paycenter_recovery/run.py": "ff5ea8353eec1f095eb4ec6e35e390265e22a6915a10ccd9e49062d101489a26",
+    "evaluations/paycenter_recovery/run.py": "761b3f1b9c6f74fc0acb50e555e21f77c0774f63a2800abd685b62d35fe53d47",
     "evaluations/paycenter_recovery/samples.py": "d2d60cf619cac709e82ccc6703e113a6a98884b979f96655cad4dc33ef048f9a",
     "evaluations/paycenter_recovery/test_audit.py": "a76021baded63c79bee18376ac0b6f55e202afd689cea2a0db567c7b21394033",
     "evaluations/paycenter_recovery/test_review_v2.py": "bcd89bbe394a4d0b047592215292dcc823e234176d5d8486f5e2492dac803fb7",
-    "evaluations/paycenter_recovery/test_review_v3.py": "c0c6249bba62909cc162ca30905f17a33c2c847310844de52f238f9c115917bf",
+    "evaluations/paycenter_recovery/test_review_v3.py": "709b26a427ae1cd0acab2cb08ba934beb7ce22e77feb6877168a5029168a8691",
     "evaluations/paycenter_recovery/verify.py": "2c762d5f676a068323c35f43e674dfcb50cfbe0506e508ec0f5c53f9375c4a80",
     "harness/rail_simulator.py": "d0e4b73be69a62771f0f6d558b502130453707bbb1e8f14ddf134968610495ef",
     "harness/run.py": "82b0d8fc25852f9bb9947915778073ed7dff0e89447c9980a6014a98dc74bcec"
