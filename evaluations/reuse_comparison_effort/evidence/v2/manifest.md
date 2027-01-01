@@ -2,7 +2,7 @@
 
 ## Provenance and reproduction
 
-Tested source: `6ab8645ce5b062ea4193a60633bb622bc6d9b105`, based on current `main` after #185. [The v2 clarification](../../CLARIFICATION-v2.md) was frozen at `e94743a8787b07b9ab193ee0b2300da1106af0ef` before the fixes. The original [protocol](../../PROTOCOL.md), fixtures and [v1 archive](../v1/manifest.md) remain unchanged. [manifest.json](manifest.json) records source, fixture, toolkit and historical archive hashes. `SHA256SUMS` covers every deterministic file here, including both manifest files; volatile local timings are retained separately.
+Tested source: `2d8d8b699fa1a8841c9d4195503bfda8e11f6135`, based on current `main` after #185. [The v2 clarification](../../CLARIFICATION-v2.md) was frozen at `e94743a8787b07b9ab193ee0b2300da1106af0ef` before the fixes. The original [protocol](../../PROTOCOL.md), fixtures and [v1 archive](../v1/manifest.md) remain unchanged. [manifest.json](manifest.json) records source, fixture, toolkit and historical archive hashes. `SHA256SUMS` covers every deterministic file here, including both manifest files; volatile local timings are retained separately.
 
 From a clean checkout of the evidence revision:
 
@@ -10,7 +10,7 @@ From a clean checkout of the evidence revision:
 python3 evaluations/reuse_comparison_effort/verify.py
 ```
 
-The verifier tests the four corrected failure groups, rejects rehashed contradictions in temporary archives, checks the saved raw reports and all 108 repetition rows offline, and reruns the 36-row comparison. It compares every regenerated deterministic file with this archive byte for byte. Offline review alone is:
+The verifier checks source file hashes in both full and shallow checkouts; a full checkout also checks those bytes against the recorded source commit. It tests the four corrected failure groups, rejects rehashed contradictions in temporary archives, checks the saved raw reports and all 108 repetition rows offline, and reruns the 36-row comparison. It compares every regenerated deterministic file with this archive byte for byte. Offline review alone is:
 
 ```sh
 python3 evaluations/reuse_comparison_effort/verify_saved.py evaluations/reuse_comparison_effort/evidence/v2
@@ -31,7 +31,7 @@ Six cases, three formats and two reporter implementations yield 36 rows. Three r
 
 The reviewed baseline allowed a wrong second repetition, duplicate report and result IDs, rehashed financial and native-check contradictions, a false negative-control result, whitespace references and a null submission crash. The v2 tests now assert nonzero or controlled rejection for each. Native assessment labels are generated from input observations; `fixtures/expected.json` is the separately frozen comparison truth and never passed to either scorer. The source observations and both saved reporters are cross-checked before interpreting their output.
 
-The corrected source added validation, per-repetition retention, archived rescoring and tests. `git diff --numstat e94743a 6ab8645` gives the physical changes: shared ingress +2/-1, runner +84/-9, saved verifier +159/-23, new verification script +42 and regression tests +137; CI and README were updated. These are correction and evaluation lines, not arm-specific integration effort. The earlier measured adaptation surface remains shared and neutral between arms. The existing standalone and published kit are unchanged by hash. The three v2 median process times (A/B) were Alpha 21.90/43.16 ms, Beta v1 21.71/43.36 ms and Beta v2 21.66/42.90 ms on this author machine; these are volatile runtime samples, not development time.
+The corrected source added validation, per-repetition retention, archived rescoring and tests. `git diff --numstat e94743a 2d8d8b6` gives the physical changes: shared ingress +2/-1, runner +84/-9, saved verifier +164/-23, new verification script +42 and regression tests +143; CI and README were updated. These are correction and evaluation lines, not arm-specific integration effort. The earlier measured adaptation surface remains shared and neutral between arms. The existing standalone and published kit are unchanged by hash. The three v2 median process times (A/B) were Alpha 21.90/43.16 ms, Beta v1 21.71/43.36 ms and Beta v2 21.66/42.90 ms on this author machine; these are volatile runtime samples, not development time.
 
 ## Limits
 
