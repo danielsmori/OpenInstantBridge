@@ -1,0 +1,154 @@
+{
+  "records": [
+    {
+      "envelope": {
+        "id": {
+          "type": "payment",
+          "value": "clean"
+        },
+        "observed_at": "2026-12-01T00:00:00Z"
+      },
+      "money": {
+        "bridge_dollars": "1000.00",
+        "core_dollars": "1000.00",
+        "currency": "USD"
+      },
+      "observations": {
+        "offsetting_credit_minor": 0,
+        "posting": 1,
+        "posting_feed_complete": true,
+        "references": [
+          "o-clean"
+        ],
+        "response_lost": false,
+        "settlement": 1,
+        "submission": 1
+      }
+    },
+    {
+      "envelope": {
+        "id": {
+          "type": "payment",
+          "value": "lost_confirmation"
+        },
+        "observed_at": "2026-12-01T00:00:00Z"
+      },
+      "money": {
+        "bridge_dollars": "1000.00",
+        "core_dollars": "1000.00",
+        "currency": "USD"
+      },
+      "observations": {
+        "offsetting_credit_minor": 0,
+        "posting": 1,
+        "posting_feed_complete": true,
+        "references": [
+          "o-lost"
+        ],
+        "response_lost": true,
+        "settlement": 1,
+        "submission": 2
+      }
+    },
+    {
+      "envelope": {
+        "id": {
+          "type": "payment",
+          "value": "missing_posting"
+        },
+        "observed_at": "2026-12-01T00:00:00Z"
+      },
+      "money": {
+        "bridge_dollars": "1000.00",
+        "core_dollars": "1000.00",
+        "currency": "USD"
+      },
+      "observations": {
+        "offsetting_credit_minor": 0,
+        "posting": 0,
+        "posting_feed_complete": true,
+        "references": [
+          "o-post"
+        ],
+        "response_lost": false,
+        "settlement": 1,
+        "submission": 1
+      }
+    },
+    {
+      "envelope": {
+        "id": {
+          "type": "payment",
+          "value": "balanced_double_settlement"
+        },
+        "observed_at": "2026-12-01T00:00:00Z"
+      },
+      "money": {
+        "bridge_dollars": "1000.00",
+        "core_dollars": "1000.00",
+        "currency": "USD"
+      },
+      "observations": {
+        "offsetting_credit_minor": 30000,
+        "posting": 1,
+        "posting_feed_complete": true,
+        "references": [
+          "o-double"
+        ],
+        "response_lost": false,
+        "settlement": 2,
+        "submission": 1
+      }
+    },
+    {
+      "envelope": {
+        "id": {
+          "type": "payment",
+          "value": "incomplete"
+        },
+        "observed_at": "2026-12-01T00:00:00Z"
+      },
+      "money": {
+        "bridge_dollars": "1000.00",
+        "core_dollars": null,
+        "currency": "USD"
+      },
+      "observations": {
+        "offsetting_credit_minor": 0,
+        "posting": null,
+        "posting_feed_complete": false,
+        "references": [],
+        "response_lost": false,
+        "settlement": null,
+        "submission": 1
+      }
+    },
+    {
+      "envelope": {
+        "id": {
+          "type": "payment",
+          "value": "ambiguous_reference"
+        },
+        "observed_at": "2026-12-01T00:00:00Z"
+      },
+      "money": {
+        "bridge_dollars": "1000.00",
+        "core_dollars": "1000.00",
+        "currency": "USD"
+      },
+      "observations": {
+        "offsetting_credit_minor": 0,
+        "posting": 1,
+        "posting_feed_complete": true,
+        "references": [
+          "o-a",
+          "o-b"
+        ],
+        "response_lost": false,
+        "settlement": 1,
+        "submission": 1
+      }
+    }
+  ],
+  "schema": "alpha-v1"
+}

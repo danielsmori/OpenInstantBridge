@@ -1,0 +1,184 @@
+{
+  "records": [
+    {
+      "transaction": {
+        "balances": {
+          "bridge_micro": 1000000001,
+          "core_micro": 1000000000
+        },
+        "currency": "USD",
+        "id": {
+          "kind": "payment",
+          "value": "clean"
+        },
+        "posting": {
+          "complete": true,
+          "count": 1
+        },
+        "rail": {
+          "offsetting_credit_micro": 0,
+          "original": [
+            {
+              "kind": "provider",
+              "value": "o-clean"
+            }
+          ],
+          "response_lost": false,
+          "settlements": 1,
+          "submissions": 1
+        },
+        "time_ms": 1796083200000
+      }
+    },
+    {
+      "transaction": {
+        "balances": {
+          "bridge_micro": 1000000000,
+          "core_micro": 1000000000
+        },
+        "currency": "USD",
+        "id": {
+          "kind": "payment",
+          "value": "lost_confirmation"
+        },
+        "posting": {
+          "complete": true,
+          "count": 1
+        },
+        "rail": {
+          "offsetting_credit_micro": 0,
+          "original": [
+            {
+              "kind": "provider",
+              "value": "o-lost"
+            }
+          ],
+          "response_lost": true,
+          "settlements": 1,
+          "submissions": 2
+        },
+        "time_ms": 1796083200000
+      }
+    },
+    {
+      "transaction": {
+        "balances": {
+          "bridge_micro": 1000000000,
+          "core_micro": 1000000000
+        },
+        "currency": "USD",
+        "id": {
+          "kind": "payment",
+          "value": "missing_posting"
+        },
+        "posting": {
+          "complete": true,
+          "count": 0
+        },
+        "rail": {
+          "offsetting_credit_micro": 0,
+          "original": [
+            {
+              "kind": "provider",
+              "value": "o-post"
+            }
+          ],
+          "response_lost": false,
+          "settlements": 1,
+          "submissions": 1
+        },
+        "time_ms": 1796083200000
+      }
+    },
+    {
+      "transaction": {
+        "balances": {
+          "bridge_micro": 1000000000,
+          "core_micro": 1000000000
+        },
+        "currency": "USD",
+        "id": {
+          "kind": "payment",
+          "value": "balanced_double_settlement"
+        },
+        "posting": {
+          "complete": true,
+          "count": 1
+        },
+        "rail": {
+          "offsetting_credit_micro": 300000000,
+          "original": [
+            {
+              "kind": "provider",
+              "value": "o-double"
+            }
+          ],
+          "response_lost": false,
+          "settlements": 2,
+          "submissions": 1
+        },
+        "time_ms": 1796083200000
+      }
+    },
+    {
+      "transaction": {
+        "balances": {
+          "bridge_micro": 1000000000,
+          "core_micro": null
+        },
+        "currency": "USD",
+        "id": {
+          "kind": "payment",
+          "value": "incomplete"
+        },
+        "posting": {
+          "complete": false,
+          "count": null
+        },
+        "rail": {
+          "offsetting_credit_micro": 0,
+          "original": [],
+          "response_lost": false,
+          "settlements": null,
+          "submissions": 1
+        },
+        "time_ms": 1796083200000
+      }
+    },
+    {
+      "transaction": {
+        "balances": {
+          "bridge_micro": 1000000000,
+          "core_micro": 1000000000
+        },
+        "currency": "USD",
+        "id": {
+          "kind": "payment",
+          "value": "ambiguous_reference"
+        },
+        "posting": {
+          "complete": true,
+          "count": 1
+        },
+        "rail": {
+          "offsetting_credit_micro": 0,
+          "original": [
+            {
+              "kind": "provider",
+              "value": "o-a"
+            },
+            {
+              "kind": "provider",
+              "value": "o-b"
+            }
+          ],
+          "response_lost": false,
+          "settlements": 1,
+          "submissions": 1
+        },
+        "time_ms": 1796083200000
+      }
+    }
+  ],
+  "schema": "beta-v2"
+}

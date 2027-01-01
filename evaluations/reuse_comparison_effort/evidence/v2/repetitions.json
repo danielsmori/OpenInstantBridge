@@ -1,0 +1,2707 @@
+{
+  "matched": 108,
+  "rows": [
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 1,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 2,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "ambiguous_reference",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "ambiguous",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "balanced_double_settlement",
+      "expected": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "issue",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 30000,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "clean",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "incomplete",
+      "expected": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "undetermined",
+        "extra_submission": "clean",
+        "final_balance": "undetermined",
+        "missing_posting": "undetermined",
+        "offsetting_credit_minor": 0,
+        "reference": "unavailable",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "lost_confirmation",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "issue",
+        "final_balance": "agree",
+        "missing_posting": "clean",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "lost"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "case": "missing_posting",
+      "expected": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "match": true,
+      "observed": {
+        "duplicate_settlement": "clean",
+        "extra_submission": "clean",
+        "final_balance": "agree",
+        "missing_posting": "issue",
+        "offsetting_credit_minor": 0,
+        "reference": "linked",
+        "response": "observed"
+      },
+      "repetition": 3,
+      "source": "beta-v2"
+    }
+  ],
+  "schema": "reuse-effort-repetitions-v2",
+  "total": 108
+}

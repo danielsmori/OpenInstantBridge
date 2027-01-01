@@ -54,6 +54,9 @@ jobs:
 
       - name: Reproduce frozen provider toolkit reuse comparison
         run: python3 evaluations/reuse_comparison/compare.py --output target/reuse-comparison/ci
+      - name: Synthetic reuse effort comparison
+        run: |
+          python3 evaluations/reuse_comparison_effort/verify.py
 
       - name: Check synthetic cross-channel recovery
         run: |

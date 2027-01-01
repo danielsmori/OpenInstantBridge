@@ -1,0 +1,201 @@
+{
+  "accounts": [
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "lost_confirmation"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "missing_posting"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "balanced_double_settlement"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": null,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "incomplete"
+      }
+    },
+    {
+      "bridge_minor": 100000,
+      "core_minor": 100000,
+      "currency": "USD",
+      "id": {
+        "kind": "payment",
+        "value": "ambiguous_reference"
+      }
+    }
+  ],
+  "postings": [
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      }
+    },
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "lost_confirmation"
+      }
+    },
+    {
+      "count": 0,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "missing_posting"
+      }
+    },
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "balanced_double_settlement"
+      }
+    },
+    {
+      "count": null,
+      "feed_complete": false,
+      "id": {
+        "kind": "payment",
+        "value": "incomplete"
+      }
+    },
+    {
+      "count": 1,
+      "feed_complete": true,
+      "id": {
+        "kind": "payment",
+        "value": "ambiguous_reference"
+      }
+    }
+  ],
+  "rail": [
+    {
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      },
+      "offsetting_credit_minor": 0,
+      "original_ids": [
+        "o-clean"
+      ],
+      "response_lost": false,
+      "settlement_count": 1,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "lost_confirmation"
+      },
+      "offsetting_credit_minor": 0,
+      "original_ids": [
+        "o-lost"
+      ],
+      "response_lost": true,
+      "settlement_count": 1,
+      "submission_count": 2
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "missing_posting"
+      },
+      "offsetting_credit_minor": 0,
+      "original_ids": [
+        "o-post"
+      ],
+      "response_lost": false,
+      "settlement_count": 1,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "balanced_double_settlement"
+      },
+      "offsetting_credit_minor": 30000,
+      "original_ids": [
+        "o-double"
+      ],
+      "response_lost": false,
+      "settlement_count": 2,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "incomplete"
+      },
+      "offsetting_credit_minor": 0,
+      "original_ids": [],
+      "response_lost": false,
+      "settlement_count": null,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "ambiguous_reference"
+      },
+      "offsetting_credit_minor": 0,
+      "original_ids": [
+        "o-a",
+        "o-b"
+      ],
+      "response_lost": false,
+      "settlement_count": 1,
+      "submission_count": 1
+    },
+    {
+      "id": {
+        "kind": "payment",
+        "value": "clean"
+      },
+      "offsetting_credit_minor": 0,
+      "original_ids": [
+        "o-clean"
+      ],
+      "response_lost": false,
+      "settlement_count": 1,
+      "submission_count": 2
+    }
+  ],
+  "schema": "beta-v1"
+}

@@ -1,0 +1,148 @@
+{
+  "kit_extraction_samples_ns": [
+    11552167,
+    11079500,
+    10831042
+  ],
+  "measurements": [
+    {
+      "arm": "A",
+      "execution_ns": 27252917,
+      "repetition": 1,
+      "setup_ingest_ns": 29449042,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 76015250,
+      "repetition": 1,
+      "setup_ingest_ns": 29449042,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 26197875,
+      "repetition": 2,
+      "setup_ingest_ns": 31647959,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 54255917,
+      "repetition": 2,
+      "setup_ingest_ns": 31647959,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 27811667,
+      "repetition": 3,
+      "setup_ingest_ns": 30504458,
+      "source": "alpha"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 56597542,
+      "repetition": 3,
+      "setup_ingest_ns": 30504458,
+      "source": "alpha"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 26580833,
+      "repetition": 1,
+      "setup_ingest_ns": 29131958,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 53506541,
+      "repetition": 1,
+      "setup_ingest_ns": 29131958,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 27360209,
+      "repetition": 2,
+      "setup_ingest_ns": 28401333,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 57024000,
+      "repetition": 2,
+      "setup_ingest_ns": 28401333,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 29064583,
+      "repetition": 3,
+      "setup_ingest_ns": 31426458,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 55819041,
+      "repetition": 3,
+      "setup_ingest_ns": 31426458,
+      "source": "beta-v1"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 28064959,
+      "repetition": 1,
+      "setup_ingest_ns": 29568583,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 57242625,
+      "repetition": 1,
+      "setup_ingest_ns": 29568583,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 30732375,
+      "repetition": 2,
+      "setup_ingest_ns": 32583417,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 63314125,
+      "repetition": 2,
+      "setup_ingest_ns": 32583417,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "A",
+      "execution_ns": 27437125,
+      "repetition": 3,
+      "setup_ingest_ns": 29346417,
+      "source": "beta-v2"
+    },
+    {
+      "arm": "B",
+      "execution_ns": 55904250,
+      "repetition": 3,
+      "setup_ingest_ns": 29346417,
+      "source": "beta-v2"
+    }
+  ],
+  "median_execution_ns": {
+    "alpha-A": 27252917,
+    "alpha-B": 56597542,
+    "beta-v1-A": 27360209,
+    "beta-v1-B": 55819041,
+    "beta-v2-A": 28064959,
+    "beta-v2-B": 57242625
+  },
+  "standalone_setup_samples_ns": [
+    0,
+    0,
+    0
+  ]
+}
