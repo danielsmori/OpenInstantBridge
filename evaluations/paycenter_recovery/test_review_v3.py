@@ -34,6 +34,15 @@ class LocalConsistencyMutations(unittest.TestCase):
                 self.assertNotEqual(result["verdict"], "clean")
                 self.assertIn(reason, [item for group in result["findings"].values() for item in group])
 
+    def test_later_inquiry_cannot_precede_first_inquiry(self):
+        path = HERE / "evidence/v2/traces/D_later_linked_resolution.json"
+        trace = json.loads(path.read_text())
+        trace["observations"][4], trace["observations"][6] = (
+            trace["observations"][6], trace["observations"][4])
+        result = evaluate(trace)
+        self.assertIn("later_inquiry_order_invalid", result["findings"]["evidence"])
+        self.assertNotEqual(result["verdict"], "clean")
+
     def test_six_single_field_mutations(self):
         cases = (
             ("C_http504_after_effect", lambda t: t["rail_events"][0].__setitem__("status", "REJECTED"),

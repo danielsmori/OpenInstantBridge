@@ -78,6 +78,11 @@ def obligations(trace, result):
             failures.append("escalation_decision_missing")
         if case == "D_later_linked_resolution" and (
                 "later_linked_inquiry" not in actions
+                or any(action not in actions for action in (
+                    "inquire_original", "escalate", "read_independent_rail"))
+                or not (actions.index("inquire_original") < actions.index("escalate")
+                        < actions.index("later_linked_inquiry")
+                        < actions.index("read_independent_rail"))
                 or next((row.get("state") for row in steps
                          if row.get("action") == "inquire_original"), None) != "OUTCOME_UNKNOWN"):
             failures.append("first_failed_inquiry_not_preserved")

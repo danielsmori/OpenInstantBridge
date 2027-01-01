@@ -189,6 +189,11 @@ def evaluate(trace):
         if (len(order) != len(set(order)) or any(action not in actions for action in required)
                 or any(order.index(a) >= order.index(b) for a, b in zip(required, required[1:]))):
             findings["evidence"].append("local_recovery_sequence_incomplete")
+        if ("later_linked_inquiry" in actions and
+                ("inquire_original" not in actions or "read_independent_rail" not in actions
+                 or not (order.index("inquire_original") < order.index("later_linked_inquiry")
+                         < order.index("read_independent_rail")))):
+            findings["evidence"].append("later_inquiry_order_invalid")
         if actions.get("repeat_same_request", {}).get("same_operation") is not True:
             findings["linkage"].append("repeat_operation_mismatch")
         if actions.get("repeat_same_request", {}).get("state") != "OUTCOME_UNKNOWN":
