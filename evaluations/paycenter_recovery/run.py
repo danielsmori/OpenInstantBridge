@@ -256,7 +256,8 @@ def run(output, traces=None):
                 + row["obligation_failures"]) or "none"))],
         "",
         "Local posting/debit share one POST; no separate statement proof."])
-    files = sorted(p for p in output.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
+    metadata = {"SHA256SUMS", "manifest.json", "manifest.md", "outside-review.md"}
+    files = sorted(p for p in output.rglob("*") if p.is_file() and p.name not in metadata)
     (output / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(output)}\n"
         for path in files))
