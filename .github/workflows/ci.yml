@@ -81,7 +81,6 @@ jobs:
 
       - name: Verify synthetic payment recovery audit
         run: python3 evaluations/paycenter_recovery/verify.py
-
       - name: Check S02 comparison and smoke run
         run: |
           python3 -m unittest discover -s harness -p 'test_s02_comparison.py'
@@ -92,6 +91,9 @@ jobs:
 
       - name: Smoke test portable send profile
         run: python3 harness/smoke_profile.py --case S02 --output target/portable/ci-smoke.json
+
+      - name: Verify synthetic asynchronous statement reconciliation
+        run: python3 evaluations/async_statement/verify.py
 
       - name: Upload unit test results
         if: always()

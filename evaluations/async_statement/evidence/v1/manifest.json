@@ -1,0 +1,50 @@
+{
+  "author_run_python": "3.15.2",
+  "base_commit": "552b40603d0908605ad7ad0f15ff3898dcf37c3a",
+  "commands": [
+    "python3 -m unittest discover -s evaluations/async_statement -p test_*.py",
+    "python3 evaluations/async_statement/run.py --output evaluations/async_statement/evidence/v1",
+    "python3 evaluations/async_statement/verify.py"
+  ],
+  "date_utc": "2026-12-29",
+  "environment": "local Python 3 and stdlib; deterministic fixtures; no provider/bank/network call",
+  "limitations": [
+    "All records are synthetic and authored locally; no Newline, BVNK, bank or rail call was made.",
+    "The posting and closing windows, holiday, cutoff and approval authority are configurable evaluation policy assumptions, not provider service commitments.",
+    "The BVNK incident page cited in the request was inaccessible during design and supplied no fixture details.",
+    "The examples reconcile a single synthetic account and reporting period per case; multi-account operational mapping is not validated.",
+    "No independent outside reproduction is recorded; outside-review.md is blank."
+  ],
+  "protocol_commits": [
+    "afbb060",
+    "e3978bc",
+    "015e3db"
+  ],
+  "results": {
+    "as_of_snapshots": 15,
+    "blocked": 2,
+    "cases": 10,
+    "discrepancy": 3,
+    "matched": 15,
+    "reconciled": 5,
+    "timing_difference": 2,
+    "unavailable": 3
+  },
+  "schema": "synthetic-async-statement-manifest-v1",
+  "source_sha256": {
+    "evaluations/async_statement/PROTOCOL.md": "3cef78c1dc4a7d5f8c5c297915fc6cf345a2e7a471142ce298145e1a1ba91c98",
+    "evaluations/async_statement/evaluate.py": "e2520a64fc47e25f8b55da74c8fbf021fd03517e8f0f157680d9cfd4a26466eb",
+    "evaluations/async_statement/protocol-v1.json": "0e98663d824bf38ebfc05313155c5b3ebfc37271d8ee23c2e935539dbee13ae9",
+    "evaluations/async_statement/run.py": "12571ed8071307bc81fa3d2884f6a9c891ac2ce4bc969846441cc488096516a1",
+    "evaluations/async_statement/simulate.py": "28ac10cdf80298e00e37179e53e78ffecfd311f210db77f1c93a64eda8601d77",
+    "evaluations/async_statement/test_async.py": "11f3a00051e4e15c1d16e1f038749576967376039ce1744750d49acb28750621",
+    "evaluations/async_statement/verify.py": "4b88151ad8fd27a188962d47f69061638aa50d04c5dfbbe62f8578ee83c0033c"
+  },
+  "source_to_test": {
+    "calendar_cutoff_holiday_and_as_of": "protocol-v1.json, evaluate.py, test_async.py CalendarAndAsOfTests",
+    "frozen_expectations_and_altered_inputs": "protocol-v1.json, run.py, test_async.py RunnerTests, verify.py",
+    "independent_settlement_statement_closing_ledger_sources": "simulate.py, evaluate.py, test_async.py SafetyAndFinancialTests",
+    "queued_retry_expiry_finality_authorization": "simulate.py, evaluate.py, test_async.py SafetyAndFinancialTests"
+  },
+  "tested_source_commit": "54a2304cdeebccd2504ffb454337b3f1096a4647"
+}

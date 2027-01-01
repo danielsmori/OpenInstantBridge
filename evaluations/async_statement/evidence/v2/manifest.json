@@ -1,0 +1,54 @@
+{
+  "author_run_python": "3.15.2",
+  "base_commit": "c2a727bb1c77903cd4228a120838867db10c28de",
+  "commands": [
+    "python3 -m unittest discover -s evaluations/async_statement -p test_*.py",
+    "python3 evaluations/async_statement/run.py --output evaluations/async_statement/evidence/v2",
+    "python3 evaluations/async_statement/verify.py"
+  ],
+  "date_utc": "2027-01-01",
+  "environment": "author-run local Python standard library; deterministic synthetic fixtures",
+  "historical_v1_sha256sums": "4e5f28e65e6be9cab5305f0521b6b1234c73b85feb6486cab5731a41663e0748",
+  "limitations": [
+    "Synthetic authored records only; no provider, bank or live rail call.",
+    "Windows, approval authority and calendar are evaluation policy assumptions.",
+    "No independent outside reproduction or operational multi-account validation."
+  ],
+  "protocol_commits": [
+    "4f68860"
+  ],
+  "results": {
+    "blocked": 2,
+    "cases": 10,
+    "discrepancy": 3,
+    "matched": 15,
+    "reconciled": 5,
+    "snapshots": 15,
+    "timing_difference": 2,
+    "unavailable": 3
+  },
+  "review_probes": {
+    "baseline_false_passes": 9,
+    "corrected_cli_failures": 12,
+    "corrected_reason_assertions": 12,
+    "total": 12
+  },
+  "schema": "synthetic-async-statement-manifest-v2",
+  "source_sha256": {
+    "evaluations/async_statement/CRITERIA-v2.md": "ff828c5adb5a92e69b830aea9908745e33f3deece51b4d66c0ca64a69b8e69ce",
+    "evaluations/async_statement/PROTOCOL.md": "3cef78c1dc4a7d5f8c5c297915fc6cf345a2e7a471142ce298145e1a1ba91c98",
+    "evaluations/async_statement/evaluate.py": "0c212ac3608a5242646c8c8f02838cc9b1daad0ab235733cd7dc6758887f943a",
+    "evaluations/async_statement/protocol-v1.json": "0e98663d824bf38ebfc05313155c5b3ebfc37271d8ee23c2e935539dbee13ae9",
+    "evaluations/async_statement/run.py": "bcba76abe98770a6219795c5241b36036f6205da18840d9863edf56f0125e596",
+    "evaluations/async_statement/simulate.py": "28ac10cdf80298e00e37179e53e78ffecfd311f210db77f1c93a64eda8601d77",
+    "evaluations/async_statement/test_async.py": "11f3a00051e4e15c1d16e1f038749576967376039ce1744750d49acb28750621",
+    "evaluations/async_statement/test_review_v2.py": "0ab50203c3e71ad8c7f9edb6fa78e67699378226a4046c6e44f6fa8ce26743f3",
+    "evaluations/async_statement/verify.py": "f6365913bf5dff20df313f6eb0514502cf6859a89c58159907a99efb16805fa5"
+  },
+  "source_to_test": {
+    "financial_identity_closing": "evaluate.py, test_review_v2.py, test_async.py",
+    "fresh_offline": "run.py, verify.py",
+    "queue_replacement_retry": "evaluate.py, test_review_v2.py, test_async.py"
+  },
+  "tested_source_commit": "3636099c50ee8039b1a27df6ee4d87e760f3c7f3"
+}

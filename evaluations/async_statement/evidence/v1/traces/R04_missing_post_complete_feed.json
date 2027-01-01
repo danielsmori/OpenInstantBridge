@@ -1,0 +1,103 @@
+{
+  "account_id": "ACCOUNT-1",
+  "case_id": "R04_missing_post_complete_feed",
+  "closing_balances": [],
+  "currency": "USD",
+  "feed_observations": {
+    "closing": [
+      {
+        "available": true,
+        "complete_through": "2026-12-23T23:59:59-05:00",
+        "observed_at": "2026-12-24T09:30:00-05:00"
+      }
+    ],
+    "ledger": [
+      {
+        "available": true,
+        "complete_through": "2026-12-22T09:30:00-05:00",
+        "observed_at": "2026-12-22T09:31:00-05:00"
+      },
+      {
+        "available": true,
+        "complete_through": "2026-12-23T23:59:59-05:00",
+        "observed_at": "2026-12-24T09:00:00-05:00"
+      }
+    ],
+    "queue": [
+      {
+        "available": true,
+        "complete_through": "2026-12-22T09:30:00-05:00",
+        "observed_at": "2026-12-22T09:31:00-05:00"
+      },
+      {
+        "available": true,
+        "complete_through": "2026-12-23T23:59:59-05:00",
+        "observed_at": "2026-12-24T09:00:00-05:00"
+      }
+    ],
+    "settlement": [
+      {
+        "available": true,
+        "complete_through": "2026-12-22T09:30:00-05:00",
+        "observed_at": "2026-12-22T09:31:00-05:00"
+      },
+      {
+        "available": true,
+        "complete_through": "2026-12-23T23:59:59-05:00",
+        "observed_at": "2026-12-24T09:00:00-05:00"
+      }
+    ],
+    "statement": [
+      {
+        "available": true,
+        "complete_through": "2026-12-23T23:59:59-05:00",
+        "observed_at": "2026-12-24T09:00:00-05:00"
+      }
+    ]
+  },
+  "instructions": [
+    {
+      "amount_minor": 10000,
+      "currency": "USD",
+      "id": "I-1",
+      "rail": "RTP"
+    }
+  ],
+  "ledger_events": [
+    {
+      "account_id": "ACCOUNT-1",
+      "amount_minor": 10000,
+      "currency": "USD",
+      "event_id": "LEDGER-H1",
+      "instruction_id": "I-1",
+      "kind": "HOLD",
+      "observed_at": "2026-12-22T09:30:00-05:00",
+      "occurred_at": "2026-12-22T09:30:00-05:00"
+    },
+    {
+      "account_id": "ACCOUNT-1",
+      "amount_minor": 10000,
+      "currency": "USD",
+      "event_id": "LEDGER-D1",
+      "instruction_id": "I-1",
+      "kind": "DEBIT",
+      "observed_at": "2026-12-22T09:30:00-05:00",
+      "occurred_at": "2026-12-22T09:30:00-05:00"
+    }
+  ],
+  "opening_balance_minor": 100000,
+  "queue_events": [],
+  "settlements": [
+    {
+      "amount_minor": 10000,
+      "currency": "USD",
+      "instruction_id": "I-1",
+      "observed_at": "2026-12-22T09:30:00-05:00",
+      "rail": "RTP",
+      "settled_at": "2026-12-22T09:30:00-05:00",
+      "settlement_id": "SET-1"
+    }
+  ],
+  "source": "invented-local-synthetic-streams",
+  "statement_postings": []
+}
