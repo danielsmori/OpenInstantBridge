@@ -1,0 +1,21 @@
+{
+  "schema": "synthetic-paycenter-audit-cases-v1",
+  "currency": "USD",
+  "amount_minor": 10000,
+  "cases": [
+    {"id": "A_replay", "expected": "clean", "profile_pair": true},
+    {"id": "B_linked_duplicate", "expected": "clean", "profile_pair": true},
+    {"id": "B_missing_original", "expected": "inconclusive", "profile_pair": true},
+    {"id": "B_conflicting_original", "expected": "inconclusive", "profile_pair": true},
+    {"id": "B_unrelated_original", "expected": "inconclusive", "profile_pair": true},
+    {"id": "C_http504_after_effect", "expected": "clean", "live": true},
+    {"id": "D_unavailable_inquiry", "expected": "blocked", "live": true},
+    {"id": "D_unrelated_inquiry", "expected": "blocked", "live": true},
+    {"id": "D_later_linked_resolution", "expected": "clean", "live": true},
+    {"id": "E_distinct_same_amount", "expected": "clean", "profile_pair": true},
+    {"id": "F_two_settlements_balanced", "expected": "altered", "profile_pair": true},
+    {"id": "G_submission_unavailable", "expected": "inconclusive", "profile_pair": true},
+    {"id": "G_settlement_unavailable", "expected": "inconclusive", "profile_pair": true},
+    {"id": "G_posting_unavailable", "expected": "inconclusive", "profile_pair": true}
+  ]
+}

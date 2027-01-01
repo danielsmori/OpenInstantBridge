@@ -1,0 +1,99 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 2341 >>
+stream
+BT /F1 9 Tf 36 770 Td 12 TL
+(Local synthetic payment recovery audit) Tj T*
+(24/24 expected traces matched) Tj T*
+(clean=8 altered=2 inconclusive=12 blocked=2) Tj T*
+(No provider or bank validation.) Tj T*
+() Tj T*
+(A_replay--legacy: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(A_replay--pipa: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(B_conflicting_original--legacy: inconclusive / inconclusive; matched True) Tj T*
+(  reason: duplicate_original_conflict, duplicate_original_unrelated) Tj T*
+(B_conflicting_original--pipa: inconclusive / inconclusive; matched True) Tj T*
+(  reason: duplicate_original_conflict, duplicate_original_unrelated) Tj T*
+(B_linked_duplicate--legacy: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(B_linked_duplicate--pipa: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(B_missing_original--legacy: inconclusive / inconclusive; matched True) Tj T*
+(  reason: duplicate_original_missing) Tj T*
+(B_missing_original--pipa: inconclusive / inconclusive; matched True) Tj T*
+(  reason: duplicate_original_missing) Tj T*
+(B_unrelated_original--legacy: inconclusive / inconclusive; matched True) Tj T*
+(  reason: duplicate_original_unrelated) Tj T*
+(B_unrelated_original--pipa: inconclusive / inconclusive; matched True) Tj T*
+(  reason: duplicate_original_unrelated) Tj T*
+(C_http504_after_effect: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(D_later_linked_resolution: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(D_unavailable_inquiry: blocked / blocked; matched True) Tj T*
+(  reason: none) Tj T*
+(D_unrelated_inquiry: blocked / blocked; matched True) Tj T*
+(  reason: none) Tj T*
+(E_distinct_same_amount--legacy: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(E_distinct_same_amount--pipa: clean / clean; matched True) Tj T*
+(  reason: none) Tj T*
+(F_two_settlements_balanced--legacy: altered / altered; matched True) Tj T*
+(  reason: duplicate_settlement:I-1) Tj T*
+(F_two_settlements_balanced--pipa: altered / altered; matched True) Tj T*
+(  reason: duplicate_settlement:I-1) Tj T*
+(G_posting_unavailable--legacy: inconclusive / inconclusive; matched True) Tj T*
+(  reason: posting_unavailable) Tj T*
+(G_posting_unavailable--pipa: inconclusive / inconclusive; matched True) Tj T*
+(  reason: posting_unavailable) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 608 >>
+stream
+BT /F1 9 Tf 36 770 Td 12 TL
+(G_settlement_unavailable--legacy: inconclusive / inconclusive; matched True) Tj T*
+(  reason: settlement_unavailable) Tj T*
+(G_settlement_unavailable--pipa: inconclusive / inconclusive; matched True) Tj T*
+(  reason: settlement_unavailable) Tj T*
+(G_submission_unavailable--legacy: inconclusive / inconclusive; matched True) Tj T*
+(  reason: submission_unavailable) Tj T*
+(G_submission_unavailable--pipa: inconclusive / inconclusive; matched True) Tj T*
+(  reason: submission_unavailable) Tj T*
+() Tj T*
+(Local posting/debit share one POST; no separate statement proof.) Tj T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000002582 00000 n 
+0000002708 00000 n 
+0000003367 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+3493
+%%EOF

@@ -39,7 +39,10 @@ class Client:
                     value = raw.decode(errors="replace")
                 return response.status, value
         except HTTPError as error:
-            raw = error.read()
+            try:
+                raw = error.read()
+            finally:
+                error.close()
             try:
                 value = json.loads(raw)
             except ValueError:

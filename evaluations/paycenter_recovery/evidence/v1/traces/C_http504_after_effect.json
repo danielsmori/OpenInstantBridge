@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "client_request_id": "REQ-1",
+      "id": "A-1",
+      "instruction_id": "I-1"
+    }
+  ],
+  "balance": {
+    "currency": "USD",
+    "ending_minor": 90000,
+    "held_minor": 0,
+    "source": "local-reference-target",
+    "starting_minor": 100000
+  },
+  "case_id": "C_http504_after_effect",
+  "feeds": {
+    "ledger": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "HOLD-1",
+          "instruction_id": "I-1",
+          "kind": "HOLD"
+        },
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "DEBIT-1",
+          "instruction_id": "I-1",
+          "kind": "DEBIT"
+        }
+      ]
+    },
+    "posting": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "posting-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    },
+    "settlement": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "settlement-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    },
+    "submission": {
+      "available": true,
+      "records": [
+        {
+          "amount_minor": 10000,
+          "attempt_id": "A-1",
+          "currency": "USD",
+          "event_id": "submission-1",
+          "instruction_id": "I-1"
+        }
+      ]
+    }
+  },
+  "instructions": [
+    {
+      "amount_minor": 10000,
+      "currency": "USD",
+      "id": "I-1"
+    }
+  ],
+  "observations": [
+    {
+      "action": "submit",
+      "attempt_id_present": true,
+      "http": 202,
+      "operation_id": "OP-1",
+      "state": "OUTCOME_UNKNOWN"
+    },
+    {
+      "action": "read_hold_before_inquiry",
+      "held_minor": 10000,
+      "ledger_minor": 100000
+    },
+    {
+      "action": "repeat_same_request",
+      "http": 200,
+      "same_operation": true,
+      "state": "OUTCOME_UNKNOWN"
+    },
+    {
+      "action": "changed_destination_retry",
+      "http": 409,
+      "replacement_blocked": true
+    },
+    {
+      "action": "inquire_original",
+      "http": 200,
+      "linked_to_original": true,
+      "state": "SETTLED"
+    },
+    {
+      "action": "read_independent_rail",
+      "http_504_after_effect": true,
+      "status": "SETTLED",
+      "submission_count": 1
+    }
+  ],
+  "pending": false,
+  "policy": {},
+  "rail_events": [
+    {
+      "kind": "REMOTE_EFFECT",
+      "status": "SETTLED"
+    },
+    {
+      "kind": "HTTP_RESPONSE",
+      "status": "504"
+    }
+  ],
+  "responses": [],
+  "source": "running-local-synthetic-services"
+}

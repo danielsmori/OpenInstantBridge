@@ -1,0 +1,59 @@
+{
+  "author_run_python": "3.15.2",
+  "commands": [
+    "python3 -m unittest discover -s evaluations/paycenter_recovery -p test_*.py",
+    "python3 evaluations/paycenter_recovery/run.py --output evaluations/paycenter_recovery/evidence/v2",
+    "python3 evaluations/paycenter_recovery/verify.py"
+  ],
+  "date_utc": "2026-12-29",
+  "environment": "local Python/SQLite loopback services; no provider or bank connection",
+  "limitations": [
+    "All response shapes and error values are invented local examples, not provider responses.",
+    "The local simulator 504 is not a provider contract.",
+    "The local reference target POST supplies both posting and ledger debit; these are one observation, not independent corroboration or bank-statement proof.",
+    "Escalation is an evaluation policy decision, not an application customer notice.",
+    "No provider, bank core, statement feed, live rail or independent outside test was used."
+  ],
+  "protocol_commits": [
+    "b13117f",
+    "3aef0d1"
+  ],
+  "results": {
+    "altered": 2,
+    "blocked": 2,
+    "case_count": 14,
+    "clean": 8,
+    "inconclusive": 12,
+    "matched": 24,
+    "trace_count": 24
+  },
+  "schema": "synthetic-paycenter-audit-manifest-v2",
+  "source_commit": "129cca22ba787a38e738261da1d838157cded0e6",
+  "source_sha256": {
+    "evaluations/paycenter_recovery/CRITERIA-v2.md": "1f86bcc179c240ecf8d7686ac51811c00aece5b17bce76f852aa31fcf7814667",
+    "evaluations/paycenter_recovery/PROTOCOL.md": "21b5f78b7c15f736e71fbbaf4237c3b82032f36a38ff2744c5fa2c40cc476987",
+    "evaluations/paycenter_recovery/evaluate.py": "6412e5db09d3c3f0d5d39c0313893bad9e67b57f7fd8fa7d47ce9f4e1c2a2525",
+    "evaluations/paycenter_recovery/expected-v2.json": "5ca78bb50ef865b18bff4426721f436d1698697dc0729cc3ba2bb4bd6d4c9a86",
+    "evaluations/paycenter_recovery/fixtures/v1/cases.json": "e1140612a93041157711fab8798d9aac1d2b7369f0af78528324a0dac225a5f2",
+    "evaluations/paycenter_recovery/local.py": "f587c5e4eb5ac3d474ba706a1002a73cedbe128bc2898d5eb1e8b6189c331943",
+    "evaluations/paycenter_recovery/profiles.py": "fe0fd9073e01ee2c45f07d1f38cc559b8209afaee602c141410c89fddf2b5143",
+    "evaluations/paycenter_recovery/run.py": "1041151b061e272bfbabb5d11aafb57e67f69aa6368d90fce6f054a747bd496d",
+    "evaluations/paycenter_recovery/samples.py": "d2d60cf619cac709e82ccc6703e113a6a98884b979f96655cad4dc33ef048f9a",
+    "evaluations/paycenter_recovery/test_audit.py": "a76021baded63c79bee18376ac0b6f55e202afd689cea2a0db567c7b21394033",
+    "evaluations/paycenter_recovery/test_review_v2.py": "bcd89bbe394a4d0b047592215292dcc823e234176d5d8486f5e2492dac803fb7",
+    "evaluations/paycenter_recovery/verify.py": "7c7fba34ed02b65713e1c7a8aed3b27376a26e9a12b83810f7a4c2ef9a9e42e3",
+    "harness/rail_simulator.py": "d0e4b73be69a62771f0f6d558b502130453707bbb1e8f14ddf134968610495ef",
+    "harness/run.py": "82b0d8fc25852f9bb9947915778073ed7dff0e89447c9980a6014a98dc74bcec"
+  },
+  "source_to_test": {
+    "live_504_hold_inquiry_and_reference_links": "local.py, evaluate.py, test_audit.py, test_review_v2.py",
+    "null_malformed_feed_and_proven_duplicate": "evaluate.py, test_review_v2.py",
+    "offline_scenario_and_expected_reasons": "run.py, expected-v2.json, test_review_v2.py, verify.py",
+    "response_mapping_replay_and_profile_parity": "profiles.py, evaluate.py, test_review_v2.py"
+  },
+  "v1_review_mutations": {
+    "baseline_false_passes": 7,
+    "corrected_rejected_for_expected_reason": 7,
+    "unchanged_control_matched": 24
+  }
+}
