@@ -133,7 +133,7 @@ def run(output, traces=None, config_path=PROTOCOL):
             })
     counts = Counter(row["observed_verdict"] for row in rows)
     summary = {
-        "schema": "synthetic-async-statement-results-v2",
+        "schema": "synthetic-async-statement-results-v3",
         "case_count": len(cases), "snapshot_count": len(rows),
         "matched": sum(row["matched"] for row in rows),
         "verdict_counts": {name: counts.get(name, 0) for name in (

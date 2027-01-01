@@ -4,16 +4,16 @@ Run from a clean checkout with Python 3:
 
     python3 evaluations/async_statement/verify.py
 
-This checks pinned source hashes and the [v2 evidence](evidence/v2), while
-[v1](evidence/v1) remains historical. It
+This checks pinned source hashes and the [v3 evidence](evidence/v3), while
+[v1](evidence/v1) and [v2](evidence/v2) remain historical. It
 runs regression tests, regenerates all 10 case traces and 15 as-of snapshots,
 rescores saved traces offline, and compares JSON, CSV, PDF, raw and normalized
 observations byte for byte. Direct generation and offline rescoring:
 
     python3 evaluations/async_statement/run.py --output target/async-statement
-    python3 evaluations/async_statement/run.py --traces evaluations/async_statement/evidence/v2/traces --output target/async-statement-offline
+    python3 evaluations/async_statement/run.py --traces evaluations/async_statement/evidence/v3/traces --output target/async-statement-offline
 
-The [frozen protocol](PROTOCOL.md), [v2 criteria](CRITERIA-v2.md) and
+The [frozen protocol](PROTOCOL.md), [v2 criteria](CRITERIA-v2.md), [v3 criteria](CRITERIA-v3.md) and
 [matrix/config](protocol-v1.json) set
 the New York reporting cutoff, calendar holiday, posting and closing windows,
 as-of dates, expected verdicts and exact reasons. The runner accepts a
@@ -38,3 +38,13 @@ failure. This evaluation's dates, windows, approval rules and fixture data
 are our synthetic policy assumptions. The cited BVNK incident page was
 inaccessible during design and supplies no fixture or validation claim.
 No provider, bank, statement feed or live rail was contacted.
+
+Under the v3 synthetic policy, event time establishes the retry, settlement,
+completion and ledger lifecycle order. A later observation does not change an
+event's original time or permit an earlier as-of snapshot to see it. Approval
+`at` is the authority decision, while `observed_at` is its downstream export;
+the approval may be exported after submission if its decision followed the
+observed original failure and preceded submission. The original hold must be
+released before replacement reservation or submission; each hold must precede
+its debit. Equal instants are accepted. These are local policy rules, not
+assertions about a provider's actual processing sequence.

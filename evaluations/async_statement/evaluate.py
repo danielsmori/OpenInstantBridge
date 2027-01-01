@@ -98,9 +98,19 @@ def _queue_checks(trace, queue_rows, settlement_rows):
         reasons.append("completion_without_settlement")
     if completed and not any(row["kind"] == "auto_retry"
                              and row["instruction_id"] == original
-                             and _later_than(completed[0]["at"], row["at"])
+                             and instant(completed[0]["at"]) >= instant(row["at"])
                              for row in queue_rows):
         reasons.append("queue_retry_evidence_missing")
+    for completion in completed:
+        linked_retries = [row for row in by_kind.get("auto_retry", [])
+                          if row["instruction_id"] == completion["instruction_id"]]
+        linked_settlements = [row for row in settlement_rows
+                              if row["instruction_id"] == completion["instruction_id"]]
+        if linked_retries and linked_settlements and not any(
+                instant(retry["at"]) <= instant(payment["settled_at"])
+                <= instant(completion["at"])
+                for retry in linked_retries for payment in linked_settlements):
+            reasons.append("retry_settlement_completion_order_invalid")
     if any(row["instruction_id"] == original for row in settlement_rows) and not completed:
         reasons.append("queue_finality_missing")
     if failed:
@@ -209,10 +219,20 @@ def evaluate(trace, config, as_of_text):
                 or row["amount_minor"] != instruction["amount_minor"]
                 or row["rail"] != instruction["rail"]):
             reasons.append("settlement_identity_or_amount_mismatch")
+    for rows, key, label in (
+            (settlement, "settlement_id", "settlement_id_missing"),
+            (statement, "posting_id", "statement_posting_id_missing"),
+            (closing, "closing_id", "closing_id_missing"),
+            (ledger, "event_id", "ledger_event_id_missing"),
+            (queue, "event_id", "queue_event_id_missing")):
+        if any(type(row.get(key)) is not str or not row[key].strip() for row in rows):
+            reasons.append(label)
     counts = Counter(row["instruction_id"] for row in settlement)
     if any(count > 1 for count in counts.values()):
         reasons.append("duplicate_settlement")
-    if len({row["settlement_id"] for row in settlement}) != len(settlement):
+    valid_settlement_ids = [row["settlement_id"] for row in settlement
+                            if type(row.get("settlement_id")) is str and row["settlement_id"].strip()]
+    if len(set(valid_settlement_ids)) != len(valid_settlement_ids):
         reasons.append("duplicate_settlement_id")
     for row in statement:
         if (row["account_id"] != trace["account_id"] or row["currency"] != trace["currency"]
@@ -232,14 +252,42 @@ def evaluate(trace, config, as_of_text):
             if (instruction is None or row.get("amount_minor") != instruction["amount_minor"]
                     or row.get("currency") != instruction["currency"]):
                 reasons.append("ledger_amount_mismatch")
-    if len({row.get("event_id") for row in ledger}) != len(ledger):
+    for instruction_id in instructions:
+        holds = [row for row in ledger if row.get("instruction_id") == instruction_id
+                 and row.get("kind") == "HOLD"]
+        debits = [row for row in ledger if row.get("instruction_id") == instruction_id
+                  and row.get("kind") == "DEBIT"]
+        if holds and debits and any(instant(hold["occurred_at"]) >
+                                    instant(debit["occurred_at"])
+                                    for hold in holds for debit in debits):
+            reasons.append("hold_after_debit")
+        instruction = instructions[instruction_id]
+        if instruction.get("replaces") and any(
+                row["instruction_id"] == instruction_id for row in settlement):
+            original = instruction["replaces"]
+            releases = [row for row in ledger if row.get("instruction_id") == original
+                        and row.get("kind") == "RELEASE"]
+            reservation = holds + [row for row in queue
+                                    if row.get("instruction_id") == instruction_id
+                                    and row.get("kind") == "replacement_submitted"]
+            if releases and reservation and any(
+                    instant(release["occurred_at"]) > instant(row.get("occurred_at", row.get("at")))
+                    for release in releases for row in reservation):
+                reasons.append("original_hold_released_after_replacement")
+    valid_ledger_ids = [row["event_id"] for row in ledger
+                        if type(row.get("event_id")) is str and row["event_id"].strip()]
+    if len(set(valid_ledger_ids)) != len(valid_ledger_ids):
         reasons.append("duplicate_ledger_event_id")
-    if len({row.get("event_id") for row in queue}) != len(queue):
+    valid_queue_ids = [row["event_id"] for row in queue
+                       if type(row.get("event_id")) is str and row["event_id"].strip()]
+    if len(set(valid_queue_ids)) != len(valid_queue_ids):
         reasons.append("duplicate_queue_event_id")
     for row in closing:
         if row["account_id"] != trace["account_id"] or row["currency"] != trace["currency"]:
             reasons.append("closing_reference_mismatch")
-    if len({row["posting_id"] for row in statement}) != len(statement):
+    valid_posting_ids = [row["posting_id"] for row in statement
+                         if type(row.get("posting_id")) is str and row["posting_id"].strip()]
+    if len(set(valid_posting_ids)) != len(valid_posting_ids):
         reasons.append("duplicate_statement_posting_id")
 
     # Payment and account discrepancies are evaluated before source availability:
@@ -250,12 +298,17 @@ def evaluate(trace, config, as_of_text):
         "unverified_original_failure", "queued_replacement_not_blocked",
         "settlement_identity_or_amount_mismatch", "statement_reference_mismatch",
         "closing_reference_mismatch", "duplicate_statement_posting_id",
-        "completion_without_settlement", "duplicate_instruction_id", "queue_identity_invalid")]
+        "completion_without_settlement", "duplicate_instruction_id", "queue_identity_invalid",
+        "retry_settlement_completion_order_invalid", "hold_after_debit",
+        "original_hold_released_after_replacement")]
     discrepancy += [item for item in reasons if item in (
         "retry_outside_queue_interval", "ledger_reference_mismatch", "ledger_amount_mismatch",
         "statement_amount_mismatch", "duplicate_ledger_event_id", "duplicate_queue_event_id")]
     if discrepancy:
         verdict, reason = "discrepancy", discrepancy[0]
+    elif any(item.endswith("_id_missing") for item in reasons):
+        verdict, reason = "unavailable", next(item for item in reasons
+                                                if item.endswith("_id_missing"))
     elif queue_enabled and not feeds["queue"]["available"]:
         verdict, reason = "unavailable", "queue_feed_unavailable"
     elif "queue_retry_evidence_missing" in reasons:

@@ -9,8 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-ARCHIVE = HERE / "evidence/v2"
-HISTORICAL = HERE / "evidence/v1"
+ARCHIVE = HERE / "evidence/v3"
+HISTORICAL = (HERE / "evidence/v1", HERE / "evidence/v2")
 
 
 def files(path):
@@ -24,7 +24,7 @@ def main():
     for name, expected in manifest["source_sha256"].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise AssertionError("pinned source differs: " + name)
-    for archive in (HISTORICAL, ARCHIVE):
+    for archive in (*HISTORICAL, ARCHIVE):
         for line in (archive / "SHA256SUMS").read_text().splitlines():
             expected, relative = line.split("  ", 1)
             if hashlib.sha256((archive / relative).read_bytes()).hexdigest() != expected:
