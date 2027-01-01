@@ -1,0 +1,11 @@
+# Versioned comparison clarification v2
+
+Frozen before the v2 validation and evidence changes. The original protocol, fixture hashes, and v1 evidence remain historical.
+
+1. The unit of comparison is six synthetic cases times three export formats times two reporting implementations: 36 distinct rows. Three fresh repetitions per format and arm are all evaluated against the same frozen external `fixtures/expected.json` labels. The 36 comparison rows remain the first repetition; a separate deterministic repetition record must preserve the per-case match for every repetition. A later mismatch, missing case/check or unexpected case/check fails the run.
+2. Reporter case IDs, B assessment checks per case, comparison rows and source/arm/case keys must be unique and cover their exact declared sets before conversion to dictionaries. Both fresh and saved verification apply this rule. Saved negative controls must have the exact source, rejection and expected reason, not just a count.
+3. Offline review verifies checksum *coverage* and contents, then recomputes each raw report's financial difference and verdict from its stated balances, compares those balances and native check labels with the normalized source observations, and compares shared supplemental labels with the same input observations. Missing evidence remains undetermined. Saved row labels, totals, CSV and negative-control records must be coherent; a rehashed contradictory file cannot pass.
+4. Blank original references are invalid. Submission count is required, even when other observations are incomplete; absence is a controlled ingress error. The three frozen malformed controls continue to fail at shared ingress.
+5. The native reporters receive assessment units whose expected labels are derived from synthetic input observations. They are distinct from the frozen external comparison labels, but are not independent ground truth. Both implementations use shared ingress and shared duplicate-settlement/reference checks. This study measures local code/configuration changes and process timings only, not human effort, alert effectiveness, provider validation or bank adoption.
+
+Any corrected output is a new v2 archive. The v1 archive and original protocol are not silently rewritten.
