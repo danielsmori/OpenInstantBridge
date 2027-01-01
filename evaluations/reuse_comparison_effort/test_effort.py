@@ -70,7 +70,7 @@ class IngressTests(unittest.TestCase):
                 self.assertEqual(digest(first / name), digest(second / name), name)
 
     def test_offline_recheck_rejects_altered_report_even_with_new_hash(self):
-        original = FIX.parent / "evidence/v1"
+        original = FIX.parent / "evidence/v2"
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "saved"
             shutil.copytree(original, folder)
@@ -84,7 +84,7 @@ class IngressTests(unittest.TestCase):
             lines = [(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.name)
                      if line.endswith("  " + path.name) else line for line in lines]
             manifest.write_text("\n".join(lines) + "\n")
-            with self.assertRaisesRegex(ValueError, "saved report mismatch"):
+            with self.assertRaisesRegex(ValueError, "native checks contradict observations"):
                 check(folder)
 
 

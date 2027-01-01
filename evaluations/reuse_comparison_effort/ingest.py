@@ -134,7 +134,8 @@ def normalize(raw):
         require(type(obs["posting_feed_complete"]) is bool and
                 type(obs["response_lost"]) is bool and
                 type(obs["references"]) is list and
-                all(type(x) is str and x for x in obs["references"]), "reference/feed type")
+                all(type(x) is str and x.strip() for x in obs["references"]), "reference/feed type")
+        require(obs["submission"] is not None, "submission count required")
         require(not obs["posting_feed_complete"] or obs["posting"] is not None,
                 "complete posting feed requires count")
         require(obs["posting_feed_complete"] or obs["posting"] is None,

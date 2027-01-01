@@ -56,9 +56,7 @@ jobs:
         run: python3 evaluations/reuse_comparison/compare.py --output target/reuse-comparison/ci
       - name: Synthetic reuse effort comparison
         run: |
-          python3 evaluations/reuse_comparison_effort/test_effort.py
-          python3 evaluations/reuse_comparison_effort/run.py --output target/reuse-effort/ci
-          python3 evaluations/reuse_comparison_effort/verify_saved.py evaluations/reuse_comparison_effort/evidence/v1
+          python3 evaluations/reuse_comparison_effort/verify.py
 
       - name: Check synthetic cross-channel recovery
         run: |
