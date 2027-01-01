@@ -1,0 +1,2170 @@
+{
+  "cases": {
+    "UK01": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "restored",
+          0,
+          0
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e4"
+          ],
+          "findings": [
+            "restored"
+          ],
+          "inferred_entries": {
+            "x5": "x4"
+          },
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 10000,
+              "entries": [
+                "x5"
+              ],
+              "error": 0,
+              "ledger": 10000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "returned"
+          },
+          "unassigned_entries": [],
+          "verdict": "restored"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 2,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "restored"
+        }
+      }
+    },
+    "UK02": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "restored",
+          0,
+          0
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e6",
+            "e7",
+            "e4"
+          ],
+          "findings": [
+            "restored"
+          ],
+          "inferred_entries": {
+            "x6": "x4"
+          },
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 10000,
+              "entries": [
+                "x6"
+              ],
+              "error": 0,
+              "ledger": 10000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "returned"
+          },
+          "unassigned_entries": [],
+          "verdict": "restored"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 2,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "restored"
+        }
+      }
+    },
+    "UK03": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 1,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "excess_credit",
+          0,
+          10000
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 10000,
+          "customer_delta": 10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "e4"
+          ],
+          "findings": [
+            "excess_credit"
+          ],
+          "inferred_entries": {
+            "x5": "x4",
+            "x7": "x4"
+          },
+          "ledger_credit": 20000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 10000,
+              "entries": [
+                "x5",
+                "x7"
+              ],
+              "error": 10000,
+              "ledger": 20000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "returned"
+          },
+          "unassigned_entries": [],
+          "verdict": "excess_credit"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 1,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 4,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "excess_credit"
+        }
+      }
+    },
+    "UK04": {
+      "account": {
+        "unmatched_entries": [
+          "x7"
+        ],
+        "unmatched_pence": 10000
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once",
+          "i2": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "unlinked",
+          0,
+          null
+        ],
+        "i2": [
+          "unlinked",
+          0,
+          null
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": null,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "findings": [
+            "unlinked"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "unlinked"
+        },
+        "i2": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": null,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "findings": [
+            "unlinked"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p2": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "unlinked"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 2,
+        "verdict": {
+          "i1": "unlinked",
+          "i2": "unlinked"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 2,
+        "verdict": {
+          "i1": "unlinked",
+          "i2": "unlinked"
+        }
+      }
+    },
+    "UK05": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "pending"
+        }
+      },
+      "expected": {
+        "i1": [
+          "accepted",
+          0,
+          0
+        ]
+      },
+      "first_signal": 1,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 0,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "findings": [
+            "accepted"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 0,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "accepted"
+          },
+          "unassigned_entries": [],
+          "verdict": "accepted"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 5,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "accepted"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 5,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "accepted"
+        }
+      }
+    },
+    "UK06": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "duplicate_debit"
+        }
+      },
+      "expected": {
+        "i1": [
+          "duplicate_debit",
+          10000,
+          0
+        ]
+      },
+      "first_signal": 2,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 20000,
+          "credit_error": 0,
+          "customer_delta": -20000,
+          "debit_error": 10000,
+          "evidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e3",
+            "e5",
+            "e6"
+          ],
+          "findings": [
+            "duplicate_debit"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 20000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered",
+            "p2": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "duplicate_debit"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 1,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "duplicate_debit"
+        }
+      }
+    },
+    "UK07": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 1,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once",
+          "i2": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "paid_once",
+          0,
+          0
+        ],
+        "i2": [
+          "paid_once",
+          0,
+          0
+        ]
+      },
+      "first_signal": 2,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "findings": [
+            "paid_once"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "paid_once"
+        },
+        "i2": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e4",
+            "e5",
+            "e6"
+          ],
+          "findings": [
+            "paid_once"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p2": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "paid_once"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once",
+          "i2": "paid_once"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 1,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once",
+          "i2": "paid_once"
+        }
+      }
+    },
+    "UK08": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "availability_unknown",
+          0,
+          0
+        ]
+      },
+      "first_signal": 4,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "findings": [
+            "availability_unknown"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "qualified",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "availability_unknown"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "availability_unknown"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "availability_unknown"
+        }
+      }
+    },
+    "UK09": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "available",
+          0,
+          0
+        ]
+      },
+      "first_signal": 4,
+      "observed": {
+        "i1": {
+          "availability": "posted",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "findings": [
+            "available"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "qualified",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "available"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 14,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "available"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 14,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "available"
+        }
+      }
+    },
+    "UK10": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "paid_once",
+          0,
+          0
+        ]
+      },
+      "first_signal": 7,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "findings": [
+            "paid_once"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "paid_once"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      }
+    },
+    "UK11": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "pending"
+        }
+      },
+      "expected": {
+        "i1": [
+          "incomplete",
+          null,
+          null
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": null,
+          "customer_delta": null,
+          "debit_error": null,
+          "evidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e3"
+          ],
+          "findings": [
+            "incomplete"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 0,
+          "legs": {
+            "x3": {
+              "cash": 10000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "returned"
+          },
+          "unassigned_entries": [],
+          "verdict": "incomplete"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "incomplete"
+        }
+      }
+    },
+    "UK12": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "missing_credit",
+          0,
+          -10000
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": -10000,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e4"
+          ],
+          "findings": [
+            "missing_credit"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 10000,
+              "entries": [],
+              "error": -10000,
+              "ledger": 0
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "returned"
+          },
+          "unassigned_entries": [],
+          "verdict": "missing_credit"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 15,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "missing_credit"
+        }
+      }
+    },
+    "UK13": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "partially_restored",
+          0,
+          0
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 3750,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -6250,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e4"
+          ],
+          "findings": [
+            "partially_restored"
+          ],
+          "inferred_entries": {
+            "x5": "x4"
+          },
+          "ledger_credit": 3750,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 3750,
+              "entries": [
+                "x5"
+              ],
+              "error": 0,
+              "ledger": 3750
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "partially_restored"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 2,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "partially_restored"
+        }
+      }
+    },
+    "UK14": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "restored",
+          0,
+          0
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "e4"
+          ],
+          "findings": [
+            "restored"
+          ],
+          "inferred_entries": {
+            "x5": "x4",
+            "x7": "x4"
+          },
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 10000,
+              "entries": [
+                "x5",
+                "x7"
+              ],
+              "error": 0,
+              "ledger": 10000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "returned"
+          },
+          "unassigned_entries": [],
+          "verdict": "restored"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 4,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "restored"
+        }
+      }
+    },
+    "UK15": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "restored",
+          0,
+          0
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e7",
+            "e4",
+            "e6"
+          ],
+          "findings": [
+            "restored"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 4000,
+              "entries": [
+                "x5"
+              ],
+              "error": 0,
+              "ledger": 4000
+            },
+            "x6": {
+              "cash": 6000,
+              "entries": [
+                "x7"
+              ],
+              "error": 0,
+              "ledger": 6000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "restored"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 6,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "restored"
+        }
+      }
+    },
+    "UK16": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "allocation_mismatch",
+          0,
+          0,
+          {
+            "x4": -1000,
+            "x6": 1000
+          }
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e7",
+            "e4",
+            "e6"
+          ],
+          "findings": [
+            "allocation_mismatch"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 4000,
+              "entries": [
+                "x5"
+              ],
+              "error": -1000,
+              "ledger": 3000
+            },
+            "x6": {
+              "cash": 6000,
+              "entries": [
+                "x7"
+              ],
+              "error": 1000,
+              "ledger": 7000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "allocation_mismatch"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 15,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "allocation_mismatch"
+        }
+      }
+    },
+    "UK17": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "restored",
+          0,
+          0,
+          {
+            "x4": 0,
+            "x6": 0
+          }
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e7",
+            "e8",
+            "e4",
+            "e6"
+          ],
+          "findings": [
+            "restored"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 4000,
+              "entries": [
+                "x5"
+              ],
+              "error": 0,
+              "ledger": 4000
+            },
+            "x6": {
+              "cash": 6000,
+              "entries": [
+                "x7",
+                "x8"
+              ],
+              "error": 0,
+              "ledger": 6000
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "restored"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 7,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "restored"
+        }
+      }
+    },
+    "UK18": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "allocation_unknown",
+          0,
+          0,
+          {
+            "x4": null,
+            "x6": null
+          }
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e7",
+            "e4",
+            "e6"
+          ],
+          "findings": [
+            "allocation_unknown"
+          ],
+          "inferred_entries": {
+            "x7": "x6"
+          },
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 4000,
+              "entries": [
+                "x5"
+              ],
+              "error": null,
+              "ledger": 4000
+            },
+            "x6": {
+              "cash": 6000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [
+            "x7"
+          ],
+          "verdict": "allocation_unknown"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 15,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "allocation_unknown"
+        }
+      }
+    },
+    "UK19": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "allocation_unknown",
+          0,
+          0,
+          {
+            "x4": null,
+            "x5": null
+          }
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e6",
+            "e7",
+            "e4",
+            "e5"
+          ],
+          "findings": [
+            "allocation_unknown"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 5000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            },
+            "x5": {
+              "cash": 5000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [
+            "x6",
+            "x7"
+          ],
+          "verdict": "allocation_unknown"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 15,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "allocation_unknown"
+        }
+      }
+    },
+    "UK20": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "allocation_unknown",
+          0,
+          0,
+          {
+            "x4": null,
+            "x5": null
+          }
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e6",
+            "e7",
+            "e8",
+            "e4",
+            "e5"
+          ],
+          "findings": [
+            "allocation_unknown"
+          ],
+          "inferred_entries": {
+            "x6": "x5",
+            "x7": "x4",
+            "x8": "x5"
+          },
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 4000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            },
+            "x5": {
+              "cash": 6000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [
+            "x6",
+            "x7",
+            "x8"
+          ],
+          "verdict": "allocation_unknown"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 15,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "allocation_unknown"
+        }
+      }
+    },
+    "UK21": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "allocation_unknown",
+          0,
+          0,
+          {
+            "x4": null,
+            "x5": null
+          }
+        ]
+      },
+      "first_signal": 5,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 10000,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": 0,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e4",
+            "e5"
+          ],
+          "findings": [
+            "allocation_unknown"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 10000,
+          "ledger_debit": 10000,
+          "legs": {
+            "x4": {
+              "cash": 4000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            },
+            "x5": {
+              "cash": 6000,
+              "entries": [],
+              "error": null,
+              "ledger": 0
+            }
+          },
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [
+            "x6",
+            "x7",
+            "x8",
+            "x9"
+          ],
+          "verdict": "allocation_unknown"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "return_observed"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 15,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "allocation_unknown"
+        }
+      }
+    },
+    "UK22": {
+      "account": {
+        "unmatched_entries": [
+          "return"
+        ],
+        "unmatched_pence": 10000
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "duplicate_debit"
+        }
+      },
+      "expected": {
+        "i1": [
+          "duplicate_debit",
+          10000,
+          null
+        ]
+      },
+      "first_signal": 2,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 20000,
+          "credit_error": null,
+          "customer_delta": -20000,
+          "debit_error": 10000,
+          "evidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e3",
+            "e5",
+            "e6"
+          ],
+          "findings": [
+            "duplicate_debit",
+            "unlinked"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 20000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "unknown",
+          "submission": {
+            "p1": "delivered",
+            "p2": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "duplicate_debit"
+        }
+      },
+      "provider": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 1,
+        "seconds": null,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "unlinked"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "duplicate_debit"
+        }
+      }
+    },
+    "UK23": {
+      "account": {
+        "unmatched_entries": [],
+        "unmatched_pence": 0
+      },
+      "existing": {
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "paid_once"
+        }
+      },
+      "expected": {
+        "i1": [
+          "availability_unknown",
+          0,
+          0
+        ]
+      },
+      "first_signal": 18,
+      "observed": {
+        "i1": {
+          "availability": "unknown",
+          "cash_credit": 0,
+          "cash_debit": 10000,
+          "credit_error": 0,
+          "customer_delta": -10000,
+          "debit_error": 0,
+          "evidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "findings": [
+            "availability_unknown"
+          ],
+          "inferred_entries": {},
+          "ledger_credit": 0,
+          "ledger_debit": 10000,
+          "legs": {},
+          "register_links": {},
+          "scheme": "qualified",
+          "submission": {
+            "p1": "delivered"
+          },
+          "unassigned_entries": [],
+          "verdict": "availability_unknown"
+        }
+      },
+      "provider": {
+        "false_certainty": 1,
+        "false_repeat_alerts": 0,
+        "match": false,
+        "missed_duplicates": 0,
+        "seconds": null,
+        "unresolved": 0,
+        "verdict": {
+          "i1": "available"
+        }
+      },
+      "uk": {
+        "amounts_match": true,
+        "false_certainty": 0,
+        "false_repeat_alerts": 0,
+        "match": true,
+        "missed_duplicates": 0,
+        "seconds": 0,
+        "unresolved": 1,
+        "verdict": {
+          "i1": "availability_unknown"
+        }
+      }
+    }
+  },
+  "totals": {
+    "existing": {
+      "false_certainty": 0,
+      "false_repeat_alerts": 0,
+      "match": 4,
+      "missed_duplicates": 1,
+      "unresolved": 2
+    },
+    "provider": {
+      "false_certainty": 1,
+      "false_repeat_alerts": 0,
+      "match": 6,
+      "missed_duplicates": 3,
+      "unresolved": 18
+    },
+    "uk": {
+      "affected": 14,
+      "excess_credit": 10000,
+      "excess_debit": 20000,
+      "false_certainty": 0,
+      "false_repeat_alerts": 0,
+      "instructions": 25,
+      "leg_excess": 11000,
+      "leg_shortfall": 11000,
+      "match": 23,
+      "missed_duplicates": 0,
+      "missing_credit": 10000,
+      "unattributed_cash": 20000,
+      "unknown_credit_instructions": 4,
+      "unresolved": 12
+    }
+  }
+}

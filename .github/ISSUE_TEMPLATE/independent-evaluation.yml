@@ -1,0 +1,47 @@
+name: Independent UK evaluation
+description: Report a fictional offline experiment, including negative results.
+title: "[UK evaluation] "
+body:
+  - type: markdown
+    attributes:
+      value: Public issue. Use fictional identifiers and amounts only. Never include customer data, credentials, production messages, restricted documents or employer details.
+  - type: input
+    attributes:
+      label: Version or commit and Python version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Optional background or relationship to this project
+  - type: textarea
+    attributes:
+      label: Original synthetic scenario and reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected outcome recorded before running
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual findings, amounts and discrepancies
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Limitations and missing evidence
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Changes to your tests or process, if any
+  - type: textarea
+    attributes:
+      label: Feedback and suggested improvements
+  - type: checkboxes
+    attributes:
+      label: Privacy
+      options:
+        - label: I have used only synthetic data suitable for public discussion.
+          required: true

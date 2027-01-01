@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Return explorer · UK FPS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#143e36;font:16px/1.5 system-ui}
+main{max-width:940px;margin:auto;padding:5vh 5vw}header,nav,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font:700 12px monospace;letter-spacing:.12em;border-bottom:1px solid #bbccc4;padding-bottom:16px}
+h1{font:500 clamp(32px,5vw,54px)/1.1 Georgia;margin:28px 0 18px}
+button,select{background:#fff;color:inherit;font:inherit;padding:9px 13px;border:1px solid #b1c9bf;border-radius:8px;max-width:100%}
+button{cursor:pointer}button:hover{background:#daf4e7}button:disabled{opacity:.45}
+section{background:white;border-radius:16px;margin:20px 0;padding:20px;box-shadow:0 5px 22px #0c443409}
+.pair>div{flex:1;min-width:122px}strong{display:block;font:600 26px/1.6 system-ui;font-variant-numeric:tabular-nums}
+input{accent-color:#007361;width:100%}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:12px 2px;border-bottom:1px solid #dce5df}th:first-child,td:first-child{text-align:left}
+.bad{color:#aa3219;font-weight:bold}#verdict{background:#103e36;color:white;padding:12px 16px;border-radius:8px}
+small,footer{color:#46655c;font-size:14px}#clock{font:bold 16px monospace}
+@media(max-width:500px){section{padding:12px}table{font-size:13px}main{padding:20px 4vw}}
+</style>
+<main>
+<header><span>UK FPS / RETURN EXPLORER</span><span>OFFLINE · FICTIONAL GBP</span></header>
+<h1 id="heading"></h1>
+<label>Scenario <select id="picker"></select></label>
+<section>
+<nav><button id="back">← Earlier</button><span id="clock"></span><button id="next">Later →</button></nav>
+<input type="range" id="tick" min="0" aria-label="Observation">
+<div class="pair"><div>Cash returned<strong id="cash"></strong></div><div>Ledger credits<strong id="ledger"></strong></div><div>Customer change<strong id="net"></strong></div></div>
+</section>
+<section>
+<div id="verdict" aria-live="polite"></div>
+<table><thead><tr><th>Leg</th><th>Cash</th><th>Posted</th><th>Error</th></tr></thead><tbody id="legs"></tbody></table>
+<p id="notes"></p>
+<small>Negative errors are shortfalls. A dash means the difference is unverified. Move the clock to see when each observation arrives.</small>
+</section>
+<footer>Recorded evaluator outputs · 20-second synthetic cutoff · No payment connection</footer>
+</main>
+<script>
+const data={"UK16":["Balanced but misallocated",[[1,0,0,0,["pending"],{},{},0,[]],[2,-10000,0,0,["paid_once"],{},{},0,[]],[3,-10000,0,0,["paid_once"],{},{},0,[]],[5,-10000,0,4000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null}},{},0,[]],[7,-7000,3000,4000,["pending"],{"x4":{"cash":4000,"ledger":3000,"entries":["x5"],"error":null}},{},0,[]],[9,-7000,3000,10000,["pending"],{"x4":{"cash":4000,"ledger":3000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,[]],[11,0,10000,10000,["pending"],{"x4":{"cash":4000,"ledger":3000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":7000,"entries":["x7"],"error":null}},{},0,[]],[20,0,10000,10000,["allocation_mismatch"],{"x4":{"cash":4000,"ledger":3000,"entries":["x5"],"error":-1000},"x6":{"cash":6000,"ledger":7000,"entries":["x7"],"error":1000}},{},0,[]]]],"UK17":["Correct split",[[1,0,0,0,["pending"],{},{},0,[]],[2,-10000,0,0,["paid_once"],{},{},0,[]],[3,-10000,0,0,["paid_once"],{},{},0,[]],[5,-10000,0,4000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null}},{},0,[]],[7,-6000,4000,4000,["partially_restored"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null}},{},0,[]],[9,-6000,4000,10000,["pending"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,[]],[11,-4000,6000,10000,["pending"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":2000,"entries":["x7"],"error":null}},{},0,[]],[12,0,10000,10000,["restored"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":6000,"entries":["x7","x8"],"error":null}},{},0,[]],[20,0,10000,10000,["restored"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":0},"x6":{"cash":6000,"ledger":6000,"entries":["x7","x8"],"error":0}},{},0,[]]]],"UK18":["Inferred reference",[[1,0,0,0,["pending"],{},{},0,[]],[2,-10000,0,0,["paid_once"],{},{},0,[]],[3,-10000,0,0,["paid_once"],{},{},0,[]],[5,-10000,0,4000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null}},{},0,[]],[7,-6000,4000,4000,["partially_restored"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null}},{},0,[]],[9,-6000,4000,10000,["pending"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,[]],[11,0,10000,10000,["pending"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,["x7"]],[20,0,10000,10000,["allocation_unknown"],{"x4":{"cash":4000,"ledger":4000,"entries":["x5"],"error":null},"x6":{"cash":6000,"ledger":0,"entries":[],"error":null}},{"x7":"x6"},0,["x7"]]]],"UK21":["Ambiguous allocation",[[1,0,0,0,["pending"],{},{},0,[]],[2,-10000,0,0,["paid_once"],{},{},0,[]],[3,-10000,0,0,["paid_once"],{},{},0,[]],[5,-10000,0,4000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null}},{},0,[]],[6,-10000,0,10000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null},"x5":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,[]],[7,-6000,4000,10000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null},"x5":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,["x6"]],[8,-3000,7000,10000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null},"x5":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,["x6","x7"]],[9,-1000,9000,10000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null},"x5":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,["x6","x7","x8"]],[10,0,10000,10000,["pending"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null},"x5":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,["x6","x7","x8","x9"]],[20,0,10000,10000,["allocation_unknown"],{"x4":{"cash":4000,"ledger":0,"entries":[],"error":null},"x5":{"cash":6000,"ledger":0,"entries":[],"error":null}},{},0,["x6","x7","x8","x9"]]]],"UK22":["Two faults",[[1,0,0,0,["pending"],{},{},0,[]],[2,-10000,0,0,["duplicate_debit"],{},{},0,[]],[3,-20000,0,0,["duplicate_debit"],{},{},0,[]],[4,-20000,0,0,["duplicate_debit"],{},{},0,[]],[5,-20000,0,0,["duplicate_debit","unlinked"],{},{},10000,[]],[20,-20000,0,0,["duplicate_debit","unlinked"],{},{},10000,[]]]],"UK23":["Partial receiver proof",[[1,0,0,0,["pending"],{},{},0,[]],[2,-10000,0,0,["paid_once"],{},{},0,[]],[3,-10000,0,0,["paid_once"],{},{},0,[]],[4,-10000,0,0,["availability_unknown"],{},{},0,[]],[18,-10000,0,0,["availability_unknown"],{},{},0,[]],[20,-10000,0,0,["availability_unknown"],{},{},0,[]]]]}, el=id=>document.getElementById(id), tick=el("tick"), picker=el("picker");
+const money=n=>n===null?"—":(n<0?"−":"")+"£"+(Math.abs(n)/100).toFixed(2);
+for(const [key,[name]] of Object.entries(data)) picker.add(new Option(key+" · "+name,key));
+function paint(){
+ const [title,frames]=data[picker.value], index=Number(tick.value);
+ const [time,net,ledger,cash,findings,legs,inferred,unknown,unassigned]=frames[index];
+ el("heading").textContent=title;
+ el("clock").textContent=time+"s / 20s";
+ el("back").disabled=index===0;el("next").disabled=index===frames.length-1;
+ el("net").textContent=money(net);el("cash").textContent=money(cash);el("ledger").textContent=money(ledger);
+ el("verdict").textContent=findings.join(" · ").replaceAll("_"," ");
+ el("legs").replaceChildren();
+ for(const [key,leg] of Object.entries(legs)){
+   const row=el("legs").insertRow();
+   for(const value of [key,money(leg.cash),money(leg.ledger),money(leg.error)]) row.insertCell().textContent=value;
+   if(leg.error)row.lastChild.className="bad";
+ }
+ const notes=Object.entries(inferred).map(([id,leg])=>"Inferred "+id+" → "+leg+". Verify against independent records.");
+ if(unknown) notes.push("Unmatched account cash "+money(unknown)+".");
+ if(unassigned.length)notes.push("Unassigned postings "+unassigned.join(", ")+".");
+ if(!net && Object.values(legs).some(l=>l.error))notes.push("The customer balance recovered. The postings went to the wrong legs.");
+ el("notes").textContent=notes.join(" ")||"Compare the linked cash and customer postings for each leg.";
+}
+function select(){tick.max=data[picker.value][1].length-1;tick.value=tick.max;paint()}
+picker.onchange=select;tick.oninput=paint;
+el("back").onclick=()=>{tick.stepDown();paint()};el("next").onclick=()=>{tick.stepUp();paint()};select();
+</script></html>
