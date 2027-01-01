@@ -1,0 +1,156 @@
+{
+  "additional_findings": [
+    "duplicate_settlement"
+  ],
+  "as_of": "2026-12-24T10:00:00-05:00",
+  "case_id": "R08_duplicate_offset_credit",
+  "details": {
+    "closing": "observed",
+    "closing_balance_minor": 90000,
+    "closing_difference_minor": 0,
+    "closing_reporting_date": "2026-12-23",
+    "ledger": "observed",
+    "ledger_ending_minor": 90000,
+    "queue": "observed",
+    "settlement": "observed",
+    "statement": "observed",
+    "statement_derived_closing_minor": 90000
+  },
+  "posting_deadlines": {
+    "I-1": "2026-12-23T16:00:00-05:00"
+  },
+  "reason": "duplicate_settlement",
+  "verdict": "discrepancy",
+  "visible": {
+    "closing": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 90000,
+          "closing_id": "CLOSE-1",
+          "currency": "USD",
+          "observed_at": "2026-12-24T09:30:00-05:00",
+          "reporting_date": "2026-12-23"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:30:00-05:00"
+    },
+    "ledger": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "event_id": "LEDGER-H1",
+          "instruction_id": "I-1",
+          "kind": "HOLD",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "occurred_at": "2026-12-22T09:30:00-05:00"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "event_id": "LEDGER-D1",
+          "instruction_id": "I-1",
+          "kind": "DEBIT",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "occurred_at": "2026-12-22T09:30:00-05:00"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "event_id": "LEDGER-D2",
+          "instruction_id": "I-1",
+          "kind": "DEBIT",
+          "observed_at": "2026-12-22T09:31:00-05:00",
+          "occurred_at": "2026-12-22T09:31:00-05:00"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "event_id": "LEDGER-C1",
+          "instruction_id": null,
+          "kind": "CREDIT",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "occurred_at": "2026-12-22T09:30:00-05:00"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    },
+    "queue": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    },
+    "settlement": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "amount_minor": 10000,
+          "currency": "USD",
+          "instruction_id": "I-1",
+          "observed_at": "2026-12-22T09:30:00-05:00",
+          "rail": "RTP",
+          "settled_at": "2026-12-22T09:30:00-05:00",
+          "settlement_id": "SET-1"
+        },
+        {
+          "amount_minor": 10000,
+          "currency": "USD",
+          "instruction_id": "I-1",
+          "observed_at": "2026-12-22T09:31:00-05:00",
+          "rail": "RTP",
+          "settled_at": "2026-12-22T09:31:00-05:00",
+          "settlement_id": "SET-2"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    },
+    "statement": {
+      "available": true,
+      "complete_through": "2026-12-23T23:59:59-05:00",
+      "records": [
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "direction": "DEBIT",
+          "instruction_id": "I-1",
+          "observed_at": "2026-12-24T09:00:00-05:00",
+          "posting_id": "POST-1",
+          "statement_posted_at": "2026-12-23T11:00:00-05:00"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "direction": "DEBIT",
+          "instruction_id": "I-1",
+          "observed_at": "2026-12-24T09:00:00-05:00",
+          "posting_id": "POST-2",
+          "statement_posted_at": "2026-12-23T11:01:00-05:00"
+        },
+        {
+          "account_id": "ACCOUNT-1",
+          "amount_minor": 10000,
+          "currency": "USD",
+          "direction": "CREDIT",
+          "instruction_id": null,
+          "observed_at": "2026-12-24T09:00:00-05:00",
+          "posting_id": "POST-OFFSET",
+          "statement_posted_at": "2026-12-23T11:00:00-05:00"
+        }
+      ],
+      "status_observed_at": "2026-12-24T09:00:00-05:00"
+    }
+  }
+}

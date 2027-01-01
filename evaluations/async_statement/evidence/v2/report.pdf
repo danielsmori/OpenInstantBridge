@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 2506 >>
+stream
+BT /F1 9 Tf 36 770 Td 12 TL
+(Synthetic asynchronous statement reconciliation) Tj T*
+(15/15 expected snapshots matched) Tj T*
+(reconciled=5 timing_difference=2 blocked=2 unavailable=3 discrepancy=3) Tj T*
+(No provider or bank validation.) Tj T*
+() Tj T*
+(R01_settled_before_posting #1: timing_difference / timing_difference; matched True) Tj T*
+(  reason: posting_window_open; closing diff minor: n/a) Tj T*
+(R01_settled_before_posting #2: reconciled / reconciled; matched True) Tj T*
+(  reason: statement_and_balance_agree; closing diff minor: 0) Tj T*
+(R02_holiday_boundary #1: timing_difference / timing_difference; matched True) Tj T*
+(  reason: posting_window_open; closing diff minor: n/a) Tj T*
+(R02_holiday_boundary #2: reconciled / reconciled; matched True) Tj T*
+(  reason: statement_and_balance_agree; closing diff minor: 0) Tj T*
+(R03_closing_late #1: unavailable / unavailable; matched True) Tj T*
+(  reason: closing_balance_unavailable; closing diff minor: n/a) Tj T*
+(R03_closing_late #2: reconciled / reconciled; matched True) Tj T*
+(  reason: statement_and_balance_agree; closing diff minor: 0) Tj T*
+(R04_missing_post_complete_feed #1: discrepancy / discrepancy; matched True) Tj T*
+(  reason: missing_posting_after_complete_window; closing diff minor: n/a) Tj T*
+(R05_queued_retry_succeeds #1: blocked / blocked; matched True) Tj T*
+(  reason: replacement_blocked_while_queue_unresolved; closing diff minor: n/a) Tj T*
+(R05_queued_retry_succeeds #2: reconciled / reconciled; matched True) Tj T*
+(  reason: statement_and_balance_agree; closing diff minor: 0) Tj T*
+(R06_queue_expires_authorized_replacement #1: blocked / blocked; matched True) Tj T*
+(  reason: replacement_blocked_while_queue_unresolved; closing diff minor: n/a) Tj T*
+(R06_queue_expires_authorized_replacement #2: reconciled / reconciled; matched True) Tj T*
+(  reason: statement_and_balance_agree; closing diff minor: 0) Tj T*
+(R07_incomplete_post_feed #1: unavailable / unavailable; matched True) Tj T*
+(  reason: statement_feed_incomplete; closing diff minor: n/a) Tj T*
+(R08_duplicate_offset_credit #1: discrepancy / discrepancy; matched True) Tj T*
+(  reason: duplicate_settlement; closing diff minor: 0) Tj T*
+(R09_closing_balance_mismatch #1: discrepancy / discrepancy; matched True) Tj T*
+(  reason: closing_balance_mismatch; closing diff minor: -300) Tj T*
+(R10_settlement_feed_unavailable #1: unavailable / unavailable; matched True) Tj T*
+(  reason: settlement_feed_unavailable; closing diff minor: 0) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000002741 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2867
+%%EOF
